@@ -3,199 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JAKA机器人遥操作与模仿学习系统：Quest示范、双视角数据、ACT策略训练，以及DH夹爪与RH56灵巧手真机执行。">
+  <meta name="description" content="JAKA机器人遥操作与模仿学习系统，进入DH平行夹爪与RH56灵巧手的项目说明、完整代码和真机演示。">
   <title>JAKA 机器人遥操作与模仿学习系统</title>
   <style>
-    :root { color-scheme: light; --ink: #14253d; --muted: #64748b; --accent: #126b57; --line: #e0e7ef; --paper: #fff; --background: #f4f7fa; }
+    :root { color-scheme: light; --ink: #14253d; --muted: #64748b; --accent: #126b57; --line: #e0e7ef; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.7 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; overflow-wrap: break-word; }
-    main { width: 100%; max-width: 1180px; margin: auto; padding: 38px 28px 64px; }
+    body { margin: 0; background: #f4f7fa; color: var(--ink); font: 16px/1.7 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; overflow-wrap: break-word; }
+    main { width: 100%; max-width: 1120px; margin: auto; padding: 35px 26px 55px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
-    .topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; font-size: 13px; }
-    .brand { font-weight: 700; letter-spacing: 1.3px; color: var(--ink); }
-    .topline nav, .links { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; }
-    .kicker { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-    h1 { margin: 8px 0 17px; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.25; letter-spacing: -1px; }
-    header p { max-width: 910px; margin: 0 0 12px; color: var(--muted); }
-    .stack { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .4px; }
-    section { margin-top: 38px; scroll-margin-top: 18px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px 20px; flex-wrap: wrap; margin-bottom: 15px; }
-    h2 { font-size: 25px; line-height: 1.35; margin: 0; }
-    .section-heading p { margin: 0; font-size: 13px; color: var(--muted); }
-    .demo-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr); gap: 20px; }
-    .card { min-width: 0; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #233b5b06; }
-    .demo-media { height: 340px; background: #0b1423; }
-    video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b1423; }
-    .caption { padding: 18px 21px 20px; }
-    .caption h3 { margin: 3px 0 8px; font-size: 20px; line-height: 1.4; }
-    .caption p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-    .tag { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
-    .facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 17px; }
-    .facts span { display: inline-block; background: #edf3f6; border-radius: 5px; padding: 3px 8px; color: #496077; font-size: 12px; }
-    .button { display: inline-block; padding: 7px 13px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
-    .button:hover { text-decoration: none; background: #0c5948; }
-    .caption .links { gap: 10px 15px; font-size: 13px; }
-    .flow { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; counter-reset: flow; }
-    .flow li { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 17px; counter-increment: flow; }
-    .flow li::before { content: "0" counter(flow); display: block; color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .flow h3 { margin: 0 0 6px; font-size: 16px; }
-    .flow p { margin: 0; color: var(--muted); font-size: 13px; }
-    .loop-note { margin: 13px 0 0; color: var(--muted); font-size: 14px; }
-    .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .entry { padding: 22px; }
-    .entry h3 { margin: 0 0 7px; font-size: 20px; }
-    .entry p { margin: 0 0 17px; color: var(--muted); font-size: 14px; }
-    .code-links { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; padding: 0; margin: 0 0 17px; font-size: 14px; }
-    .entry .docs { border-top: 1px solid var(--line); padding-top: 13px; font-size: 13px; }
-    footer { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 13px; }
-    @media (max-width: 1000px) {
-      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 860px) {
-      .demo-grid, .entry-grid { grid-template-columns: minmax(0, 1fr); }
-      .demo--dh .demo-media { height: auto; aspect-ratio: 8/3; }
-      .demo--dh video { height: auto; aspect-ratio: 8/3; }
-      .demo--rh .demo-media { height: 400px; }
-    }
-    @media (max-width: 600px) {
-      main { padding: 23px 16px 42px; }
-      .topline { margin-bottom: 25px; }
-      .topline nav { gap: 8px 13px; font-size: 12px; }
-      h1 { letter-spacing: -.6px; }
-      section { margin-top: 29px; }
-      h2 { font-size: 23px; }
-      .demo-grid, .entry-grid { gap: 16px; }
-      .caption, .entry { padding: 17px; }
-      .flow { grid-template-columns: minmax(0, 1fr); gap: 9px; }
-      .flow li { padding: 14px 16px; }
-      .flow li::before { float: left; margin: 1px 12px 0 0; }
-      .flow h3 { font-size: 16px; }
-      .flow p { clear: both; }
-      .code-links { gap: 9px 12px; font-size: 13px; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 32px; font-size: 13px; }
+    .brand { color: var(--ink); font-weight: 700; letter-spacing: 1.2px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+    h1 { margin: 8px 0 17px; font-size: clamp(30px, 4.1vw, 43px); line-height: 1.25; letter-spacing: -.8px; }
+    header p { max-width: 930px; margin: 0 0 12px; color: var(--muted); }
+    .stack { color: var(--accent); font-size: 12px; font-weight: 600; }
+    section { margin-top: 31px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .project { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px #233b5b06; }
+    .preview { display: block; background: #0b1423; }
+    .preview img { display: block; width: 100%; height: auto; }
+    .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 21px; }
+    .tag { color: var(--accent); font-size: 11px; letter-spacing: 1px; font-weight: 700; }
+    h2 { margin: 4px 0 10px; font-size: 23px; line-height: 1.4; }
+    .project-body p { margin: 0 0 19px; color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 15px; margin-top: auto; font-size: 13px; }
+    .primary { display: inline-block; padding: 7px 13px; background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 6px; font-weight: 600; }
+    .primary:hover { background: #0c5948; text-decoration: none; }
+    .capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .capability { min-width: 0; }
+    .capability h3 { margin: 0 0 6px; font-size: 16px; }
+    .capability p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer { margin-top: 30px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 720px) {
+      main { padding: 23px 16px 38px; }
+      nav { margin-bottom: 25px; }
+      .projects, .capabilities { grid-template-columns: minmax(0, 1fr); }
+      .projects { gap: 17px; }
+      .project-body { padding: 18px; }
+      .capabilities { gap: 19px; }
+      h2 { font-size: 22px; }
     }
   </style>
 </head>
 <body>
 <main>
-  <div class="topline">
+  <nav aria-label="总入口导航">
     <a class="brand" href="#">JAKA ROBOT LEARNING</a>
-    <nav aria-label="页面导航">
-      <a href="#demos">真机演示</a>
-      <a href="#system">系统闭环</a>
-      <a href="#code">源码与文档</a>
-      <a href="https://github.com/waker-lin/jaka-teleop">GitHub ↗</a>
-    </nav>
-  </div>
+    <a href="https://github.com/waker-lin/jaka-teleop">GitHub 总仓库 ↗</a>
+  </nav>
 
   <header>
     <span class="kicker">TELEOPERATION · IMITATION LEARNING</span>
     <h1>JAKA 机器人遥操作与模仿学习系统</h1>
-    <p>从 Quest 人类示范到 ACT 自主操作。围绕 JAKA Mini 2 机械臂，贯通末端控制、双视角数据采集、策略训练与真机闭环执行，完成平行夹爪抓放和灵巧手臂手协同任务。</p>
+    <p>围绕 JAKA Mini 2 机械臂，贯通 Quest 遥操作、双视角示范数据、ACT 策略训练与真机执行。进入 DH 平行夹爪与 RH56 灵巧手项目，查看完整说明、源码、演示及工程记录。</p>
     <p class="stack">Python · C++ · PyTorch / LeRobot · MuJoCo · Quest / XRobo</p>
   </header>
 
-  <section id="demos" aria-labelledby="demos-title">
-    <div class="section-heading">
-      <h2 id="demos-title">ACT 真机自主抓取与放置</h2>
-      <p>4 倍速 · 静音自动循环播放</p>
-    </div>
-    <div class="demo-grid">
-      <article class="card demo--dh" data-autoplay-group aria-labelledby="dh-demo-title">
-        <div class="demo-media">
-          <video autoplay muted loop playsinline controls preload="metadata" poster="dh/media/readme/act-demo-01-4x.jpg" src="dh/media/readme/act-demo-01-4x.mp4" aria-label="DH夹爪ACT自主抓取、搬运、放置与松爪撤离，四倍速">
-            <a href="dh/media/readme/act-demo-01-4x.mp4">打开 DH 自主执行视频</a>
-          </video>
+  <section class="projects" aria-label="项目入口">
+    <article class="project" aria-labelledby="dh-title">
+      <a class="preview" href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/README.md" aria-label="进入DH项目说明">
+        <img src="dh/media/readme/banner.png" width="1280" height="320" alt="JAKA与DH平行夹爪机器人学习项目">
+      </a>
+      <div class="project-body">
+        <span class="tag">JAKA + DH</span>
+        <h2 id="dh-title">平行夹爪抓取与放置</h2>
+        <p>Quest／XRobo 遥操作、双视角示范采集与 ACT 抓取放置，连接夹爪控制、策略执行和真机部署调试。</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/README.md">查看完整项目说明 →</a>
         </div>
-        <div class="caption">
-          <span class="tag">JAKA + DH</span>
-          <h3 id="dh-demo-title">接近、抓取与盒内放置</h3>
-          <p>工作台与腕部双视角记录完整抓放过程。ACT 根据视觉与本体状态预测机械臂关节和夹爪动作，完成搬运、放置与松爪撤离。</p>
-          <div class="facts"><span>58 段示范</span><span>44,223 个样本</span><span>双 RGB + state7 / action7</span></div>
-          <div class="links">
-            <a class="button" href="dh/">进入 DH 项目 →</a>
-            <a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh">代码目录 ↗</a>
-            <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/docs/DH_DEBUGGING.md">部署调试与视频</a>
-          </div>
-        </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card demo--rh" data-autoplay-group aria-labelledby="rh-demo-title">
-        <div class="demo-media">
-          <video autoplay muted loop playsinline controls preload="metadata" poster="rh56/media/demos/bottle-transfer-c.jpg" src="rh56/media/demos/bottle-transfer-c-4x.mp4" aria-label="RH56灵巧手ACT自主抓瓶、搬运、平台放置与松手，四倍速">
-            <a href="rh56/media/demos/bottle-transfer-c-4x.mp4">打开 RH56 自主执行视频</a>
-          </video>
+    <article class="project" aria-labelledby="rh-title">
+      <a class="preview" href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/README.md" aria-label="进入RH56项目说明">
+        <img src="rh56/media/readme/banner.png" width="1440" height="420" alt="JAKA与RH56五指灵巧手机器人学习项目">
+      </a>
+      <div class="project-body">
+        <span class="tag">JAKA + RH56</span>
+        <h2 id="rh-title">多指抓取与臂手协同</h2>
+        <p>Quest 手部重定向、六通道灵巧手控制与双视角联合策略，完成瓶体抓取、搬运、放置与松手。</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/README.md">查看完整项目说明 →</a>
         </div>
-        <div class="caption">
-          <span class="tag">JAKA + RH56</span>
-          <h3 id="rh-demo-title">多指包络与臂手协同</h3>
-          <p>机械臂与六个手部主动通道联合执行瓶体抓取、搬运、平台放置与松手。</p>
-          <div class="facts"><span>52 段示范</span><span>33,111 个样本</span><span>双 RGB + state12 / action12</span></div>
-          <div class="links">
-            <a class="button" href="rh56/">进入 RH56 项目 →</a>
-            <a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56">代码目录 ↗</a>
-            <a href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/docs/RH56_ENGINEERING.md">控制与接入说明</a>
-          </div>
-        </div>
-      </article>
-    </div>
+      </div>
+    </article>
   </section>
 
-  <section id="system" aria-labelledby="system-title">
-    <div class="section-heading"><h2 id="system-title">系统闭环</h2><p>示范、数据、策略与执行关联到同一时间轴</p></div>
-    <ol class="flow">
-      <li><h3>遥操作示范</h3><p>Quest 位姿、按键与手部骨架，经相对映射、连续 IK 和手部重定向生成机器人目标。</p></li>
-      <li><h3>示范数据构建</h3><p>工作台／腕部 RGB、实测状态与已接受动作按来源时间匹配，完成轨迹分段与质量检查。</p></li>
-      <li><h3>ACT 策略学习</h3><p>双视角图像与本体状态作为条件，学习机械臂和末端的联合动作片段。</p></li>
-      <li><h3>异步推理与执行</h3><p>动作按绝对时间消费与融合，原生 ServoJ 和末端通信分别调度。</p></li>
-      <li><h3>反馈与诊断</h3><p>新观测与实测反馈进入下一时刻推理，日志关联动作来源、观测年龄和控制周期。</p></li>
-    </ol>
-    <p class="loop-note">关节控制按 8 ms 周期运行；视觉与状态构成策略观测，预测动作经时间融合与设备接口转换后执行，形成观测—预测—执行—反馈闭环。</p>
+  <section class="capabilities" aria-label="系统能力">
+    <div class="capability"><h3>输入与控制</h3><p>从 Quest 位姿与手部骨架到机器人目标，连接连续运动映射、原生伺服与末端通信。</p></div>
+    <div class="capability"><h3>示范与学习</h3><p>双 RGB、实测状态与已接受动作按来源时间匹配，经质检形成 ACT 训练数据。</p></div>
+    <div class="capability"><h3>执行与诊断</h3><p>异步推理与动作时间融合衔接策略和设备，结合反馈、时序日志及视频定位运行问题。</p></div>
   </section>
 
-  <section id="code" aria-labelledby="code-title">
-    <div class="section-heading"><h2 id="code-title">源码与技术文档</h2><p>从设备接入进入控制、采集、训练与部署实现</p></div>
-    <div class="entry-grid">
-      <article class="card entry">
-        <h3><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh">DH 平行夹爪项目 →</a></h3>
-        <p>Quest／XRobo 遥操作、七维示范数据、ACT 训练，以及动作消费和夹爪接口调试。</p>
-        <ul class="code-links">
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/src/dh_gripper">夹爪控制程序</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/src/teleoperation">遥操作与控制会话</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/native/jaka_servo_worker">原生伺服线程</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/src/episode_dataset">示范采集与数据处理</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/experiments/act7">ACT 训练与执行</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/dh/results/act7">训练结果与验证记录</a></li>
-        </ul>
-        <div class="links docs">
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/docs/README.md">文档导航</a>
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/docs/DH_ARCHITECTURE.md">控制架构</a>
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/docs/DH_DEBUGGING.md">调试与视频对照</a>
-        </div>
-      </article>
-      <article class="card entry">
-        <h3><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56">RH56 灵巧手项目 →</a></h3>
-        <p>Quest 手部重定向、六通道驱动与接触反馈，以及十二维臂手联合策略与部署。</p>
-        <ul class="code-links">
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/src/rh56_driver">灵巧手驱动与反馈控制</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/src/quest_jaka_sim">重定向与位姿映射</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/src/motion_input">Quest 输入接入</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/native/jaka_servo_worker">原生控制工作线程</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/src/episode_dataset">臂手示范数据处理</a></li>
-          <li><a href="https://github.com/waker-lin/jaka-teleop/tree/main/rh56/training">策略训练与数据适配</a></li>
-        </ul>
-        <div class="links docs">
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/docs/README.md">文档导航</a>
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/docs/RH56_ARCHITECTURE.md">臂手协同架构</a>
-          <a href="https://github.com/waker-lin/jaka-teleop/blob/main/rh56/docs/RH56_SOURCE_MAP.md">源码导航</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <footer>JAKA 机器人遥操作与模仿学习系统 · <a href="https://github.com/waker-lin/jaka-teleop">GitHub</a> · <a href="dh/">DH 演示与实验</a> · <a href="rh56/">RH56 臂手协同</a></footer>
+  <footer>JAKA 机器人遥操作与模仿学习系统</footer>
 </main>
-<script src="dh/media/autoplay.js"></script>
 </body>
 </html>

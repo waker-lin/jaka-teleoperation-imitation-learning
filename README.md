@@ -2,6 +2,7 @@
 
 <p align="center">Quest 遥操作 · 臂手协同控制 · 双视角示范采集 · ACT 策略训练与真机部署</p>
 <p align="center">Python · C++ · PyTorch / LeRobot · MuJoCo · Quest / XRobo</p>
+<p align="center"><a href="https://waker-lin.github.io/jaka-teleop/">打开统一演示页</a></p>
 <p align="center"><a href="#真机演示">演示</a> · <a href="#系统链路">系统链路</a> · <a href="#数据与训练">数据与训练</a> · <a href="#快速开始">快速开始</a> · <a href="#代码与文档">代码与文档</a></p>
 
 面向 JAKA Mini 2 机械臂、DH 平行夹爪与 Inspire RH56DFX 灵巧手，贯通人类遥操作示范、双视角数据采集、ACT 策略训练与真机闭环执行。系统将 Quest 位姿、按键和手部骨架转换为机器人目标，记录实测状态与已接受动作，学习并执行抓取、搬运、放置与松手撤离。

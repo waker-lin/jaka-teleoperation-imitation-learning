@@ -1,0 +1,18 @@
+from pathlib import Path
+import ast,runpy
+out=Path(__file__).resolve().parent
+runpy.run_path(str(out/'prepare.py'),run_name='prepare_shadow')
+s=(out/'capture_shadow.py').read_text()
+needle='str(ROOT / "tools/quest_jaka_xrobo_arm.py")'
+assert s.count(needle)==1
+s=s.replace(needle,repr(str(out/'act_dh_physical_rollout.py')))
+needle='print("CAMERAS_READY SESSION=" + str(session), flush=True)'
+assert s.count(needle)==1
+s=s.replace(needle,needle+'\n        commands.put({"action":"r", "timestamp_ns":time.monotonic_ns()})')
+s=s.replace('"KEYS: r=record s=reviewed-success-and-save f=failure d=discard q=quit; no Enter needed"','"MODEL TEST: video starts automatically; q stops the trial; model controls arm and DH"')
+s=s.replace('"Grip release pauses following; it does not finish an episode."','"No Quest control is used in this bounded model trial."')
+ast.parse(s);(out/'capture_model.py').write_text(s)
+s=(out/'capture_shadow.sh').read_text().replace(str(out/'capture_shadow.py'),str(out/'capture_model.py'))
+(out/'capture_model.sh').write_text(s)
+for f in out.glob('*.py'):ast.parse(f.read_text(encoding='utf-8-sig'))
+print('DH7_EXECUTOR_ISOLATED_BUILD=PASS')

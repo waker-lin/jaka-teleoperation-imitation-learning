@@ -1,0 +1,55 @@
+{
+  "links": "PASS",
+  "all_7_problem_clips_present": true,
+  "clips": [
+    {
+      "clip": "01-after.mp4",
+      "decoded_frames": 330
+    },
+    {
+      "clip": "01-before.mp4",
+      "decoded_frames": 330
+    },
+    {
+      "clip": "02-after.mp4",
+      "decoded_frames": 195
+    },
+    {
+      "clip": "02-before.mp4",
+      "decoded_frames": 255
+    },
+    {
+      "clip": "03-after.mp4",
+      "decoded_frames": 330
+    },
+    {
+      "clip": "03-before.mp4",
+      "decoded_frames": 525
+    },
+    {
+      "clip": "04-after.mp4",
+      "decoded_frames": 90
+    },
+    {
+      "clip": "04-before.mp4",
+      "decoded_frames": 176
+    },
+    {
+      "clip": "05-before.mp4",
+      "decoded_frames": 120
+    },
+    {
+      "clip": "06-before.mp4",
+      "decoded_frames": 119
+    },
+    {
+      "clip": "06-sdk.mp4",
+      "decoded_frames": 60
+    },
+    {
+      "clip": "07-before.mp4",
+      "decoded_frames": 150
+    }
+  ],
+  "user_confirmed_hovering_resolved": true
+}

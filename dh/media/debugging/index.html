@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACT真机部署 · 调试过程与视频对照</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#101923;color:#e7edf4;margin:0}main{max-width:1260px;margin:auto;padding:36px 24px 70px}h1{font-size:36px;line-height:1.3;margin:12px 0}h2{font-size:25px;line-height:1.5;margin:0 0 18px}.meta{color:#a9bacb;font-size:13px}a{color:#8dd6ff}header{margin-bottom:26px}.eyebrow{color:#81dfbf;font-size:12px;letter-spacing:2px;font-weight:700}nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav a{padding:5px 12px;background:#1d2e40;border:1px solid #3b5064;border-radius:6px;text-decoration:none;font-size:13px}.toolbar{display:flex;gap:8px;align-items:center;margin:18px 0}.toolbar button{background:#203449;color:#e7edf4;border:1px solid #4a627b;border-radius:5px;padding:6px 12px;cursor:pointer}.toolbar button.active{background:#17684f;border-color:#53bc92}article{background:#192735;padding:26px;margin:25px 0;border:1px solid #3b5064;border-radius:12px;scroll-margin-top:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.pair.single{grid-template-columns:1fr;max-width:820px}.video{background:#111e2b;border:1px solid #354b60;border-radius:9px;overflow:hidden}.video strong{display:block;padding:11px 14px;font-size:14px}.video video{width:100%;display:block;background:#0b111a;aspect-ratio:8/3}.video .meta{padding:10px 14px;margin:0}dl{display:grid;grid-template-columns:94px 1fr;gap:12px 18px;margin:0}dt{font-weight:700;color:#81dfbf}dd{margin:0}.case-number{display:inline-block;font-size:12px;color:#81dfbf;border:1px solid #316b59;border-radius:5px;padding:3px 8px;margin-bottom:12px}footer{border-top:1px solid #3b5064;padding-top:22px;margin-top:32px}@media(max-width:800px){main{padding:24px 14px}h1{font-size:28px}article{padding:20px 16px}.pair{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:12px}} .overview{background:#192735;border:1px solid #3b5064;border-radius:12px;padding:22px;margin:24px 0}.pipeline{padding:12px 16px;border-left:3px solid #81dfbf;background:#111e2b}.summary{width:100%;border-collapse:collapse;font-size:14px}.summary th,.summary td{text-align:left;border-bottom:1px solid #354b60;padding:10px 12px;vertical-align:top}.analysis{margin-top:22px;padding-top:18px;border-top:1px solid #354b60}.analysis h3{font-size:17px;color:#a0e6ce;margin:14px 0 6px}.analysis p{margin:0 0 14px}.evidence{font-size:13px;margin-top:16px}.video-grid-title{font-size:15px;margin:18px 0 0}.summary-wrap{overflow-x:auto}</style></head><body><main>
+<header><span class="eyebrow">JAKA + DH / POLICY DEPLOYMENT</span><h1>ACT真机部署：调试过程与视频对照</h1><p>从双视角观测与7维状态预测动作序列，到将关节和夹爪目标送入真机控制，部署质量同时取决于策略预测、动作消费时序与执行接口。本页围绕五个独立问题，关联现场现象、机制分析、实现修改和验证记录。</p><p class="meta">左侧工作台，右侧腕部。全部片段以4倍速静音自动循环播放；控制日志时刻与视频采集零点分别记录。</p><nav><a href="../index.html">返回模型演示</a><a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/docs/DH_DEBUGGING.md">GitHub图文版</a>
+<a href="#chunk-release">Action Chunk</a>
+<a href="#temporal-hovering">Temporal Ensembling</a>
+<a href="#dh-wire-command">DH动作接口</a>
+<a href="#grasp-precision">双视角条件策略</a>
+<a href="#trial-interruption">闭环推理时效</a>
+</nav><div class="toolbar"><span>全部片段 · 4倍速</span></div></header>
+<section class="overview"><h2>从策略预测到真机执行</h2><p>绝对时间对齐决定当前应消费的预测索引；时序融合决定多条已对齐计划的组合方式。前者可能导致动作阶段被跳过，后者可能导致有效运动趋势衰减，因此分别分析。</p><p class="pipeline">双视角RGB＋state7 → ACT动作片段 → 绝对时间选择／融合 → DH动作解码 → JAKA／DH执行</p><p>ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生ServoJ采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。</p><div class="summary-wrap"><table class="summary"><thead><tr><th>问题层次</th><th>机制</th><th>处理重点</th></tr></thead><tbody>
+<tr><td>动作分块</td><td>计划后段未被消费</td><td>保持chunk60，修正执行时刻与索引</td></tr>
+<tr><td>时序融合</td><td>对齐计划的方向仍可能冲突</td><td>检查权重、源时域和连续交接</td></tr>
+<tr><td>DH接口</td><td>预测数值与物理命令语义不同</td><td>投影、二值解码与启动交接</td></tr>
+<tr><td>视觉对位</td><td>图像投影对齐与真实夹持区域不同</td><td>双视角消融、抓取阶段TCP评估</td></tr>
+<tr><td>闭环时效</td><td>观测过期与底层迟到各有触发条件</td><td>分离观测年龄与控制截止期诊断</td></tr>
+</tbody></table></div></section>
+<article id="chunk-release"><span class="case-number">CASE 01</span><h2>Action Chunk：预测时域与执行时域错配</h2><dl>
+<dt>运行现象</dt><dd>机械臂能够搬运到放置区域，却持续夹持或局部微调，释放阶段未被有效执行。</dd>
+<dt>机制分析</dt><dd>模型每次预测60步动作，在30 Hz动作时钟下覆盖约2秒。旧执行器约10 Hz接收新预测，反复切换到最新计划的前部，旧计划后段尚未到达执行时刻便被覆盖。问题位于预测计划的消费方式，而不是将chunk_size直接解释为连续开环执行2秒。</dd>
+<dt>工程修改</dt><dd>保持模型权重与chunk_size=60不变。V4用观测源时间戳建立绝对动作tick，将每个预测点映射到其计划执行时刻；当前tick仅选择覆盖该时刻的有效动作，并对完整7维目标采用一致的时间融合。</dd>
+<dt>验证结果</dt><dd>同一批mlRvZUd0历史输入回放中，旧选择器没有张开阈值跨越，V4于16.567秒跨越张开阈值。vRrgl5xM实机指令记录4.833秒闭合、12.100秒张开，视频可见放置与撤离。</dd>
+</dl><div class="analysis">
+<h3>预测长度、更新频率与实际执行步数分别定义</h3><p>chunk_size决定单次预测包含多少个动作；推理频率决定多久更新计划；动作消费策略决定哪些预测真正进入控制链路。例如10 Hz查询与30 Hz动作时钟之间，每次查询间隔仅约3个动作tick，不能据此认定60步计划已被完整执行。</p>
+<h3>绝对时间索引</h3><p>统一时间锚点t0，以k(t)=floor((t−t0)×30)得到动作tick。源查询tick为k_i，chunk第h步对应k_i+h；当前tick k只取h_i=k−k_i且0≤h_i&lt;60的预测。历史计划保留原始来源时间，新观测仍受250 ms时效检查约束。</p>
+</div>
+<p class="evidence">实现与记录：<a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/results/act7/deployment/selector_replay.json">历史输入回放结果</a> · <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/experiments/act7/dh-act7-temporal-v4-20261204/act_temporal_executor.py">绝对时间执行器</a></p>
+<div data-autoplay-group class="pair">
+<div class="video"><strong>问题：到盒后持续夹持</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/chunk-release-01-4x.jpg" src="four-speed/chunk-release-01-4x.mp4"></video><p class="meta">运行：mlRvZUd0 · <a href="four-speed/chunk-release-01-4x.mp4">打开MP4</a></p></div>
+<div class="video"><strong>解决：放置、松爪与撤离</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/chunk-release-02-4x.jpg" src="four-speed/chunk-release-02-4x.mp4"></video><p class="meta">运行：vRrgl5xM · <a href="four-speed/chunk-release-02-4x.mp4">打开MP4</a></p></div>
+</div>
+</article>
+<article id="temporal-hovering"><span class="case-number">CASE 02</span><h2>Temporal Ensembling：轨迹冲突与运动方向抵消</h2><dl>
+<dt>运行现象</dt><dd>机械臂在目标邻域来回微调，关节目标持续更新，但有效接近位移较小，难以推进到抓取阶段。</dd>
+<dt>机制分析</dt><dd>多个重叠计划即使已按同一执行时刻对齐，仍可能给出相反的空间运动趋势。已检查时刻的9个预测来源在TCP Y方向约为-9.6～+10.1 mm，融合后净运动约2 mm。这里的“抵消”指相对当前状态的运动趋势衰减，而不是简单相加正负关节角。</dd>
+<dt>工程修改</dt><dd>固定原50k权重和60步预测长度，扫描4种有效源时域与4种融合系数，共16组配置。另实现chunk_commit执行候选：连续消费一条计划，约1秒后启动新旧计划交接，并以400～600 ms的smootherstep完成过渡。</dd>
+<dt>验证结果</dt><dd>默认standard的离线TCP示范目标误差均值为22.508 mm、P95为52.119 mm；short1s为21.777 mm、48.551 mm，10段中5段改善。现场确认的徘徊改善对应temporal/standard运行；vRrgl5xM的执行摘要与chunk_commit候选分别记录。视频另展示OI6c5B0G独立运行的连续抓取与搬运。</dd>
+</dl><div class="analysis">
+<h3>融合机制与权重方向</h3><p>融合对象是绝对关节目标：q_bar(t)=Σw_i·q_i(t)，权重归一化后求和为1。为判断抵消，分别计算FK(q_i(t))−FK(q_meas(t))以及FK(q_bar(t))−FK(q_meas(t))，比较各来源与融合结果的TCP运动趋势。当前执行器按预测源由旧到新排列，采用w_i∝exp(−κi)；κ&gt;0时较旧来源权重更大，κ=0表示均匀融合。</p>
+<h3>参数对照与执行候选分别验证</h3><p>standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者均保留模型chunk_size=60。0.731 mm是历史输入回放相对示范目标的均值差，配对描述性区间为[−1.983,+0.399] mm。chunk_commit另通过6项边界测试、native假后端正常／过期停止测试及5轮旧日志回放；现有vRrgl5xM视频对应temporal/standard。</p>
+</div>
+<div class="summary-wrap"><table class="summary"><thead><tr><th>配置</th><th>有效源索引</th><th>κ</th><th>TCP示范目标误差均值</th><th>P95</th></tr></thead><tbody><tr><td>standard</td><td>0–59</td><td>0.01</td><td>22.508 mm</td><td>52.119 mm</td></tr><tr><td>short1s</td><td>0–29</td><td>0.1</td><td>21.777 mm</td><td>48.551 mm</td></tr></tbody></table></div><p class="evidence">实现与记录：<a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/results/act7/deployment/fusion_sweep.json">16组执行参数结果</a> · <a href="https://github.com/waker-lin/jaka-teleop/blob/main/dh/experiments/act7/dh-act7-temporal-v4-20261204/temporal_policy.py">融合配置与时间调度</a></p>
+<div data-autoplay-group class="pair">
+<div class="video"><strong>问题：目标附近反复微调</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/temporal-hovering-01-4x.jpg" src="four-speed/temporal-hovering-01-4x.mp4"></video><p class="meta">运行：pZ7l6WAK · <a href="four-speed/temporal-hovering-01-4x.mp4">打开MP4</a></p></div>
+<div class="video"><strong>解决：连续推进与抓取搬运</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/temporal-hovering-02-4x.jpg" src="four-speed/temporal-hovering-02-4x.mp4"></video><p class="meta">运行：OI6c5B0G · <a href="four-speed/temporal-hovering-02-4x.mp4">打开MP4</a></p></div>
+</div>
+</article>
+<article id="dh-wire-command"><span class="case-number">CASE 03</span><h2>DH动作接口：离散解码、有效域投影与状态交接</h2><dl>
+<dt>运行现象</dt><dd>一类运行中策略预测张开但夹爪保持闭合；另一类运行因夹爪回归值轻微越界提前停止。起始夹爪状态也会影响策略能否顺利获得控制。</dd>
+<dt>机制分析</dt><dd>策略输出、动作边界和执行器协议是三个不同层次：夹爪回归输出可能略超[0,1]；旧适配层将0.76线性缩放为760，但native异步接口接受-1／0／1000等离散指令；旧启动门槛还要求模型首目标预测张开，混淆了准备状态与策略动作。</dd>
+<dt>工程修改</dt><dd>对有限回归值投影到[0,1]，再依据当前二值训练契约以0.5阈值解码开／合命令；分别记录model_action、action与dh_wire_target_permille。准备阶段主动张开空爪，经近期反馈确认后交还策略，取消对模型首目标“必须张开”的要求。</dd>
+<dt>验证结果</dt><dd>native假后端验证1000→0→1000指令序列；v3.1启动边界测试通过，vRrgl5xM准备张开约225 ms后获得反馈确认。GQ68qSVx独立运行片段展示释放与撤离。</dd>
+</dl><div class="analysis">
+<h3>按数据契约解码动作</h3><p>有效域投影处理回归数值边界，二值解码处理训练标签到执行器协议的语义转换，两者职责不同。1000→0→1000是底层开—合—开命令验证；原始预测、实际选择动作和报文目标分别留存，便于核对每层转换。</p>
+</div>
+<h3 class="video-grid-title">指令解码与释放行为</h3>
+<div data-autoplay-group class="pair">
+<div class="video"><strong>问题：夹爪保持原目标</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/dh-wire-command-01-4x.jpg" src="four-speed/dh-wire-command-01-4x.mp4"></video><p class="meta">运行：5nM7KF0C · <a href="four-speed/dh-wire-command-01-4x.mp4">打开MP4</a></p></div>
+<div class="video"><strong>解决：释放物体并撤离</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/dh-wire-command-02-4x.jpg" src="four-speed/dh-wire-command-02-4x.mp4"></video><p class="meta">运行：GQ68qSVx · <a href="four-speed/dh-wire-command-02-4x.mp4">打开MP4</a></p></div>
+</div>
+</article>
+<article id="grasp-precision"><span class="case-number">CASE 04</span><h2>双视角条件策略：抓取区域可观测性与空间对位</h2><dl>
+<dt>运行现象</dt><dd>工作台图像中目标与夹爪投影接近对齐，但实际接近与闭合阶段仍存在约1～2 cm的空间偏差。</dd>
+<dt>机制分析</dt><dd>工作台视角的二维投影对齐不足以确定目标是否进入两指之间；腕部相机安装位置又限制了关键抓取区域的持续可见性。结合双视角画面、输入消融和TCP空间误差，分析视觉条件策略的对位依据与执行偏差。</dd>
+<dt>工程修改</dt><dd>开展双相机输入消融、抓取阶段加权训练和TCP误差评估，检查示范接近轨迹、夹持点及腕部视野覆盖，将视觉输入分析与动作空间诊断关联。</dd>
+<dt>验证结果</dt><dd>离线1000步候选在抓取附近样本上的TCP示范目标误差由21.110 mm变为20.646 mm；另附nYOLFP4a独立模型运行的抓取、放置与撤离片段。</dd>
+</dl><div class="analysis">
+<h3>视觉诊断与动作空间诊断</h3><p>相机输入消融用于检查两路视觉是否影响策略输出；TCP评估用于比较预测目标与示范目标。两者与物体在两指之间的实际对位分别考察。1000步加权候选的抓取附近均值误差由21.110降至20.646 mm，但P95由39.86增至44.27 mm，闭合方向与尾部误差共同影响权重选择，因此保留原50k用于后续执行。</p>
+</div>
+<div data-autoplay-group class="pair">
+<div class="video"><strong>问题：接近与闭合时发生偏移</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/grasp-precision-01-4x.jpg" src="four-speed/grasp-precision-01-4x.mp4"></video><p class="meta">运行：GlVC1vnZ · <a href="four-speed/grasp-precision-01-4x.mp4">打开MP4</a></p></div>
+<div class="video"><strong>解决：抓取、放置与撤离</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/grasp-precision-02-4x.jpg" src="four-speed/grasp-precision-02-4x.mp4"></video><p class="meta">运行：nYOLFP4a · <a href="four-speed/grasp-precision-02-4x.mp4">打开MP4</a></p></div>
+</div>
+</article>
+<article id="trial-interruption"><span class="case-number">CASE 05</span><h2>闭环推理时效：观测新鲜度与控制截止期</h2><dl>
+<dt>运行现象</dt><dd>模型执行过程中提前停止，抓取放置动作被打断。</dd>
+<dt>机制分析</dt><dd>tg9Fum1F的策略观测年龄达到251.920 ms，超过250 ms门槛；OI6c5B0G则记录native循环完成迟到约42.752 ms。两类中止分别对应观测时效约束和底层控制截止期约束。</dd>
+<dt>工程修改</dt><dd>观测以复制快照和原始来源时间进入独立模型进程，执行端按绝对时间消费动作；原生关节、DH通信和健康监控分开调度，并记录观测年龄、循环迟到与SDK耗时。</dd>
+<dt>验证结果</dt><dd>vRrgl5xM连续执行29.56秒，原生循环均值8.000002 ms、P99为8.015447 ms；漏截止周期与硬时序超限均为0，视频展示放置、松爪与撤离。</dd>
+</dl><div class="analysis">
+<h3>分离推理时效与原生时序</h3><p>观测年龄按采样源时间计算，预测时域按chunk索引计算，ServoJ迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。</p>
+</div>
+<p class="evidence"><a href="act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json">正常执行时序记录</a></p>
+<div data-autoplay-group class="pair">
+<div class="video"><strong>问题：观测过期停止片段</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/trial-interruption-01-4x.jpg" src="four-speed/trial-interruption-01-4x.mp4"></video><p class="meta">运行：tg9Fum1F · <a href="four-speed/trial-interruption-01-4x.mp4">打开MP4</a></p></div>
+<div class="video"><strong>解决：连续放置、松爪与撤离</strong><video autoplay muted loop controls playsinline preload="none" poster="../readme/debugging4x/trial-interruption-resolved-4x.jpg" src="four-speed/trial-interruption-resolved-4x.mp4"></video><p class="meta">运行：vRrgl5xM · <a href="four-speed/trial-interruption-resolved-4x.mp4">打开MP4</a></p></div>
+</div>
+</article>
+<footer><a href="../index.html">模型演示与训练结果</a> · <a href="../selection/">更多模型执行片段</a> · <a href="https://github.com/waker-lin/jaka-dh-imitation-learning">GitHub仓库</a></footer></main><script src="../autoplay.js"></script></body></html>

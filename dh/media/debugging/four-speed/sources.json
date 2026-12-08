@@ -1,0 +1,116 @@
+[
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/01-before.mp4",
+    "output": "media/debugging/four-speed/chunk-release-01-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/chunk-release-01-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/01-after.mp4",
+    "output": "media/debugging/four-speed/chunk-release-02-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/chunk-release-02-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/03-before.mp4",
+    "output": "media/debugging/four-speed/temporal-hovering-01-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/temporal-hovering-01-4x.gif"
+  },
+  {
+    "source": "media/debugging/result-clips/continuous-OI6c5B0G.mp4",
+    "output": "media/debugging/four-speed/temporal-hovering-02-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/temporal-hovering-02-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/02-before.mp4",
+    "output": "media/debugging/four-speed/dh-wire-command-01-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/dh-wire-command-01-4x.gif"
+  },
+  {
+    "source": "media/debugging/result-clips/release-GQ68qSVx.mp4",
+    "output": "media/debugging/four-speed/dh-wire-command-02-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/dh-wire-command-02-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-extra-cases-20261204/SNbT77lC/dual-camera-preview.mp4",
+    "output": "media/debugging/four-speed/dh-wire-command-03-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/dh-wire-command-03-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-extra-cases-20261204/GQ07N2U9/dual-camera-preview.mp4",
+    "output": "media/debugging/four-speed/dh-wire-command-04-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/dh-wire-command-04-4x.gif",
+    "task_outcome": "failed",
+    "review_source": "user_review"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/05-before.mp4",
+    "output": "media/debugging/four-speed/grasp-precision-01-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/grasp-precision-01-4x.gif"
+  },
+  {
+    "source": "media/debugging/../readme/act-pick-and-place.mp4",
+    "output": "media/debugging/four-speed/grasp-precision-02-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/grasp-precision-02-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/06-before.mp4",
+    "output": "media/debugging/four-speed/trial-interruption-01-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/trial-interruption-01-4x.gif"
+  },
+  {
+    "source": "media/debugging/act7-issue-clips-20261204/06-sdk.mp4",
+    "output": "media/debugging/four-speed/trial-interruption-02-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/trial-interruption-02-4x.gif"
+  },
+  {
+    "source": "media/teleoperation/01_session_20261128_021841_225035_dualview.mp4",
+    "output": "media/teleoperation/four-speed/01_session_20261128_021841_225035_dualview-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/teleoperation/four-speed/01_session_20261128_021841_225035_dualview-4x.gif"
+  },
+  {
+    "source": "media/teleoperation/02_session_20261128_022012_226154_dualview.mp4",
+    "output": "media/teleoperation/four-speed/02_session_20261128_022012_226154_dualview-4x.mp4",
+    "playback_speed": 4,
+    "gif": null
+  },
+  {
+    "source": "media/teleoperation/03_session_20261128_022352_228740_dualview.mp4",
+    "output": "media/teleoperation/four-speed/03_session_20261128_022352_228740_dualview-4x.mp4",
+    "playback_speed": 4,
+    "gif": null
+  },
+  {
+    "source": "media/teleoperation/04_session_20261128_022508_229750_dualview.mp4",
+    "output": "media/teleoperation/four-speed/04_session_20261128_022508_229750_dualview-4x.mp4",
+    "playback_speed": 4,
+    "gif": null
+  },
+  {
+    "source": "media/teleoperation/05_session_20261128_022847_232107_dualview.mp4",
+    "output": "media/teleoperation/four-speed/05_session_20261128_022847_232107_dualview-4x.mp4",
+    "playback_speed": 4,
+    "gif": null
+  },
+  {
+    "source": "media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "source_clip_seconds": [
+      14,
+      25.5
+    ],
+    "output": "media/debugging/four-speed/trial-interruption-resolved-4x.mp4",
+    "playback_speed": 4,
+    "gif": "media/readme/debugging4x/trial-interruption-resolved-4x.gif"
+  }
+]

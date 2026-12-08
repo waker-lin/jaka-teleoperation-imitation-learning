@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BASE="$HOME/data/jaka_trial_20261201/act7_train"
+IMAGE='jaka-lerobot-dev:snapshot-before-raw-mount'
+EXPECTED='sha256:150b3af40810b763ce54ecdf8ff927dde3a36b00f5946feb9617ae823f5e8f1e'
+[[ "$(sudo docker image inspect "$IMAGE" --format '{{.Id}}')" == "$EXPECTED" ]] || { echo 'Pinned image mismatch'; exit 1; }
+printf '%s  %s\n' f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec "$BASE/torch_home/hub/checkpoints/resnet18-f37072fd.pth" | sha256sum --check
+# Refuse a second simultaneous launch of this trial.
+if sudo docker ps --format '{{.Names}}' | grep -q '^jaka-act7-trial-'; then
+  echo 'An ACT7 trial is already running; inspect it before launching another.' >&2
+  exit 1
+fi
+COMMON=(--runtime=nvidia --network none --shm-size=4g --user "$(id -u):$(id -g)"
+ -e HOME=/tmp -e USER=user01 -e LOGNAME=user01 -e PYTHONDONTWRITEBYTECODE=1
+ -e PYTHONPATH=/runtime_deps -e TORCH_HOME=/cache/torch
+ -e TORCHINDUCTOR_CACHE_DIR=/tmp/act7_inductor -e TRITON_CACHE_DIR=/tmp/act7_triton
+ -v "$HOME/data:$HOME/data:ro" -v "$BASE:/out:rw"
+ -v "$BASE/runtime_deps:/runtime_deps:ro" -v "$BASE/torch_home:/cache/torch:ro")
+sudo docker run --rm "${COMMON[@]}" --entrypoint python "$IMAGE" -c 'import h5py,numpy,torch,torchvision,importlib.metadata; from lerobot.policies.act.modeling_act import ACTPolicy; assert importlib.metadata.version("lerobot")=="0.6.2"; assert torch.cuda.is_available(); print("DEPENDENCIES_GPU=PASS",h5py.__version__,numpy.__version__,torch.__version__,torch.cuda.get_device_name(0))'
+
+sudo docker run --rm "${COMMON[@]}" --entrypoint python "$IMAGE" /out/eval_act7.py

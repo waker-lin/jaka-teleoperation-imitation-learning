@@ -1,0 +1,77 @@
+[
+  {
+    "video": "act7-issue-clips-20261204/01-before.mp4",
+    "preview": "../readme/debugging/01-before.gif",
+    "run": "mlRvZUd0"
+  },
+  {
+    "video": "act7-issue-clips-20261204/01-after.mp4",
+    "preview": "../readme/debugging/01-after.gif",
+    "run": "vRrgl5xM"
+  },
+  {
+    "video": "act7-issue-clips-20261204/02-before.mp4",
+    "preview": "../readme/debugging/02-before.gif",
+    "run": "5nM7KF0C"
+  },
+  {
+    "video": "act7-issue-clips-20261204/02-after.mp4",
+    "preview": "../readme/debugging/02-after.gif",
+    "run": "vRrgl5xM"
+  },
+  {
+    "video": "act7-issue-clips-20261204/03-before.mp4",
+    "preview": "../readme/debugging/03-before.gif",
+    "run": "pZ7l6WAK"
+  },
+  {
+    "video": "act7-issue-clips-20261204/03-after.mp4",
+    "preview": "../readme/debugging/03-after.gif",
+    "run": "vRrgl5xM · temporal/standard"
+  },
+  {
+    "video": "act7-issue-clips-20261204/04-before.mp4",
+    "preview": "../readme/debugging/04-before.gif",
+    "run": "1Os5MtQN"
+  },
+  {
+    "video": "act7-issue-clips-20261204/04-after.mp4",
+    "preview": "../readme/debugging/04-after.gif",
+    "run": "vRrgl5xM"
+  },
+  {
+    "video": "act7-issue-clips-20261204/05-before.mp4",
+    "preview": "../readme/debugging/05-before.gif",
+    "run": "GlVC1vnZ"
+  },
+  {
+    "video": "../readme/act-pick-and-place.mp4",
+    "preview": "../readme/debugging/grasp-execution.gif",
+    "run": "nYOLFP4a"
+  },
+  {
+    "video": "act7-issue-clips-20261204/06-before.mp4",
+    "preview": "../readme/debugging/06-before.gif",
+    "run": "tg9Fum1F"
+  },
+  {
+    "video": "act7-issue-clips-20261204/06-sdk.mp4",
+    "preview": "../readme/debugging/06-after.gif",
+    "run": "OI6c5B0G"
+  },
+  {
+    "video": "act7-issue-clips-20261204/07-before.mp4",
+    "preview": "../readme/debugging/07-before.gif",
+    "run": "vRrgl5xM"
+  },
+  {
+    "video": "act7-extra-cases-20261204/SNbT77lC/dual-camera-preview.mp4",
+    "preview": "../readme/debugging/08-before.gif",
+    "run": "SNbT77lC"
+  },
+  {
+    "video": "act7-extra-cases-20261204/GQ07N2U9/dual-camera-preview.mp4",
+    "preview": "../readme/debugging/08-after.gif",
+    "run": "GQ07N2U9"
+  }
+]

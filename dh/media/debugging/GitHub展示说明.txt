@@ -1,0 +1,7 @@
+﻿本目录供后续GitHub展示准备，尚未上传。
+7个问题均有独立问题片段，另有4个结果片段和1个SDK中断片段，共12个。
+请连同HTML、act7-issue-clips-20261204、act7-posttraining-summary-20261204和supporting-evidence目录一起保留相对路径。
+腕部相机安装覆盖限制与徘徊已解决的现场结论，来自用户2026-12-04确认。
+徘徊结果示例vRrgl5xM的实际执行模式是temporal/standard，不写成chunk_commit实机结果。
+预览左工作台、右腕部，15fps；原30fps视频不变。
+片段起止位置和原运行来源见act7-issue-clips-20261204/clip-provenance.json。

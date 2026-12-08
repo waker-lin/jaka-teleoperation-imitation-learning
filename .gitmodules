@@ -1,0 +1,7 @@
+[submodule "rh56/third_party/lerobot"]
+	path = rh56/third_party/lerobot
+	url = https://github.com/huggingface/lerobot.git
+
+[submodule "rh56/third_party/openpi"]
+	path = rh56/third_party/openpi
+	url = https://github.com/Physical-Intelligence/openpi.git

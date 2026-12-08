@@ -1,0 +1,48 @@
+{
+  "command_count": 535,
+  "outcome": "fault",
+  "mode": "DH7_model_closed_loop",
+  "maximum_trial_seconds": 60.0,
+  "run_output_joint_velocity_limits_rad_s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "executor_revision": "v4_absolute_time_temporal_20261204",
+  "temporal_profile": "standard",
+  "temporal_settings": {
+    "max_source_horizon": 59,
+    "coefficient": 0.01
+  },
+  "execution_mode": "absolute_time_overlap_ensemble_coeff_0.01",
+  "forecast_horizon_steps": 60,
+  "live_prediction_watchdog_ms": 250,
+  "control_mode": "temporal",
+  "startup_seed_rad": [
+    -4.8692939970777775,
+    -0.2865481517044444,
+    -1.2057955997566667,
+    -0.023282691824444448,
+    -1.4484836281066669,
+    -3.0100122299366667
+  ],
+  "startup_open_requested_ns": 111861346006835,
+  "startup_open_confirmed_query_ns": 111861625116714,
+  "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+  "first_target_minus_measured_rad": [
+    0.0030124722481597033,
+    0.019669636797284895,
+    -0.197389387156105,
+    0.010361776197451763,
+    0.06486290044465459,
+    -0.03630603406268085
+  ],
+  "startup_jump_boundary_rad": 0.22,
+  "error": "policy observation expired or future: age_ms=251.920 limit_ms=250",
+  "native_outcome": "operator_stop_command",
+  "native_stop_classification": "normal_clutch_release",
+  "terminal_timing_fault": null
+}

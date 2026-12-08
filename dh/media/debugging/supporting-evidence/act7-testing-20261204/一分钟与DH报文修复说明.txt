@@ -1,0 +1,22 @@
+2026-12-04，用户授权模型动作时长从30秒延长至60秒。
+已更新dh-act7-shadow、dh-act7-executor-v31-20261204、dh-act7-temporal-v4-20261204。
+启动脚本默认60秒，validate_trial_duration最大60秒，外层采集默认80秒。
+原文件保留.before-60s-20261204与.before-binary-wire-20261204备份。
+未更改native二进制、机械臂速度/跟踪/deadline或原采集baseline。
+
+重要根因：native AsyncDhOutput::run只接受position=-1/0/1000。
+原Python send_action把回归输出0.76编码为760，被native静默忽略。
+5nM7KF0C后段模型/融合输出约0.57~0.88，但最后native dh_position仍0；仅cmd写入socket不等于SDK执行。
+已改为训练二值标签的0.5阈值解码：<0.5 -> 0，>=0.5 -> 1000。
+action日志现为实际下发的7维目标；新增model_action保存连续预测、dh_wire_target_permille保存报文目标。
+旧记录action字段仍是旧连续值，分析时需要按执行器版本区分。
+
+验证：原入口9项边界测试；v31/v4各15项边界测试；融合7项测试。
+v4真实native假后端确认DH执行序列[1000,0,1000]，输入中断>250ms仍停止。
+并在v31补入v4已验证的同周期重复保持/模型发布时间戳修正。
+这些是离线验证，尚不能证明实机抓取对位精度或任务成功率提高。
+
+第二轮v31：bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-executor-v31-20261204/run_clean58_model.sh"
+第一轮原入口：bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-shadow/run_model.sh"
+统一融合：bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/run_trial.sh" second
+统一融合末尾first选择首轮权重。时间延长不代表可以忽视目标错位或盒沿擦碰，q停止并保留急停。

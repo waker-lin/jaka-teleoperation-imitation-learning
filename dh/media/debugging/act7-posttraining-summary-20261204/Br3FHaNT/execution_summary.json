@@ -1,0 +1,23 @@
+{
+  "command_count": 11,
+  "outcome": "fault",
+  "mode": "DH7_model_closed_loop",
+  "maximum_trial_seconds": 30.0,
+  "run_output_joint_velocity_limits_rad_s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "startup_seed_rad": [
+    -4.696244604694444,
+    -0.5204920806511111,
+    -0.7422187050422222,
+    -0.029269171056666668,
+    -1.8226473067666669,
+    -2.2876030115666666
+  ],
+  "error": "JAKA publication failed"
+}

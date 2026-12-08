@@ -1,0 +1,23 @@
+V4统一ACT执行器（2026-12-04）：first/second只选择权重及其配套归一化，执行策略相同。
+原理复用仓库AbsoluteTimeTemporalEnsembler，系数0.01；同一个绝对控制tick的多个预测加权。
+完整融合state对应的7维action，不单独把夹爪提前松开，也不使用固定秒数松爪。
+60步(约2秒)内保留历史预测的未来点，不再每次新推理只使用前几步。
+历史预测是预测计划，不是新观测。commands.temporal记录源查询时间、horizon和权重。
+当前模型观测<=250ms、native状态<=100ms的门槛保留；无新推理即停，不允许旧预测兜底。
+旧send_action的observation_ns在v4指最新实时验证观测；完整历史来源保留在temporal.contributors。
+DH指令失效期仍为最新实时观测+250ms。native watchdog、跟踪、速度/加速度/jerk及deadline未修改。
+保留v3.1启动主动张开、实测确认与首目标跳变检查；修正同周期保持/模型两次发布的时间戳顺序问题。
+
+离线三轮记录回放：
+mlRvZUd0：旧消费方式不张开；融合16.567秒跨张开阈值。
+GQ07N2U9：融合5.833秒闭合，17.633秒张开。
+hwg42R4a：阈值往返25次变1次，但该轮有人工干预，不能当作自主抓取验收。
+固定执行1秒chunk回放出现更大目标跳变，未用于真机执行。
+回放输入来自旧轨迹，新的实际动作会改变后续输入；以上不等于实机成功率，也不能保证正确松爪位置。
+14项边界测试+7项时间融合测试；真实native假后端正常/过期停止集成测试。
+未自动试跑真机；未更改权重或baseline；SDK偶发发送阻塞仍受原保护约束。
+
+统一命令：
+bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/run_trial.sh" second
+bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/run_trial.sh" first
+测试需在场，夹爪起始为空，准备急停；接近盒沿有擦碰趋势则q停止。每轮30秒上限保留。

@@ -1,0 +1,183 @@
+{
+  "evaluation": "logged-input selector replay",
+  "source_record": "dh-act7-temporal-v4-20261204/replay_comparison.json",
+  "chunk_size": 60,
+  "action_fps": 30,
+  "runs": {
+    "mlRvZUd0": {
+      "latest": {
+        "samples": 901,
+        "dh_min": 0.0,
+        "dh_max": 0.013647819646621429,
+        "crossings": []
+      },
+      "temporal": {
+        "samples": 901,
+        "dh_min": 0.00028938825412438973,
+        "dh_max": 0.8792018991743106,
+        "crossings": [
+          {
+            "seconds": 16.567,
+            "opening": true
+          }
+        ]
+      }
+    },
+    "hwg42R4a": {
+      "latest": {
+        "samples": 901,
+        "dh_min": 0.0,
+        "dh_max": 1.0,
+        "crossings": [
+          {
+            "seconds": 16.733,
+            "opening": false
+          },
+          {
+            "seconds": 19.267,
+            "opening": true
+          },
+          {
+            "seconds": 19.3,
+            "opening": false
+          },
+          {
+            "seconds": 22.167,
+            "opening": true
+          },
+          {
+            "seconds": 22.833,
+            "opening": false
+          },
+          {
+            "seconds": 22.867,
+            "opening": true
+          },
+          {
+            "seconds": 22.933,
+            "opening": false
+          },
+          {
+            "seconds": 23.0,
+            "opening": true
+          },
+          {
+            "seconds": 23.1,
+            "opening": false
+          },
+          {
+            "seconds": 25.2,
+            "opening": true
+          },
+          {
+            "seconds": 25.6,
+            "opening": false
+          },
+          {
+            "seconds": 25.7,
+            "opening": true
+          },
+          {
+            "seconds": 25.767,
+            "opening": false
+          },
+          {
+            "seconds": 25.8,
+            "opening": true
+          },
+          {
+            "seconds": 26.433,
+            "opening": false
+          },
+          {
+            "seconds": 26.5,
+            "opening": true
+          },
+          {
+            "seconds": 26.567,
+            "opening": false
+          },
+          {
+            "seconds": 27.3,
+            "opening": true
+          },
+          {
+            "seconds": 28.2,
+            "opening": false
+          },
+          {
+            "seconds": 29.033,
+            "opening": true
+          },
+          {
+            "seconds": 29.067,
+            "opening": false
+          },
+          {
+            "seconds": 29.3,
+            "opening": true
+          },
+          {
+            "seconds": 29.333,
+            "opening": false
+          },
+          {
+            "seconds": 29.433,
+            "opening": true
+          },
+          {
+            "seconds": 29.467,
+            "opening": false
+          }
+        ]
+      },
+      "temporal": {
+        "samples": 901,
+        "dh_min": 0.0,
+        "dh_max": 0.9973986850635106,
+        "crossings": [
+          {
+            "seconds": 16.733,
+            "opening": false
+          }
+        ]
+      }
+    },
+    "GQ07N2U9": {
+      "latest": {
+        "samples": 901,
+        "dh_min": 0.0,
+        "dh_max": 1.0,
+        "crossings": [
+          {
+            "seconds": 5.7,
+            "opening": false
+          },
+          {
+            "seconds": 5.8,
+            "opening": true
+          },
+          {
+            "seconds": 5.867,
+            "opening": false
+          }
+        ]
+      },
+      "temporal": {
+        "samples": 901,
+        "dh_min": 0.0,
+        "dh_max": 0.9950264779050078,
+        "crossings": [
+          {
+            "seconds": 5.833,
+            "opening": false
+          },
+          {
+            "seconds": 17.633,
+            "opening": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+[
+  {
+    "path": "media/debugging/act7-extra-cases-20261204/GQ07N2U9/dual-camera-preview.mp4",
+    "bytes": 619320,
+    "kind": "debugging_evidence",
+    "task_outcome": "failed",
+    "review_source": "user_review"
+  },
+  {
+    "path": "media/debugging/act7-extra-cases-20261204/SNbT77lC/dual-camera-preview.mp4",
+    "bytes": 197711,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/01-after.mp4",
+    "bytes": 543304,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/01-before.mp4",
+    "bytes": 435674,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/02-after.mp4",
+    "bytes": 379229,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/02-before.mp4",
+    "bytes": 503422,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/03-after.mp4",
+    "bytes": 543304,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/03-before.mp4",
+    "bytes": 420199,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/04-after.mp4",
+    "bytes": 104766,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/04-before.mp4",
+    "bytes": 67859,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/05-before.mp4",
+    "bytes": 222660,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/06-before.mp4",
+    "bytes": 247368,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/06-sdk.mp4",
+    "bytes": 110728,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-issue-clips-20261204/07-before.mp4",
+    "bytes": 235493,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/1Os5MtQN/dual-camera-preview.mp4",
+    "bytes": 64059,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/5bGFXPhI/dual-camera-preview.mp4",
+    "bytes": 1517973,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/5nM7KF0C/dual-camera-preview.mp4",
+    "bytes": 819333,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/AhHRDFDJ/dual-camera-preview.mp4",
+    "bytes": 927376,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/Br3FHaNT/dual-camera-preview.mp4",
+    "bytes": 37340,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/DCVzSoiZ/dual-camera-preview.mp4",
+    "bytes": 1269369,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/F5GeUQv0/dual-camera-preview.mp4",
+    "bytes": 1040601,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/GlVC1vnZ/dual-camera-preview.mp4",
+    "bytes": 1259706,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/mlRvZUd0/dual-camera-preview.mp4",
+    "bytes": 490604,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/OI6c5B0G/dual-camera-preview.mp4",
+    "bytes": 683207,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/pZ7l6WAK/dual-camera-preview.mp4",
+    "bytes": 584709,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/tg9Fum1F/dual-camera-preview.mp4",
+    "bytes": 464769,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "bytes": 623155,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-additional-20261204/1Os5MtQN/dual-camera-preview.mp4",
+    "bytes": 64059,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-additional-20261204/5bGFXPhI/dual-camera-preview.mp4",
+    "bytes": 1517973,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-additional-20261204/AhHRDFDJ/dual-camera-preview.mp4",
+    "bytes": 927376,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-additional-20261204/F5GeUQv0/dual-camera-preview.mp4",
+    "bytes": 1040601,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/debugging/act7-posttraining-summary-additional-20261204/GlVC1vnZ/dual-camera-preview.mp4",
+    "bytes": 1259706,
+    "kind": "debugging_evidence"
+  },
+  {
+    "path": "media/teleoperation/01_session_20261128_021841_225035_dualview.mp4",
+    "bytes": 5377881,
+    "kind": "human_teleoperation"
+  },
+  {
+    "path": "media/teleoperation/02_session_20261128_022012_226154_dualview.mp4",
+    "bytes": 4985275,
+    "kind": "human_teleoperation"
+  },
+  {
+    "path": "media/teleoperation/03_session_20261128_022352_228740_dualview.mp4",
+    "bytes": 5251091,
+    "kind": "human_teleoperation"
+  },
+  {
+    "path": "media/teleoperation/04_session_20261128_022508_229750_dualview.mp4",
+    "bytes": 4829089,
+    "kind": "human_teleoperation"
+  },
+  {
+    "path": "media/teleoperation/05_session_20261128_022847_232107_dualview.mp4",
+    "bytes": 5174605,
+    "kind": "human_teleoperation"
+  }
+]

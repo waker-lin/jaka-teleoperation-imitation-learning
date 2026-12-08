@@ -1,0 +1,597 @@
+[
+  {
+    "run": "shadow-live-GQ07N2U9",
+    "outcome": "duration_complete",
+    "count": 901,
+    "raw_min": -0.02328130474276846,
+    "projection": 0.02328130474276846,
+    "sec": 6.1,
+    "sample": {
+      "now_ns": 88744297307783,
+      "input_ns": 88744224685661,
+      "chunk_index": 2,
+      "action": [
+        -4.210262788722692,
+        -0.45107720236708526,
+        -1.3633661307894571,
+        -0.10356199695494592,
+        -1.375960943459025,
+        -2.7742683226525853,
+        0.0
+      ],
+      "raw_gripper": -0.02328130474276846,
+      "gripper_projection": 0.02328130474276846,
+      "measured": [
+        -4.198389444055556,
+        -0.4427376638011111,
+        -1.333902764667778,
+        -0.09697049158666668,
+        -1.4225654891566668,
+        -2.7890011905266667
+      ]
+    },
+    "summary": {
+      "command_count": 901,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "startup_seed_rad": [
+        -4.503752244775555,
+        0.004939281698888889,
+        -1.540462478117778,
+        -0.06534512608,
+        -1.458397098088889,
+        -3.111084245195556
+      ],
+      "first_target_minus_measured_rad": [
+        0.11615291718044318,
+        -0.12550890877287516,
+        0.15081204635865908,
+        1.4468202279641074e-05,
+        -0.0420297737347437,
+        0.08336464144706524
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-hwg42R4a",
+    "outcome": "duration_complete",
+    "count": 901,
+    "raw_min": -0.03124139972829254,
+    "projection": 0.03124139972829254,
+    "sec": 17.533,
+    "sample": {
+      "now_ns": 90584024589797,
+      "input_ns": 90583964813138,
+      "chunk_index": 1,
+      "action": [
+        -4.277351993268884,
+        -0.6667570282324258,
+        -1.0514461269575908,
+        -0.10881309260949129,
+        -1.4606769856012112,
+        -2.242137670787029,
+        0.0
+      ],
+      "raw_gripper": -0.03124139972829254,
+      "gripper_projection": 0.03124139972829254,
+      "measured": [
+        -4.248305859811111,
+        -0.6631203846911111,
+        -1.0567095775944446,
+        -0.12974777438,
+        -1.408306149411111,
+        -2.28016790908
+      ]
+    },
+    "summary": {
+      "command_count": 901,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3.1_open_feedback_gate_20261204",
+      "startup_seed_rad": [
+        -4.632470274914445,
+        -0.26279422099000005,
+        -1.2121485981255553,
+        -0.01593485579888889,
+        -1.4416419375555554,
+        -3.26427179103
+      ],
+      "startup_open_requested_ns": 90566191260544,
+      "startup_open_confirmed_query_ns": 90566412217623,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.08442660290511306,
+        -0.0048592623132705515,
+        0.00047435183021660166,
+        -0.02735405205287228,
+        -0.031496073899966115,
+        0.08586777943654367
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-xn0Gjt31",
+    "outcome": "duration_complete",
+    "count": 901,
+    "raw_min": -0.02247236674847175,
+    "projection": 0.02247236674847175,
+    "sec": 13.267,
+    "sample": {
+      "now_ns": 91259536715427,
+      "input_ns": 91259496631917,
+      "chunk_index": 1,
+      "action": [
+        -4.27001515210216,
+        -0.7731782605007743,
+        -0.8737077019363548,
+        -0.19885570015863435,
+        -1.4754667894854068,
+        -2.2953719564972612,
+        0.0
+      ],
+      "raw_gripper": -0.02247236674847175,
+      "gripper_projection": 0.02247236674847175,
+      "measured": [
+        -4.208198194284444,
+        -0.81005965191,
+        -0.8571486343255555,
+        -0.2572615273555555,
+        -1.4078000039366667,
+        -2.2682822170766666
+      ]
+    },
+    "summary": {
+      "command_count": 901,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3.1_open_feedback_gate_20261204",
+      "startup_seed_rad": [
+        -4.803791791367778,
+        -0.9008691313422221,
+        -0.6279694541555555,
+        -0.15224506805444446,
+        -1.2819443137222222,
+        -3.276279656078889
+      ],
+      "startup_open_requested_ns": 91244536769784,
+      "startup_open_confirmed_query_ns": 91246185754157,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.02807858961596832,
+        0.038894488604410804,
+        -0.0028878620776756625,
+        0.03406808309072032,
+        -0.05637224020843612,
+        0.019426198525696936
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-GdvEgtXw",
+    "outcome": "duration_complete",
+    "count": 901,
+    "raw_min": -0.022669375140191628,
+    "projection": 0.022669375140191628,
+    "sec": 16.133,
+    "sample": {
+      "now_ns": 90425648975261,
+      "input_ns": 90425584290716,
+      "chunk_index": 1,
+      "action": [
+        -4.282805012005575,
+        -0.6715304432024586,
+        -1.0406716217374754,
+        -0.10959148564363914,
+        -1.4362464099499876,
+        -2.227890596154472,
+        0.0
+      ],
+      "raw_gripper": -0.022669375140191628,
+      "gripper_projection": 0.022669375140191628,
+      "measured": [
+        -4.2625477462644445,
+        -0.6497162562644445,
+        -1.0783865665344443,
+        -0.13843951390666667,
+        -1.3707466645488888,
+        -2.2319095560855557
+      ]
+    },
+    "summary": {
+      "command_count": 901,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3.1_open_feedback_gate_20261204",
+      "startup_seed_rad": [
+        -4.523457011694445,
+        -0.44345324878222225,
+        -0.8565203158055557,
+        0.007906341376666667,
+        -1.585177812791111,
+        -3.1540367973544443
+      ],
+      "startup_open_requested_ns": 90407315629502,
+      "startup_open_confirmed_query_ns": 90409441255287,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.12728906966467513,
+        -0.031130853753129517,
+        -0.07201250679162341,
+        -0.050836440593283946,
+        0.03364878358024215,
+        0.09875458493280709
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-Vkt3nRdX",
+    "outcome": "duration_complete",
+    "count": 901,
+    "raw_min": -0.026575278141769965,
+    "projection": 0.026575278141769965,
+    "sec": 9.467,
+    "sample": {
+      "now_ns": 90323749058352,
+      "input_ns": 90323704902334,
+      "chunk_index": 1,
+      "action": [
+        -4.229503528408195,
+        -0.4935798377580925,
+        -1.3461089466849852,
+        -0.14084812188694457,
+        -1.2811894721412818,
+        -2.6072888457716568,
+        0.0
+      ],
+      "raw_gripper": -0.026575278141769965,
+      "gripper_projection": 0.026575278141769965,
+      "measured": [
+        -4.197708765658889,
+        -0.5474748704266666,
+        -1.2706520336544445,
+        -0.10967648832444445,
+        -1.271646871311111,
+        -2.712974649606667
+      ]
+    },
+    "summary": {
+      "command_count": 901,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3.1_open_feedback_gate_20261204",
+      "startup_seed_rad": [
+        -4.620671849372222,
+        -0.18584265558222224,
+        -1.176508975407778,
+        0.03593632868555556,
+        -1.4990981755511112,
+        -3.4799072164355556
+      ],
+      "startup_open_requested_ns": 90313949017170,
+      "startup_open_confirmed_query_ns": 90314218949545,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.11723255238907537,
+        -0.03458181041561417,
+        0.01126913392231832,
+        -0.054337110900138555,
+        -0.01942768060193445,
+        0.13598481329527656
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-7tdAmpGj",
+    "outcome": "operator_stop",
+    "count": 760,
+    "raw_min": -0.02046358372597179,
+    "projection": 0.02046358372597179,
+    "sec": 9.1,
+    "sample": {
+      "now_ns": 90104456017980,
+      "input_ns": 90104358034121,
+      "chunk_index": 2,
+      "action": [
+        -4.203729224327201,
+        -0.5235290958689371,
+        -1.311695650457202,
+        -0.14204368753885188,
+        -1.2559158680857998,
+        -2.742287638971166,
+        0.0
+      ],
+      "raw_gripper": -0.02046358372597179,
+      "gripper_projection": 0.02046358372597179,
+      "measured": [
+        -4.1891741057622225,
+        -0.5436875060144445,
+        -1.2807051299744445,
+        -0.1076868130111111,
+        -1.2606338439188889,
+        -2.7517733182166664
+      ]
+    },
+    "summary": {
+      "command_count": 760,
+      "outcome": "operator_stop",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3.1_open_feedback_gate_20261204",
+      "startup_seed_rad": [
+        -4.653850557886667,
+        -0.24750513700333332,
+        -1.270704393531111,
+        -0.037943457291111114,
+        -1.401377192398889,
+        -3.2891252791544447
+      ],
+      "startup_open_requested_ns": 90094989307611,
+      "startup_open_confirmed_query_ns": 90095265741844,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.06384142303832707,
+        0.03580704478539773,
+        -0.03506689372650085,
+        -0.01033341553073596,
+        -0.049850936454296946,
+        0.06665866803113873
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-z3YEloMs",
+    "outcome": "operator_stop",
+    "count": 576,
+    "raw_min": -0.02002810361542351,
+    "projection": 0.02002810361542351,
+    "sec": 17.533,
+    "sample": {
+      "now_ns": 89755715540028,
+      "input_ns": 89755663980472,
+      "chunk_index": 1,
+      "action": [
+        -4.298464551453142,
+        -0.6092745987660507,
+        -1.106796920747344,
+        -0.0705122444238993,
+        -1.4352275042079587,
+        -2.2801339570749004,
+        0.0
+      ],
+      "raw_gripper": -0.02002810361542351,
+      "gripper_projection": 0.02002810361542351,
+      "measured": [
+        -4.286196957225556,
+        -0.6196267804733334,
+        -1.0951940869444445,
+        -0.06911503719999999,
+        -1.4423226159522222,
+        -2.2656816765355554
+      ]
+    },
+    "summary": {
+      "command_count": 576,
+      "outcome": "operator_stop",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 30.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v3_open_start_20261204",
+      "startup_seed_rad": [
+        -4.242668446423333,
+        -0.5765171486844444,
+        -0.9236456776922222,
+        -0.15013321969555557,
+        -1.3646554655633334,
+        -2.22770331266
+      ],
+      "startup_open_requested_ns": 89737915499845,
+      "startup_open_confirmed_query_ns": 89738082326675,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        0.00933961043495124,
+        -0.048971941472555236,
+        -0.034970867221064905,
+        -0.007461165182397006,
+        -0.0372492070701933,
+        -0.09550474299975642
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  },
+  {
+    "run": "shadow-live-DCVzSoiZ",
+    "outcome": "duration_complete",
+    "count": 1801,
+    "raw_min": -0.0222926347430471,
+    "projection": 0.0222926347430471,
+    "sec": 0.0,
+    "sample": {
+      "now_ns": 107530983462341,
+      "input_ns": 107530918615731,
+      "chunk_index": 1,
+      "action": [
+        -4.2286386698251235,
+        -0.6760214725307896,
+        -1.0892204398453347,
+        -0.2774582724172627,
+        -1.2535460083814483,
+        -2.2605501464880513,
+        0.0
+      ],
+      "model_action": [
+        -4.2286386698251235,
+        -0.6760214725307896,
+        -1.0892204398453347,
+        -0.2774582724172627,
+        -1.2535460083814483,
+        -2.2605501464880513,
+        0.0
+      ],
+      "dh_wire_target_permille": 0,
+      "raw_gripper": -0.0222926347430471,
+      "gripper_projection": 0.0222926347430471,
+      "measured": [
+        -4.1979705650422225,
+        -0.6518630112077778,
+        -1.1271685182955553,
+        -0.32429962278111113,
+        -1.13709944157,
+        -2.302700109338889
+      ],
+      "temporal": {
+        "command_tick": 1,
+        "fallback_used": false,
+        "fallback_action_age_ticks": null,
+        "num_contributors": 1,
+        "oldest_contributing_prediction_age_ticks": 1,
+        "newest_contributing_prediction_age_ticks": 1,
+        "contributors": [
+          {
+            "query_id": 107530918615731,
+            "query_timestamp_ns": 107530918615731,
+            "query_command_tick": 0,
+            "source_horizon": 1,
+            "target_command_tick": 1,
+            "ensemble_weight": 1.0
+          }
+        ],
+        "live_observation_ns": 107530918615731,
+        "oldest_forecast_observation_ns": 107530918615731,
+        "historical_forecasts_are_not_fresh_observations": true
+      }
+    },
+    "summary": {
+      "command_count": 1801,
+      "outcome": "duration_complete",
+      "mode": "DH7_model_closed_loop",
+      "maximum_trial_seconds": 60.0,
+      "run_output_joint_velocity_limits_rad_s": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "executor_revision": "v4_absolute_time_temporal_20261204",
+      "temporal_profile": "short1s",
+      "temporal_settings": {
+        "max_source_horizon": 29,
+        "coefficient": 0.1
+      },
+      "execution_mode": "absolute_time_overlap_ensemble_coeff_0.1",
+      "forecast_horizon_steps": 60,
+      "live_prediction_watchdog_ms": 250,
+      "startup_seed_rad": [
+        -4.197988018334444,
+        -0.6518630112077778,
+        -1.127185971587778,
+        -0.3243170760733334,
+        -1.13709944157,
+        -2.302700109338889
+      ],
+      "startup_open_requested_ns": 107529316793546,
+      "startup_open_confirmed_query_ns": 107530860400353,
+      "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+      "first_target_minus_measured_rad": [
+        -0.03066810478290094,
+        -0.024158461323011804,
+        0.037948078450220635,
+        0.046841350363848455,
+        -0.11644656681144827,
+        0.0421499628508375
+      ],
+      "startup_jump_boundary_rad": 0.22,
+      "native_outcome": "operator_stop_command",
+      "native_stop_classification": "normal_clutch_release",
+      "terminal_timing_fault": null
+    }
+  }
+]

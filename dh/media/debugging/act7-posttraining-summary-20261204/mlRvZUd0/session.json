@@ -1,0 +1,24 @@
+{
+  "schema": "jaka_dh_raw_session.v1",
+  "task": "Pick up a vegetable and place it in the box",
+  "operator": "user01",
+  "cameras_only": false,
+  "started_ns": 90974651589287,
+  "status": "closed",
+  "training_ready": false,
+  "robot_returncode": 0,
+  "dh_feedback_source": "native-cache",
+  "git_head": "463b285a604cf9a129552cee54b6c54bcb3b5a12",
+  "source_provenance": {
+    "kind": "git",
+    "git_head": "463b285a604cf9a129552cee54b6c54bcb3b5a12",
+    "error": null
+  },
+  "bounded_duration_sec": 60.0,
+  "capture_adapter_sha256": "b434d018abdb9c9aaf56054dc55adfc5fb91160c09366c86df8445b450fc6d30",
+  "capture_baseline_manifest_sha256": "15a1c94fe4a9808cb0798ed139b146b928e991b9cfd828be794b98a48eb3ba34",
+  "native_worker_path": "/home/user01/.cache/embodied-hand-lab/health-repair-20261127-qqDPId/build/jaka_servo_worker",
+  "native_worker_sha256": "3e51c5cc03c540d80ab55eb72f9bafadefac5d9b452c04b1b97a2473580ab373",
+  "ended_ns": 91017432184439,
+  "control_error": "missing_teleop_summary"
+}

@@ -1,0 +1,23 @@
+{
+  "command_count": 404,
+  "outcome": "fault",
+  "mode": "DH7_model_closed_loop",
+  "maximum_trial_seconds": 30.0,
+  "run_output_joint_velocity_limits_rad_s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "startup_seed_rad": [
+    -4.3144363840411115,
+    -0.6256830728744444,
+    -1.0547024489888888,
+    -0.04852015237777778,
+    -1.5026586471644445,
+    -2.2562045388588885
+  ],
+  "error": "DH target exceeds bounded projection tolerance"
+}

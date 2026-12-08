@@ -1,0 +1,3949 @@
+{
+  "episodes": [
+    {
+      "session": "session_20261127_103620_2946791",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 869,
+      "trim": 3,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 869,
+        "wrist": 869
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.1946,
+          "median": 12.205833,
+          "p99": 23.16923188,
+          "max": 36.843613
+        },
+        "wrist_ms": {
+          "min": 0.075875,
+          "median": 11.73912,
+          "p99": 22.564052479999997,
+          "max": 23.351804
+        },
+        "arm_ms": {
+          "min": 0.328423,
+          "median": 3.137022,
+          "p99": 7.1297984,
+          "max": 7.149912
+        },
+        "native_ms": {
+          "min": 0.13145,
+          "median": 3.09843,
+          "p99": 7.08113656,
+          "max": 7.102551
+        },
+        "dh_query_ms": {
+          "min": 0.498082,
+          "median": 30.208426,
+          "p99": 57.247725119999984,
+          "max": 60.688851
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.002584,
+          "median": 0.449314,
+          "p99": 3.5746805599999987,
+          "max": 36.498199
+        },
+        "accepted_target_age_ms": {
+          "min": 1.047273,
+          "median": 3.757971,
+          "p99": 5783.578481559998,
+          "max": 6072.911815
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 1,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658865185,
+      "seconds_to_first_close_after_trim": 12.233333333333333
+    },
+    {
+      "session": "session_20261127_110420_2972955",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 514,
+      "trim": 60,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 514,
+        "wrist": 514
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.015077,
+          "median": 5.7897085,
+          "p99": 34.59566718,
+          "max": 36.316629
+        },
+        "wrist_ms": {
+          "min": 8.376124,
+          "median": 16.603454499999998,
+          "p99": 22.96072013,
+          "max": 23.415581
+        },
+        "arm_ms": {
+          "min": 0.096749,
+          "median": 4.13577,
+          "p99": 8.14539454,
+          "max": 8.175194
+        },
+        "native_ms": {
+          "min": 0.00177,
+          "median": 4.0511655,
+          "p99": 8.08273819,
+          "max": 8.108248
+        },
+        "dh_query_ms": {
+          "min": 0.691139,
+          "median": 30.202261,
+          "p99": 59.62816335,
+          "max": 72.17076
+        },
+        "camera_pair_skew_ms": {
+          "min": 6.176607,
+          "median": 12.2138765,
+          "p99": 23.647448460000003,
+          "max": 24.874553
+        },
+        "accepted_target_age_ms": {
+          "min": 0.05882,
+          "median": 3.1398625,
+          "p99": 1945.3211417100001,
+          "max": 2116.321142
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 24,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.001999999965873796,
+      "seconds_to_first_close_after_trim": 7.166666666666667
+    },
+    {
+      "session": "session_20261127_110952_2980276",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 610,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 610,
+        "wrist": 610
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 11.007186,
+          "median": 22.777441,
+          "p99": 30.69046908,
+          "max": 30.946637
+        },
+        "wrist_ms": {
+          "min": 0.018136,
+          "median": 7.733219999999999,
+          "p99": 34.23402015,
+          "max": 34.982803
+        },
+        "arm_ms": {
+          "min": 1.02362,
+          "median": 4.4053325,
+          "p99": 7.7769581500000005,
+          "max": 7.778876
+        },
+        "native_ms": {
+          "min": 0.858664,
+          "median": 4.307408000000001,
+          "p99": 7.72668992,
+          "max": 7.732431
+        },
+        "dh_query_ms": {
+          "min": 2.2928,
+          "median": 30.027684999999998,
+          "p99": 57.146397519999994,
+          "max": 60.264356
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.382023,
+          "median": 16.2348045,
+          "p99": 18.80619245,
+          "max": 21.357885
+        },
+        "accepted_target_age_ms": {
+          "min": 0.002077,
+          "median": 15.977598,
+          "p99": 4329.033620029999,
+          "max": 4532.03362
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 21
+      },
+      "prefix_joint_range_max_deg": 0.01499999974410436,
+      "seconds_to_first_close_after_trim": 10.966666666666667
+    },
+    {
+      "session": "session_20261127_175004_3277830",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 525,
+      "trim": 1,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 525,
+        "wrist": 525
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 10.541493,
+          "median": 20.5087,
+          "p99": 26.9925146,
+          "max": 27.59251
+        },
+        "wrist_ms": {
+          "min": 10.743758,
+          "median": 19.280818,
+          "p99": 25.83129896,
+          "max": 26.094612
+        },
+        "arm_ms": {
+          "min": 0.692956,
+          "median": 3.463174,
+          "p99": 7.4610692,
+          "max": 7.462683
+        },
+        "native_ms": {
+          "min": 0.520272,
+          "median": 3.439059,
+          "p99": 7.43436168,
+          "max": 7.437277
+        },
+        "dh_query_ms": {
+          "min": 2.790346,
+          "median": 30.206691,
+          "p99": 57.81357996,
+          "max": 65.608345
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.000583,
+          "median": 1.028534,
+          "p99": 4.06209224,
+          "max": 5.131238
+        },
+        "accepted_target_age_ms": {
+          "min": 1.023348,
+          "median": 5.776147,
+          "p99": 3547.5679070799997,
+          "max": 3722.234574
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.001999999965924685,
+      "seconds_to_first_close_after_trim": 8.9
+    },
+    {
+      "session": "session_20261127_181311_3305971",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 582,
+      "trim": 26,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 582,
+        "wrist": 582
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.099784,
+          "median": 8.1583605,
+          "p99": 15.395651999999998,
+          "max": 15.545933
+        },
+        "wrist_ms": {
+          "min": 0.003622,
+          "median": 26.5573555,
+          "p99": 34.0227718,
+          "max": 35.51151
+        },
+        "arm_ms": {
+          "min": 0.068472,
+          "median": 3.669411,
+          "p99": 7.02810266,
+          "max": 7.0353
+        },
+        "native_ms": {
+          "min": 0.010445,
+          "median": 3.5736895000000004,
+          "p99": 6.97556953,
+          "max": 6.995773
+        },
+        "dh_query_ms": {
+          "min": 0.476539,
+          "median": 30.199720499999998,
+          "p99": 58.11483391999993,
+          "max": 72.828196
+        },
+        "camera_pair_skew_ms": {
+          "min": 5.595527,
+          "median": 22.7532675,
+          "p99": 26.516486799999996,
+          "max": 27.574292
+        },
+        "accepted_target_age_ms": {
+          "min": 6.264341,
+          "median": 12.213246999999999,
+          "p99": 1035.0037132699981,
+          "max": 1228.67038
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 24
+      },
+      "prefix_joint_range_max_deg": 0.000999999982936898,
+      "seconds_to_first_close_after_trim": 5.666666666666667
+    },
+    {
+      "session": "session_20261127_202649_37800",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 817,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 817,
+        "wrist": 817
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 8.490348,
+          "median": 21.723738,
+          "p99": 31.72172484,
+          "max": 32.616465
+        },
+        "wrist_ms": {
+          "min": 0.017455,
+          "median": 23.156757,
+          "p99": 33.4106204,
+          "max": 34.885961
+        },
+        "arm_ms": {
+          "min": 0.244554,
+          "median": 3.003682,
+          "p99": 6.99533408,
+          "max": 6.99837
+        },
+        "native_ms": {
+          "min": 0.076357,
+          "median": 2.974311,
+          "p99": 6.943654840000001,
+          "max": 6.95695
+        },
+        "dh_query_ms": {
+          "min": 0.520434,
+          "median": 29.908529,
+          "p99": 57.1200828,
+          "max": 59.826345
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.007982,
+          "median": 2.412741,
+          "p99": 31.2284662,
+          "max": 32.324353
+        },
+        "accepted_target_age_ms": {
+          "min": 2.268686,
+          "median": 10.386751,
+          "p99": 3338.459029720001,
+          "max": 3610.45903
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 9
+      },
+      "prefix_joint_range_max_deg": 0.01599999972706988,
+      "seconds_to_first_close_after_trim": 10.1
+    },
+    {
+      "session": "session_20261127_203319_42609",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 927,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 927,
+        "wrist": 927
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.023262,
+          "median": 22.268384,
+          "p99": 35.425274019999996,
+          "max": 38.075102
+        },
+        "wrist_ms": {
+          "min": 0.000221,
+          "median": 22.237735,
+          "p99": 35.08676932,
+          "max": 37.089083
+        },
+        "arm_ms": {
+          "min": 0.303937,
+          "median": 4.302047,
+          "p99": 7.03014466,
+          "max": 7.047449
+        },
+        "native_ms": {
+          "min": 0.158595,
+          "median": 4.161946,
+          "p99": 6.98532906,
+          "max": 7.006185
+        },
+        "dh_query_ms": {
+          "min": 0.634485,
+          "median": 30.291449,
+          "p99": 58.40662326,
+          "max": 67.032602
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.000852,
+          "median": 0.858139,
+          "p99": 33.14262282000001,
+          "max": 35.495751
+        },
+        "accepted_target_age_ms": {
+          "min": 0.417855,
+          "median": 12.130523,
+          "p99": 2653.84378916,
+          "max": 2962.510456
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 32,
+        "wrist": 34
+      },
+      "prefix_joint_range_max_deg": 0.008999999846508415,
+      "seconds_to_first_close_after_trim": 13.4
+    },
+    {
+      "session": "session_20261127_223147_97111",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 838,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 838,
+        "wrist": 838
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.007558,
+          "median": 23.486002,
+          "p99": 34.61442973,
+          "max": 36.656047
+        },
+        "wrist_ms": {
+          "min": 0.017232,
+          "median": 23.6330365,
+          "p99": 34.52446311,
+          "max": 39.984647
+        },
+        "arm_ms": {
+          "min": 0.091403,
+          "median": 4.1064240000000005,
+          "p99": 8.1051197,
+          "max": 8.168359
+        },
+        "native_ms": {
+          "min": 0.000315,
+          "median": 4.013288,
+          "p99": 7.99996829,
+          "max": 8.10535
+        },
+        "dh_query_ms": {
+          "min": 0.308683,
+          "median": 29.968918000000002,
+          "p99": 56.97028332,
+          "max": 63.743757
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.00251,
+          "median": 0.4548565,
+          "p99": 32.81133468,
+          "max": 33.387871
+        },
+        "accepted_target_age_ms": {
+          "min": 0.00132,
+          "median": 6.9206705,
+          "p99": 4660.90551579,
+          "max": 4939.905516
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 28,
+        "wrist": 24
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 11.666666666666666
+    },
+    {
+      "session": "session_20261127_224417_105526",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 1029,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 1029,
+        "wrist": 1029
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 3.906574,
+          "median": 18.800029,
+          "p99": 31.76707872,
+          "max": 32.042202
+        },
+        "wrist_ms": {
+          "min": 1.066614,
+          "median": 16.6724,
+          "p99": 28.77312956,
+          "max": 29.446475
+        },
+        "arm_ms": {
+          "min": 0.960354,
+          "median": 4.953353,
+          "p99": 7.70282284,
+          "max": 7.707776
+        },
+        "native_ms": {
+          "min": 0.819255,
+          "median": 4.80737,
+          "p99": 7.6750694799999994,
+          "max": 7.685545
+        },
+        "dh_query_ms": {
+          "min": 1.148392,
+          "median": 30.753197,
+          "p99": 58.48136936,
+          "max": 66.240074
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.007917,
+          "median": 2.292408,
+          "p99": 7.089423000000002,
+          "max": 10.178861
+        },
+        "accepted_target_age_ms": {
+          "min": 0.635211,
+          "median": 10.469984,
+          "p99": 2817.785299480001,
+          "max": 3160.451966
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.022999999607659975,
+      "seconds_to_first_close_after_trim": 17.333333333333332
+    },
+    {
+      "session": "session_20261127_224849_108767",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 873,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 873,
+        "wrist": 873
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.028379,
+          "median": 22.572054,
+          "p99": 34.61022223999999,
+          "max": 37.166924
+        },
+        "wrist_ms": {
+          "min": 0.001841,
+          "median": 10.366313,
+          "p99": 35.34627036,
+          "max": 37.847747
+        },
+        "arm_ms": {
+          "min": 0.685147,
+          "median": 4.643099,
+          "p99": 7.40660628,
+          "max": 7.41397
+        },
+        "native_ms": {
+          "min": 0.561508,
+          "median": 4.487348,
+          "p99": 7.37762968,
+          "max": 7.390789
+        },
+        "dh_query_ms": {
+          "min": 0.817286,
+          "median": 30.062499,
+          "p99": 58.17867228,
+          "max": 60.282239
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.002824,
+          "median": 2.189916,
+          "p99": 32.199453559999995,
+          "max": 33.991582
+        },
+        "accepted_target_age_ms": {
+          "min": 0.007876,
+          "median": 12.634525,
+          "p99": 7838.729417519999,
+          "max": 8129.396084
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 27,
+        "wrist": 34
+      },
+      "prefix_joint_range_max_deg": 0.0,
+      "seconds_to_first_close_after_trim": 12.166666666666666
+    },
+    {
+      "session": "session_20261128_014555_202554",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 587,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 587,
+        "wrist": 587
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 11.714498,
+          "median": 20.385684,
+          "p99": 27.82779598,
+          "max": 27.976593
+        },
+        "wrist_ms": {
+          "min": 3.582455,
+          "median": 15.98377,
+          "p99": 23.913514499999998,
+          "max": 24.230388
+        },
+        "arm_ms": {
+          "min": 0.058039,
+          "median": 4.065242,
+          "p99": 8.06477286,
+          "max": 8.069101
+        },
+        "native_ms": {
+          "min": 0.002899,
+          "median": 4.014196,
+          "p99": 8.008349039999999,
+          "max": 8.018767
+        },
+        "dh_query_ms": {
+          "min": 0.771354,
+          "median": 30.553391,
+          "p99": 58.12270941999999,
+          "max": 65.247354
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.614426,
+          "median": 4.148537,
+          "p99": 8.98998159999999,
+          "max": 11.331842
+        },
+        "accepted_target_age_ms": {
+          "min": 0.330129,
+          "median": 14.075029,
+          "p99": 4246.44696362,
+          "max": 4441.780297
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0,
+      "seconds_to_first_close_after_trim": 6.0
+    },
+    {
+      "session": "session_20261128_014736_204002",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 556,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 556,
+        "wrist": 556
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 13.886742,
+          "median": 22.2528485,
+          "p99": 29.21241935,
+          "max": 29.746556
+        },
+        "wrist_ms": {
+          "min": 4.556636,
+          "median": 13.6948215,
+          "p99": 20.72365785,
+          "max": 21.06275
+        },
+        "arm_ms": {
+          "min": 0.192137,
+          "median": 4.1963815,
+          "p99": 6.955004649999999,
+          "max": 6.963389
+        },
+        "native_ms": {
+          "min": 0.042499,
+          "median": 4.065655,
+          "p99": 6.9029026,
+          "max": 6.925555
+        },
+        "dh_query_ms": {
+          "min": 0.767876,
+          "median": 29.7307065,
+          "p99": 58.24749005000001,
+          "max": 66.827906
+        },
+        "camera_pair_skew_ms": {
+          "min": 5.033185,
+          "median": 8.916134,
+          "p99": 12.569305150000005,
+          "max": 14.050232
+        },
+        "accepted_target_age_ms": {
+          "min": 2.205796,
+          "median": 11.290396000000001,
+          "p99": 4672.806258300002,
+          "max": 4857.806258
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.001999999965883338,
+      "seconds_to_first_close_after_trim": 6.2
+    },
+    {
+      "session": "session_20261128_015428_208679",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 795,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 795,
+        "wrist": 795
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 6.917536,
+          "median": 18.031886,
+          "p99": 27.830468019999994,
+          "max": 28.571631
+        },
+        "wrist_ms": {
+          "min": 0.350553,
+          "median": 13.02861,
+          "p99": 23.260978919999992,
+          "max": 38.083417
+        },
+        "arm_ms": {
+          "min": 0.809891,
+          "median": 3.568076,
+          "p99": 7.5509963,
+          "max": 7.571334
+        },
+        "native_ms": {
+          "min": 0.6729,
+          "median": 3.5159,
+          "p99": 7.5042098,
+          "max": 7.52675
+        },
+        "dh_query_ms": {
+          "min": 0.799971,
+          "median": 30.8434,
+          "p99": 58.1222085,
+          "max": 67.67466
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.054583,
+          "median": 4.624351,
+          "p99": 9.244651939999997,
+          "max": 27.957343
+        },
+        "accepted_target_age_ms": {
+          "min": 0.015071,
+          "median": 15.756127,
+          "p99": 5083.987111979998,
+          "max": 5348.653778
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 1
+      },
+      "prefix_joint_range_max_deg": 0.001999999965873796,
+      "seconds_to_first_close_after_trim": 9.7
+    },
+    {
+      "session": "session_20261128_015536_209662",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 771,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 771,
+        "wrist": 771
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 3.696184,
+          "median": 14.213715,
+          "p99": 23.536747,
+          "max": 24.43098
+        },
+        "wrist_ms": {
+          "min": 0.006401,
+          "median": 10.265377,
+          "p99": 34.78612319999999,
+          "max": 36.802751
+        },
+        "arm_ms": {
+          "min": 0.206331,
+          "median": 2.976175,
+          "p99": 6.9625849,
+          "max": 6.964605
+        },
+        "native_ms": {
+          "min": 0.050725,
+          "median": 2.92129,
+          "p99": 6.9149062,
+          "max": 6.922475
+        },
+        "dh_query_ms": {
+          "min": 0.172664,
+          "median": 30.456868,
+          "p99": 57.4848764,
+          "max": 64.006924
+        },
+        "camera_pair_skew_ms": {
+          "min": 8.766574,
+          "median": 16.5005,
+          "p99": 21.543242299999996,
+          "max": 22.630509
+        },
+        "accepted_target_age_ms": {
+          "min": 0.006407,
+          "median": 15.369934,
+          "p99": 3091.8047091999983,
+          "max": 3348.471376
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 23
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488361387,
+      "seconds_to_first_close_after_trim": 7.1
+    },
+    {
+      "session": "session_20261128_015759_211540",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 883,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 883,
+        "wrist": 883
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 1.177789,
+          "median": 17.209393,
+          "p99": 27.97298724,
+          "max": 28.781695
+        },
+        "wrist_ms": {
+          "min": 0.016604,
+          "median": 22.534504,
+          "p99": 34.0232361,
+          "max": 36.170499
+        },
+        "arm_ms": {
+          "min": 0.923143,
+          "median": 4.920003,
+          "p99": 7.68453412,
+          "max": 7.689109
+        },
+        "native_ms": {
+          "min": 0.787632,
+          "median": 4.775236,
+          "p99": 7.65807226,
+          "max": 7.668074
+        },
+        "dh_query_ms": {
+          "min": 0.985693,
+          "median": 30.315389,
+          "p99": 58.30034542,
+          "max": 64.180567
+        },
+        "camera_pair_skew_ms": {
+          "min": 11.476065,
+          "median": 16.400417,
+          "p99": 20.231817819999993,
+          "max": 22.945621
+        },
+        "accepted_target_age_ms": {
+          "min": 0.000716,
+          "median": 4.182744,
+          "p99": 2572.148581939998,
+          "max": 2866.148582
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 21
+      },
+      "prefix_joint_range_max_deg": 0.005999999897651044,
+      "seconds_to_first_close_after_trim": 10.433333333333334
+    },
+    {
+      "session": "session_20261128_020320_214997",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 867,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 867,
+        "wrist": 867
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.684842,
+          "median": 13.606035,
+          "p99": 24.423252660000003,
+          "max": 24.867894
+        },
+        "wrist_ms": {
+          "min": 0.029267,
+          "median": 10.499248,
+          "p99": 33.94146406,
+          "max": 35.828256
+        },
+        "arm_ms": {
+          "min": 0.273581,
+          "median": 4.279499,
+          "p99": 7.02218606,
+          "max": 7.031626
+        },
+        "native_ms": {
+          "min": 0.140961,
+          "median": 4.155971,
+          "p99": 6.9784672,
+          "max": 7.001644
+        },
+        "dh_query_ms": {
+          "min": 0.350736,
+          "median": 29.829621,
+          "p99": 58.35552718000003,
+          "max": 71.31996
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.296305,
+          "median": 6.123148,
+          "p99": 29.17294606,
+          "max": 31.567787
+        },
+        "accepted_target_age_ms": {
+          "min": 0.192673,
+          "median": 6.486027,
+          "p99": 11031.170999560001,
+          "max": 11319.837666
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 20
+      },
+      "prefix_joint_range_max_deg": 0.0009999999828860092,
+      "seconds_to_first_close_after_trim": 13.733333333333333
+    },
+    {
+      "session": "session_20261128_020451_216111",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 805,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 805,
+        "wrist": 805
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.01156,
+          "median": 10.416284,
+          "p99": 34.95630772,
+          "max": 36.530595
+        },
+        "wrist_ms": {
+          "min": 0.02878,
+          "median": 10.20783,
+          "p99": 34.31490088,
+          "max": 36.292447
+        },
+        "arm_ms": {
+          "min": 0.288081,
+          "median": 3.046158,
+          "p99": 7.03472632,
+          "max": 7.045615
+        },
+        "native_ms": {
+          "min": 0.130905,
+          "median": 2.999927,
+          "p99": 6.991142399999999,
+          "max": 7.018458
+        },
+        "dh_query_ms": {
+          "min": 1.18303,
+          "median": 29.218077,
+          "p99": 56.49758064000001,
+          "max": 58.986727
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.000537,
+          "median": 0.446768,
+          "p99": 32.84545464,
+          "max": 35.678916
+        },
+        "accepted_target_age_ms": {
+          "min": 0.035111,
+          "median": 3.52378,
+          "p99": 3835.736495640001,
+          "max": 4103.736495
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 25,
+        "wrist": 20
+      },
+      "prefix_joint_range_max_deg": 0.015999999726990368,
+      "seconds_to_first_close_after_trim": 9.833333333333334
+    },
+    {
+      "session": "session_20261128_021841_225035",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 968,
+      "trim": 3,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 968,
+        "wrist": 968
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.01452,
+          "median": 12.119516999999998,
+          "p99": 34.40059188000001,
+          "max": 35.789159
+        },
+        "wrist_ms": {
+          "min": 5.486199,
+          "median": 19.669238999999997,
+          "p99": 31.19562486000001,
+          "max": 32.047094
+        },
+        "arm_ms": {
+          "min": 1.19975,
+          "median": 3.9500455,
+          "p99": 7.937735340000001,
+          "max": 7.943533
+        },
+        "native_ms": {
+          "min": 1.061374,
+          "median": 3.9126405,
+          "p99": 7.89341183,
+          "max": 7.903274
+        },
+        "dh_query_ms": {
+          "min": 1.384381,
+          "median": 29.7652135,
+          "p99": 57.99322082000002,
+          "max": 72.394177
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.127306,
+          "median": 17.0150505,
+          "p99": 20.922063700000002,
+          "max": 22.726704
+        },
+        "accepted_target_age_ms": {
+          "min": 0.073021,
+          "median": 9.205400999999998,
+          "p99": 3653.698929890001,
+          "max": 3976.032263
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 26,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.035999999385881,
+      "seconds_to_first_close_after_trim": 12.433333333333334
+    },
+    {
+      "session": "session_20261128_022012_226154",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 839,
+      "trim": 1,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 839,
+        "wrist": 839
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.003255,
+          "median": 10.448523,
+          "p99": 35.719032840000004,
+          "max": 38.777217
+        },
+        "wrist_ms": {
+          "min": 0.027603,
+          "median": 23.0195,
+          "p99": 33.64530038,
+          "max": 34.23218
+        },
+        "arm_ms": {
+          "min": 0.690541,
+          "median": 3.472879,
+          "p99": 7.4613357,
+          "max": 7.463697
+        },
+        "native_ms": {
+          "min": 0.547773,
+          "median": 3.452147,
+          "p99": 7.43677356,
+          "max": 7.441713
+        },
+        "dh_query_ms": {
+          "min": 0.972543,
+          "median": 29.566657,
+          "p99": 57.50031870000001,
+          "max": 64.286889
+        },
+        "camera_pair_skew_ms": {
+          "min": 6.018621,
+          "median": 20.358472,
+          "p99": 25.48133864,
+          "max": 27.92288
+        },
+        "accepted_target_age_ms": {
+          "min": 0.001513,
+          "median": 12.852425,
+          "p99": 3487.6987250800003,
+          "max": 3767.032058
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 36,
+        "wrist": 11
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658992405,
+      "seconds_to_first_close_after_trim": 10.466666666666667
+    },
+    {
+      "session": "session_20261128_022508_229750",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 790,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 790,
+        "wrist": 790
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 9.913973,
+          "median": 22.5719665,
+          "p99": 32.9249237,
+          "max": 33.374675
+        },
+        "wrist_ms": {
+          "min": 5.515346,
+          "median": 20.0216015,
+          "p99": 29.683264580000003,
+          "max": 30.785437
+        },
+        "arm_ms": {
+          "min": 1.197854,
+          "median": 4.584412,
+          "p99": 7.97445747,
+          "max": 7.988225
+        },
+        "native_ms": {
+          "min": 1.026716,
+          "median": 4.480157,
+          "p99": 7.92267212,
+          "max": 7.950668
+        },
+        "dh_query_ms": {
+          "min": 1.339466,
+          "median": 31.455530500000002,
+          "p99": 58.70275923,
+          "max": 62.571898
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.006555,
+          "median": 2.623643,
+          "p99": 7.821751790000001,
+          "max": 11.736861
+        },
+        "accepted_target_age_ms": {
+          "min": 0.129843,
+          "median": 5.3232815,
+          "p99": 2075.9610490000005,
+          "max": 2272.332402
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.037999999351792955,
+      "seconds_to_first_close_after_trim": 10.6
+    },
+    {
+      "session": "session_20261128_022847_232107",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 834,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 834,
+        "wrist": 834
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 7.538515,
+          "median": 20.3992795,
+          "p99": 30.45834866,
+          "max": 30.94103
+        },
+        "wrist_ms": {
+          "min": 0.114046,
+          "median": 9.927301,
+          "p99": 33.85772769,
+          "max": 35.240985
+        },
+        "arm_ms": {
+          "min": 0.558809,
+          "median": 3.9559435,
+          "p99": 7.31991718,
+          "max": 7.32853
+        },
+        "native_ms": {
+          "min": 0.413864,
+          "median": 3.876712,
+          "p99": 7.2768497000000005,
+          "max": 7.304243
+        },
+        "dh_query_ms": {
+          "min": 0.797579,
+          "median": 29.7549295,
+          "p99": 56.888039639999995,
+          "max": 59.257122
+        },
+        "camera_pair_skew_ms": {
+          "min": 8.403935,
+          "median": 13.218329,
+          "p99": 21.93193207,
+          "max": 22.624343
+        },
+        "accepted_target_age_ms": {
+          "min": 0.008622,
+          "median": 2.6106645,
+          "p99": 3792.269217109999,
+          "max": 4069.935884
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 15
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 9.633333333333333
+    },
+    {
+      "session": "session_20261128_023002_233121",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 708,
+      "trim": 85,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 708,
+        "wrist": 708
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.228956,
+          "median": 23.916212,
+          "p99": 32.586001339999996,
+          "max": 33.56229
+        },
+        "wrist_ms": {
+          "min": 0.059242,
+          "median": 24.204085,
+          "p99": 32.91498724,
+          "max": 34.206429
+        },
+        "arm_ms": {
+          "min": 0.845922,
+          "median": 4.2446075,
+          "p99": 7.60584318,
+          "max": 7.626305
+        },
+        "native_ms": {
+          "min": 0.692441,
+          "median": 4.155941,
+          "p99": 7.5614095,
+          "max": 7.576241
+        },
+        "dh_query_ms": {
+          "min": 1.449856,
+          "median": 30.827897,
+          "p99": 58.00360076,
+          "max": 66.207605
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.001509,
+          "median": 0.4674585,
+          "p99": 4.530772039999985,
+          "max": 32.85812
+        },
+        "accepted_target_age_ms": {
+          "min": 0.135098,
+          "median": 3.196794,
+          "p99": 1617.5467436899983,
+          "max": 1853.213411
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 1,
+        "wrist": 3
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829496202,
+      "seconds_to_first_close_after_trim": 7.6
+    },
+    {
+      "session": "session_20261129_201306_44215",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 630,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 630,
+        "wrist": 630
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 6.939953,
+          "median": 17.406900999999998,
+          "p99": 24.735556650000003,
+          "max": 25.231418
+        },
+        "wrist_ms": {
+          "min": 0.034147,
+          "median": 7.4121275,
+          "p99": 34.32007506,
+          "max": 35.220186
+        },
+        "arm_ms": {
+          "min": 0.531437,
+          "median": 3.920199,
+          "p99": 7.29221072,
+          "max": 7.293043
+        },
+        "native_ms": {
+          "min": 0.362131,
+          "median": 3.8285275,
+          "p99": 7.24627787,
+          "max": 7.251527
+        },
+        "dh_query_ms": {
+          "min": 0.554573,
+          "median": 29.9622665,
+          "p99": 57.84641597,
+          "max": 60.523553
+        },
+        "camera_pair_skew_ms": {
+          "min": 5.956879,
+          "median": 9.579059999999998,
+          "p99": 23.68224301,
+          "max": 27.593953
+        },
+        "accepted_target_age_ms": {
+          "min": 0.002018,
+          "median": 4.8928805,
+          "p99": 3345.0150354300013,
+          "max": 3554.681702
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 9
+      },
+      "prefix_joint_range_max_deg": 0.003999999931722148,
+      "seconds_to_first_close_after_trim": 8.7
+    },
+    {
+      "session": "session_20261129_201618_46431",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 741,
+      "trim": 1,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 741,
+        "wrist": 741
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.013278,
+          "median": 24.903934,
+          "p99": 34.7321964,
+          "max": 37.086173
+        },
+        "wrist_ms": {
+          "min": 0.008025,
+          "median": 24.081593,
+          "p99": 34.1787076,
+          "max": 36.595193
+        },
+        "arm_ms": {
+          "min": 0.05545,
+          "median": 4.071288,
+          "p99": 8.073729,
+          "max": 8.094051
+        },
+        "native_ms": {
+          "min": 0.000613,
+          "median": 4.015581,
+          "p99": 8.0216244,
+          "max": 8.064626
+        },
+        "dh_query_ms": {
+          "min": 0.548899,
+          "median": 30.346324,
+          "p99": 58.272056600000006,
+          "max": 69.006362
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.207815,
+          "median": 6.382028,
+          "p99": 29.537216600000004,
+          "max": 30.778223
+        },
+        "accepted_target_age_ms": {
+          "min": 0.002863,
+          "median": 0.673136,
+          "p99": 3220.297703800001,
+          "max": 3466.964371
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 22,
+        "wrist": 20
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 9.8
+    },
+    {
+      "session": "session_20261129_201757_47628",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 730,
+      "trim": 3,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 730,
+        "wrist": 730
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.11488,
+          "median": 23.2452775,
+          "p99": 33.79792758,
+          "max": 34.713479
+        },
+        "wrist_ms": {
+          "min": 0.01599,
+          "median": 24.417335,
+          "p99": 33.93502123,
+          "max": 35.443832
+        },
+        "arm_ms": {
+          "min": 0.626114,
+          "median": 3.3794060000000004,
+          "p99": 7.37388922,
+          "max": 7.381822
+        },
+        "native_ms": {
+          "min": 0.479808,
+          "median": 3.3372254999999997,
+          "p99": 7.32824642,
+          "max": 7.351285
+        },
+        "dh_query_ms": {
+          "min": 0.997134,
+          "median": 31.188253500000002,
+          "p99": 58.53499489000002,
+          "max": 65.614064
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.757287,
+          "median": 6.6702775,
+          "p99": 29.05252618,
+          "max": 29.756407
+        },
+        "accepted_target_age_ms": {
+          "min": 4.836449,
+          "median": 11.77515,
+          "p99": 3334.0876641400014,
+          "max": 3577.087664
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 13,
+        "wrist": 19
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 10.166666666666666
+    },
+    {
+      "session": "session_20261129_201954_49134",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 783,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 783,
+        "wrist": 783
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 2.892769,
+          "median": 15.36189,
+          "p99": 25.160914059999996,
+          "max": 25.820554
+        },
+        "wrist_ms": {
+          "min": 1.369684,
+          "median": 12.919862,
+          "p99": 23.06842822,
+          "max": 23.767813
+        },
+        "arm_ms": {
+          "min": 0.308034,
+          "median": 4.322989,
+          "p99": 7.0734724,
+          "max": 7.091776
+        },
+        "native_ms": {
+          "min": 0.179399,
+          "median": 4.185387,
+          "p99": 7.02311422,
+          "max": 7.070822
+        },
+        "dh_query_ms": {
+          "min": 0.883558,
+          "median": 29.748695,
+          "p99": 57.426023479999984,
+          "max": 72.886563
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.00587,
+          "median": 2.140426,
+          "p99": 6.838094819999986,
+          "max": 9.190453
+        },
+        "accepted_target_age_ms": {
+          "min": 0.032247,
+          "median": 4.681787,
+          "p99": 3244.165720939998,
+          "max": 3504.832388
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.001999999965884928,
+      "seconds_to_first_close_after_trim": 11.133333333333333
+    },
+    {
+      "session": "session_20261129_202147_50605",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 697,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 697,
+        "wrist": 697
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 1.316114,
+          "median": 13.665656,
+          "p99": 22.98993364,
+          "max": 23.39846
+        },
+        "wrist_ms": {
+          "min": 0.040984,
+          "median": 8.69161,
+          "p99": 34.33793059999999,
+          "max": 38.246085
+        },
+        "arm_ms": {
+          "min": 0.879577,
+          "median": 3.629192,
+          "p99": 7.6216278,
+          "max": 7.625594
+        },
+        "native_ms": {
+          "min": 0.742919,
+          "median": 3.587358,
+          "p99": 7.57720244,
+          "max": 7.579831
+        },
+        "dh_query_ms": {
+          "min": 1.200428,
+          "median": 30.445423,
+          "p99": 58.08756688,
+          "max": 65.993466
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.925667,
+          "median": 5.960805,
+          "p99": 27.54991092,
+          "max": 32.573399
+        },
+        "accepted_target_age_ms": {
+          "min": 0.051545,
+          "median": 13.90751,
+          "p99": 3248.054119319999,
+          "max": 3480.054119
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 16
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658483515,
+      "seconds_to_first_close_after_trim": 10.466666666666667
+    },
+    {
+      "session": "session_20261129_203111_56571",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 1019,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 1019,
+        "wrist": 1019
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.021995,
+          "median": 11.733251,
+          "p99": 34.642295239999974,
+          "max": 36.700429
+        },
+        "wrist_ms": {
+          "min": 0.009622,
+          "median": 11.838746,
+          "p99": 34.90283718,
+          "max": 37.804938
+        },
+        "arm_ms": {
+          "min": 0.04591,
+          "median": 4.045716,
+          "p99": 8.049736540000001,
+          "max": 8.068483
+        },
+        "native_ms": {
+          "min": 0.000889,
+          "median": 3.994221,
+          "p99": 8.00197558,
+          "max": 8.018474
+        },
+        "dh_query_ms": {
+          "min": 1.159305,
+          "median": 30.636526,
+          "p99": 58.43605695999999,
+          "max": 67.825971
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.002685,
+          "median": 0.723602,
+          "p99": 32.47830974,
+          "max": 37.376316
+        },
+        "accepted_target_age_ms": {
+          "min": 1.666317,
+          "median": 9.990245,
+          "p99": 2820.853064879998,
+          "max": 3160.186398
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 23,
+        "wrist": 33
+      },
+      "prefix_joint_range_max_deg": 0.019999999658839737,
+      "seconds_to_first_close_after_trim": 14.8
+    },
+    {
+      "session": "session_20261129_204132_63304",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 795,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 795,
+        "wrist": 795
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.012082,
+          "median": 9.689999,
+          "p99": 33.98029794,
+          "max": 34.50416
+        },
+        "wrist_ms": {
+          "min": 0.052324,
+          "median": 23.562106,
+          "p99": 34.26358183999999,
+          "max": 35.379375
+        },
+        "arm_ms": {
+          "min": 0.09411,
+          "median": 4.099289,
+          "p99": 8.10276864,
+          "max": 8.118247
+        },
+        "native_ms": {
+          "min": 0.003794,
+          "median": 4.015231,
+          "p99": 8.02690666,
+          "max": 8.069766
+        },
+        "dh_query_ms": {
+          "min": 0.222146,
+          "median": 30.313633,
+          "p99": 57.710880159999995,
+          "max": 61.399575
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.003194,
+          "median": 3.807944,
+          "p99": 31.442030459999987,
+          "max": 33.391157
+        },
+        "accepted_target_age_ms": {
+          "min": 5.355436,
+          "median": 9.900305,
+          "p99": 3611.787610979998,
+          "max": 3876.454277
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 22,
+        "wrist": 22
+      },
+      "prefix_joint_range_max_deg": 0.013999999761192906,
+      "seconds_to_first_close_after_trim": 11.6
+    },
+    {
+      "session": "session_20261129_204243_64291",
+      "user_grade": "qualified",
+      "status": "pass",
+      "rows": 850,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 850,
+        "wrist": 850
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.743729,
+          "median": 14.4221965,
+          "p99": 24.89661025,
+          "max": 25.399821
+        },
+        "wrist_ms": {
+          "min": 0.167843,
+          "median": 10.5008375,
+          "p99": 33.647985639999995,
+          "max": 36.768529
+        },
+        "arm_ms": {
+          "min": 0.93424,
+          "median": 3.7113069999999997,
+          "p99": 7.7059714800000005,
+          "max": 7.707786
+        },
+        "native_ms": {
+          "min": 0.759342,
+          "median": 3.6813675,
+          "p99": 7.66058387,
+          "max": 7.666286
+        },
+        "dh_query_ms": {
+          "min": 0.928423,
+          "median": 30.674526999999998,
+          "p99": 58.43359253,
+          "max": 67.744555
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.007232,
+          "median": 3.8719585,
+          "p99": 28.742731519999996,
+          "max": 30.271139
+        },
+        "accepted_target_age_ms": {
+          "min": 0.04613,
+          "median": 5.3905885,
+          "p99": 3839.2072318299997,
+          "max": 4122.207232
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 9
+      },
+      "prefix_joint_range_max_deg": 0.000999999982941669,
+      "seconds_to_first_close_after_trim": 10.933333333333334
+    },
+    {
+      "session": "session_20261129_204456_65881",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 738,
+      "trim": 110,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 738,
+        "wrist": 738
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 6.946515,
+          "median": 20.8170385,
+          "p99": 30.25364241,
+          "max": 30.530439
+        },
+        "wrist_ms": {
+          "min": 2.397162,
+          "median": 15.400426,
+          "p99": 24.63472381,
+          "max": 25.057718
+        },
+        "arm_ms": {
+          "min": 0.993434,
+          "median": 4.3621665,
+          "p99": 7.73089404,
+          "max": 7.734364
+        },
+        "native_ms": {
+          "min": 0.848489,
+          "median": 4.266075,
+          "p99": 7.68561246,
+          "max": 7.694959
+        },
+        "dh_query_ms": {
+          "min": 1.482859,
+          "median": 30.052697000000002,
+          "p99": 57.36121981,
+          "max": 61.382885
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.103555,
+          "median": 5.5649215000000005,
+          "p99": 9.20816514,
+          "max": 10.913232
+        },
+        "accepted_target_age_ms": {
+          "min": 1.872522,
+          "median": 7.165012,
+          "p99": 970.2950024199998,
+          "max": 1215.961669
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829623425,
+      "seconds_to_first_close_after_trim": 7.433333333333334
+    },
+    {
+      "session": "session_20261129_204620_66958",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 793,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 793,
+        "wrist": 793
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.011644,
+          "median": 23.354412,
+          "p99": 33.66664592000001,
+          "max": 35.650624
+        },
+        "wrist_ms": {
+          "min": 6.281084,
+          "median": 16.897719,
+          "p99": 27.10362856,
+          "max": 27.500706
+        },
+        "arm_ms": {
+          "min": 0.437615,
+          "median": 3.164207,
+          "p99": 7.16631604,
+          "max": 7.170982
+        },
+        "native_ms": {
+          "min": 0.301662,
+          "median": 3.119768,
+          "p99": 7.1220118,
+          "max": 7.13001
+        },
+        "dh_query_ms": {
+          "min": 0.874691,
+          "median": 30.734409,
+          "p99": 57.37442532000001,
+          "max": 68.167317
+        },
+        "camera_pair_skew_ms": {
+          "min": 5.314379,
+          "median": 10.580815,
+          "p99": 25.10887748,
+          "max": 25.811593
+        },
+        "accepted_target_age_ms": {
+          "min": 2.204374,
+          "median": 5.464403,
+          "p99": 3341.4987397200016,
+          "max": 3605.49874
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 15,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.001999999965873796,
+      "seconds_to_first_close_after_trim": 9.933333333333334
+    },
+    {
+      "session": "session_20261129_205026_69706",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 825,
+      "trim": 79,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 825,
+        "wrist": 825
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.003553,
+          "median": 9.998319,
+          "p99": 34.164768599999995,
+          "max": 39.163434
+        },
+        "wrist_ms": {
+          "min": 0.054751,
+          "median": 23.50848,
+          "p99": 34.25694508,
+          "max": 35.211426
+        },
+        "arm_ms": {
+          "min": 0.193796,
+          "median": 2.937236,
+          "p99": 6.92504312,
+          "max": 6.932246
+        },
+        "native_ms": {
+          "min": 0.05563,
+          "median": 2.886301,
+          "p99": 6.88019952,
+          "max": 6.895968
+        },
+        "dh_query_ms": {
+          "min": 0.398815,
+          "median": 29.992517,
+          "p99": 56.235364759999996,
+          "max": 59.157377
+        },
+        "camera_pair_skew_ms": {
+          "min": 11.856,
+          "median": 18.221936,
+          "p99": 21.70773856,
+          "max": 23.587093
+        },
+        "accepted_target_age_ms": {
+          "min": 0.007414,
+          "median": 5.2833,
+          "p99": 1230.4495890799997,
+          "max": 1505.116256
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 25,
+        "wrist": 25
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658992405,
+      "seconds_to_first_close_after_trim": 10.566666666666666
+    },
+    {
+      "session": "session_20261129_205145_70740",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 835,
+      "trim": 79,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 835,
+        "wrist": 835
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 1.357679,
+          "median": 13.803466,
+          "p99": 24.46326916,
+          "max": 25.420562
+        },
+        "wrist_ms": {
+          "min": 2.532165,
+          "median": 15.906471,
+          "p99": 26.402111319999996,
+          "max": 26.69386
+        },
+        "arm_ms": {
+          "min": 0.035746,
+          "median": 4.045647,
+          "p99": 8.04219816,
+          "max": 8.060432
+        },
+        "native_ms": {
+          "min": 0.001303,
+          "median": 4.016409,
+          "p99": 8.01065056,
+          "max": 8.035766
+        },
+        "dh_query_ms": {
+          "min": 0.860814,
+          "median": 30.171455,
+          "p99": 57.7820108,
+          "max": 62.822387
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.016528,
+          "median": 1.454917,
+          "p99": 5.829125039999966,
+          "max": 8.294842
+        },
+        "accepted_target_age_ms": {
+          "min": 0.008527,
+          "median": 1.532401,
+          "p99": 1139.524657779999,
+          "max": 1417.524658
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.000999999982941669,
+      "seconds_to_first_close_after_trim": 9.5
+    },
+    {
+      "session": "session_20261129_205350_72300",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 1018,
+      "trim": 54,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 1018,
+        "wrist": 1018
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.002361,
+          "median": 21.025353,
+          "p99": 33.539131579999996,
+          "max": 39.73585
+        },
+        "wrist_ms": {
+          "min": 0.480387,
+          "median": 13.949135,
+          "p99": 26.278678150000005,
+          "max": 26.7157
+        },
+        "arm_ms": {
+          "min": 0.488893,
+          "median": 3.2818864999999997,
+          "p99": 7.2636557,
+          "max": 7.264792
+        },
+        "native_ms": {
+          "min": 0.346431,
+          "median": 3.232411,
+          "p99": 7.21851783,
+          "max": 7.222811
+        },
+        "dh_query_ms": {
+          "min": 0.564177,
+          "median": 29.114835499999998,
+          "p99": 56.344416020000004,
+          "max": 58.609063
+        },
+        "camera_pair_skew_ms": {
+          "min": 12.994056,
+          "median": 16.6026895,
+          "p99": 19.190239350000002,
+          "max": 21.244768
+        },
+        "accepted_target_age_ms": {
+          "min": 0.022878,
+          "median": 15.4621065,
+          "p99": 1176.6043203900015,
+          "max": 1515.604321
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 19,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.000999999982936898,
+      "seconds_to_first_close_after_trim": 15.4
+    },
+    {
+      "session": "session_20261129_205514_73365",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 804,
+      "trim": 80,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 804,
+        "wrist": 804
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.050038,
+          "median": 23.7774365,
+          "p99": 34.92881203000001,
+          "max": 36.601462
+        },
+        "wrist_ms": {
+          "min": 0.038517,
+          "median": 23.831926000000003,
+          "p99": 34.172040179999996,
+          "max": 34.680973
+        },
+        "arm_ms": {
+          "min": 0.056169,
+          "median": 4.061676,
+          "p99": 8.06831322,
+          "max": 8.074503
+        },
+        "native_ms": {
+          "min": 0.000244,
+          "median": 4.003622,
+          "p99": 8.01625079,
+          "max": 8.028641
+        },
+        "dh_query_ms": {
+          "min": 0.361733,
+          "median": 30.377823,
+          "p99": 57.60629231000001,
+          "max": 59.839179
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.005047,
+          "median": 2.244135,
+          "p99": 31.871022380000003,
+          "max": 33.635712
+        },
+        "accepted_target_age_ms": {
+          "min": 3.182471,
+          "median": 6.736302500000001,
+          "p99": 959.6414290100009,
+          "max": 1227.308096
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 30,
+        "wrist": 22
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829432592,
+      "seconds_to_first_close_after_trim": 9.966666666666667
+    },
+    {
+      "session": "session_20261129_205622_74331",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 1040,
+      "trim": 88,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 1040,
+        "wrist": 1040
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.038379,
+          "median": 12.244345,
+          "p99": 33.443166719999994,
+          "max": 35.493941
+        },
+        "wrist_ms": {
+          "min": 0.018842,
+          "median": 20.573045,
+          "p99": 33.79742579999997,
+          "max": 35.946684
+        },
+        "arm_ms": {
+          "min": 0.274987,
+          "median": 3.0367705,
+          "p99": 7.02792531,
+          "max": 7.035732
+        },
+        "native_ms": {
+          "min": 0.138329,
+          "median": 3.01465,
+          "p99": 6.9986234000000005,
+          "max": 7.013704
+        },
+        "dh_query_ms": {
+          "min": 0.307533,
+          "median": 29.952599499999998,
+          "p99": 57.93284528999997,
+          "max": 69.286521
+        },
+        "camera_pair_skew_ms": {
+          "min": 11.441537,
+          "median": 17.472949,
+          "p99": 20.798603969999995,
+          "max": 22.520342
+        },
+        "accepted_target_age_ms": {
+          "min": 0.023047,
+          "median": 9.468233999999999,
+          "p99": 1012.8730701299967,
+          "max": 1359.206403
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 17,
+        "wrist": 18
+      },
+      "prefix_joint_range_max_deg": 0.000999999982941669,
+      "seconds_to_first_close_after_trim": 14.533333333333333
+    },
+    {
+      "session": "session_20261129_205745_75397",
+      "user_grade": "excellent",
+      "status": "pass",
+      "rows": 970,
+      "trim": 85,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 970,
+        "wrist": 970
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 4.751337,
+          "median": 20.572628,
+          "p99": 32.2303943,
+          "max": 32.763543
+        },
+        "wrist_ms": {
+          "min": 0.664423,
+          "median": 15.398686999999999,
+          "p99": 27.17811441,
+          "max": 38.034997
+        },
+        "arm_ms": {
+          "min": 1.101079,
+          "median": 3.9724855,
+          "p99": 7.96754834,
+          "max": 7.974027
+        },
+        "native_ms": {
+          "min": 1.048708,
+          "median": 3.9318975,
+          "p99": 7.9216939900000005,
+          "max": 7.927323
+        },
+        "dh_query_ms": {
+          "min": 1.481824,
+          "median": 30.756854500000003,
+          "p99": 57.74783573999998,
+          "max": 66.825461
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.267759,
+          "median": 5.140518,
+          "p99": 9.08209408,
+          "max": 28.366834
+        },
+        "accepted_target_age_ms": {
+          "min": 3.142049,
+          "median": 9.891982500000001,
+          "p99": 1253.3513862299983,
+          "max": 1576.351386
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 1
+      },
+      "prefix_joint_range_max_deg": 0.001999999965873796,
+      "seconds_to_first_close_after_trim": 12.6
+    },
+    {
+      "session": "session_20261130_015403_237770",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 670,
+      "trim": 73,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 670,
+        "wrist": 670
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 1.362395,
+          "median": 10.605273,
+          "p99": 18.55956512,
+          "max": 18.745795
+        },
+        "wrist_ms": {
+          "min": 0.010553,
+          "median": 8.395527000000001,
+          "p99": 34.59570832999999,
+          "max": 36.965491
+        },
+        "arm_ms": {
+          "min": 1.248461,
+          "median": 4.6363485,
+          "p99": 7.99865635,
+          "max": 8.006227
+        },
+        "native_ms": {
+          "min": 1.084332,
+          "median": 4.5348345000000005,
+          "p99": 7.95210523,
+          "max": 7.97243
+        },
+        "dh_query_ms": {
+          "min": 1.767663,
+          "median": 30.600485,
+          "p99": 57.10031705,
+          "max": 62.262739
+        },
+        "camera_pair_skew_ms": {
+          "min": 1.726232,
+          "median": 4.7612175,
+          "p99": 30.495184849999994,
+          "max": 30.775831
+        },
+        "accepted_target_age_ms": {
+          "min": 0.023267,
+          "median": 13.7453645,
+          "p99": 1240.2003532299982,
+          "max": 1463.200353
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 21
+      },
+      "prefix_joint_range_max_deg": 0.001999999965924685,
+      "seconds_to_first_close_after_trim": 6.1
+    },
+    {
+      "session": "session_20261130_020005_242498",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 626,
+      "trim": 67,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 626,
+        "wrist": 626
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 3.685628,
+          "median": 17.928392,
+          "p99": 25.80551525,
+          "max": 26.259434
+        },
+        "wrist_ms": {
+          "min": 3.129954,
+          "median": 11.2589925,
+          "p99": 19.173018,
+          "max": 36.463288
+        },
+        "arm_ms": {
+          "min": 0.924276,
+          "median": 3.6668760000000002,
+          "p99": 7.6637900000000005,
+          "max": 7.668908
+        },
+        "native_ms": {
+          "min": 0.776582,
+          "median": 3.622296,
+          "p99": 7.6163035,
+          "max": 7.62347
+        },
+        "dh_query_ms": {
+          "min": 1.849499,
+          "median": 31.193369,
+          "p99": 58.54015,
+          "max": 60.384489
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.425398,
+          "median": 6.4568245,
+          "p99": 9.182784999999999,
+          "max": 26.498149
+        },
+        "accepted_target_age_ms": {
+          "min": 3.351754,
+          "median": 8.616625500000001,
+          "p99": 1549.73265675,
+          "max": 1758.06599
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 1
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658865185,
+      "seconds_to_first_close_after_trim": 7.7
+    },
+    {
+      "session": "session_20261130_020426_246514",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 761,
+      "trim": 48,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 761,
+        "wrist": 761
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.009328,
+          "median": 23.724523,
+          "p99": 33.4392904,
+          "max": 34.342414
+        },
+        "wrist_ms": {
+          "min": 7.450638,
+          "median": 18.912838,
+          "p99": 28.4668684,
+          "max": 28.877559
+        },
+        "arm_ms": {
+          "min": 0.136331,
+          "median": 2.88998,
+          "p99": 6.8843556,
+          "max": 6.887376
+        },
+        "native_ms": {
+          "min": 0.009889,
+          "median": 2.848346,
+          "p99": 6.8386830000000005,
+          "max": 6.847524
+        },
+        "dh_query_ms": {
+          "min": 0.377654,
+          "median": 30.812601,
+          "p99": 57.866559599999995,
+          "max": 65.151274
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.254055,
+          "median": 5.320888,
+          "p99": 27.897206,
+          "max": 28.038908
+        },
+        "accepted_target_age_ms": {
+          "min": 4.837341,
+          "median": 10.272366,
+          "p99": 906.4681885999993,
+          "max": 1159.801522
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 12,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658865185,
+      "seconds_to_first_close_after_trim": 10.0
+    },
+    {
+      "session": "session_20261130_020706_249696",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 691,
+      "trim": 59,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 691,
+        "wrist": 691
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 12.024411,
+          "median": 21.474087,
+          "p99": 30.243259800000004,
+          "max": 30.452505
+        },
+        "wrist_ms": {
+          "min": 0.000214,
+          "median": 8.257333,
+          "p99": 34.6628419,
+          "max": 37.117622
+        },
+        "arm_ms": {
+          "min": 0.977512,
+          "median": 4.959751,
+          "p99": 7.7098800999999995,
+          "max": 7.712781
+        },
+        "native_ms": {
+          "min": 0.826354,
+          "median": 4.795887,
+          "p99": 7.662388,
+          "max": 7.669698
+        },
+        "dh_query_ms": {
+          "min": 1.878794,
+          "median": 31.683008,
+          "p99": 58.4081003,
+          "max": 60.03763
+        },
+        "camera_pair_skew_ms": {
+          "min": 12.989473,
+          "median": 16.017158,
+          "p99": 19.471885100000005,
+          "max": 20.002565
+        },
+        "accepted_target_age_ms": {
+          "min": 2.931669,
+          "median": 8.721773,
+          "p99": 1178.5089103000007,
+          "max": 1408.50891
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 23
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829432592,
+      "seconds_to_first_close_after_trim": 7.633333333333334
+    },
+    {
+      "session": "session_20261130_021311_254571",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 642,
+      "trim": 84,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 642,
+        "wrist": 642
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 12.861849,
+          "median": 21.8567705,
+          "p99": 30.289120880000002,
+          "max": 30.355334
+        },
+        "wrist_ms": {
+          "min": 3.635451,
+          "median": 17.028094,
+          "p99": 24.99838849,
+          "max": 25.476908
+        },
+        "arm_ms": {
+          "min": 0.02212,
+          "median": 4.0201785,
+          "p99": 8.01223396,
+          "max": 8.025748
+        },
+        "native_ms": {
+          "min": 0.001296,
+          "median": 3.991263,
+          "p99": 7.96924541,
+          "max": 8.000998
+        },
+        "dh_query_ms": {
+          "min": 1.542546,
+          "median": 31.4966155,
+          "p99": 59.20154473000001,
+          "max": 70.630129
+        },
+        "camera_pair_skew_ms": {
+          "min": 1.612305,
+          "median": 4.923144000000001,
+          "p99": 8.972546300000003,
+          "max": 13.83199
+        },
+        "accepted_target_age_ms": {
+          "min": 0.924044,
+          "median": 3.5478880000000004,
+          "p99": 1606.347222470001,
+          "max": 1820.013889
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0019999999658835365,
+      "seconds_to_first_close_after_trim": 9.6
+    },
+    {
+      "session": "session_20261130_021511_256084",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 809,
+      "trim": 70,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 809,
+        "wrist": 809
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 8.372048,
+          "median": 19.375908,
+          "p99": 29.39559988,
+          "max": 29.865113
+        },
+        "wrist_ms": {
+          "min": 0.04184,
+          "median": 10.142341,
+          "p99": 34.55240108,
+          "max": 36.51202
+        },
+        "arm_ms": {
+          "min": 1.249063,
+          "median": 3.999731,
+          "p99": 7.98945848,
+          "max": 7.997058
+        },
+        "native_ms": {
+          "min": 1.109058,
+          "median": 3.977092,
+          "p99": 7.9599649999999995,
+          "max": 7.976345
+        },
+        "dh_query_ms": {
+          "min": 1.434112,
+          "median": 30.787039,
+          "p99": 58.82469604,
+          "max": 70.002433
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.72612,
+          "median": 16.913566,
+          "p99": 21.068084,
+          "max": 21.872279
+        },
+        "accepted_target_age_ms": {
+          "min": 6.846943,
+          "median": 10.560806,
+          "p99": 1174.9362982799987,
+          "max": 1444.269631
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 23
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829420664,
+      "seconds_to_first_close_after_trim": 12.0
+    },
+    {
+      "session": "session_20261130_021714_257633",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 807,
+      "trim": 77,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 807,
+        "wrist": 807
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 7.600557,
+          "median": 19.339101,
+          "p99": 30.161336979999994,
+          "max": 30.496451
+        },
+        "wrist_ms": {
+          "min": 7.717311,
+          "median": 18.429343,
+          "p99": 28.6497617,
+          "max": 29.39222
+        },
+        "arm_ms": {
+          "min": 1.049102,
+          "median": 5.070201,
+          "p99": 7.806996519999999,
+          "max": 7.823546
+        },
+        "native_ms": {
+          "min": 0.913259,
+          "median": 4.943349,
+          "p99": 7.75602762,
+          "max": 7.77443
+        },
+        "dh_query_ms": {
+          "min": 1.086506,
+          "median": 30.741805,
+          "p99": 58.30393072,
+          "max": 69.481665
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.001695,
+          "median": 1.047454,
+          "p99": 3.9869707599999966,
+          "max": 5.833769
+        },
+        "accepted_target_age_ms": {
+          "min": 0.924469,
+          "median": 4.490261,
+          "p99": 1651.299775019998,
+          "max": 1919.966442
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.000999999982942464,
+      "seconds_to_first_close_after_trim": 10.033333333333333
+    },
+    {
+      "session": "session_20261130_022041_259907",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 909,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 909,
+        "wrist": 909
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.039955,
+          "median": 22.680637,
+          "p99": 33.9786798,
+          "max": 35.088713
+        },
+        "wrist_ms": {
+          "min": 0.029797,
+          "median": 10.775003,
+          "p99": 34.1092294,
+          "max": 35.28902
+        },
+        "arm_ms": {
+          "min": 1.155278,
+          "median": 5.179445,
+          "p99": 7.9112389599999995,
+          "max": 7.923308
+        },
+        "native_ms": {
+          "min": 0.985741,
+          "median": 5.048095,
+          "p99": 7.866252599999999,
+          "max": 7.899984
+        },
+        "dh_query_ms": {
+          "min": 1.366597,
+          "median": 31.49523,
+          "p99": 58.570962039999976,
+          "max": 72.057545
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.379055,
+          "median": 18.170221,
+          "p99": 20.9389132,
+          "max": 23.489194
+        },
+        "accepted_target_age_ms": {
+          "min": 1.339613,
+          "median": 4.510778,
+          "p99": 4101.828549279999,
+          "max": 4404.495216
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 17,
+        "wrist": 18
+      },
+      "prefix_joint_range_max_deg": 0.0,
+      "seconds_to_first_close_after_trim": 14.9
+    },
+    {
+      "session": "session_20261130_022451_262684",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 624,
+      "trim": 66,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 624,
+        "wrist": 624
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 3.75068,
+          "median": 14.705846999999999,
+          "p99": 22.13920505,
+          "max": 22.639407
+        },
+        "wrist_ms": {
+          "min": 0.038834,
+          "median": 8.662521,
+          "p99": 16.852572969999997,
+          "max": 37.356109
+        },
+        "arm_ms": {
+          "min": 0.641701,
+          "median": 4.016433,
+          "p99": 7.375959,
+          "max": 7.380113
+        },
+        "native_ms": {
+          "min": 0.493515,
+          "median": 3.9239205,
+          "p99": 7.3219863,
+          "max": 7.334215
+        },
+        "dh_query_ms": {
+          "min": 1.30173,
+          "median": 30.9214305,
+          "p99": 58.87909295,
+          "max": 67.973566
+        },
+        "camera_pair_skew_ms": {
+          "min": 1.806565,
+          "median": 5.998426,
+          "p99": 12.157446249999985,
+          "max": 30.202231
+        },
+        "accepted_target_age_ms": {
+          "min": 0.248335,
+          "median": 13.381546,
+          "p99": 1155.1557414099993,
+          "max": 1362.822408
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 4
+      },
+      "prefix_joint_range_max_deg": 0.0,
+      "seconds_to_first_close_after_trim": 7.4
+    },
+    {
+      "session": "session_20261130_022608_263703",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 741,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 741,
+        "wrist": 741
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.037464,
+          "median": 24.002012,
+          "p99": 33.3172444,
+          "max": 34.041565
+        },
+        "wrist_ms": {
+          "min": 0.265895,
+          "median": 9.645476,
+          "p99": 33.979133600000004,
+          "max": 35.29914
+        },
+        "arm_ms": {
+          "min": 0.16404,
+          "median": 2.888318,
+          "p99": 6.8831274,
+          "max": 6.889708
+        },
+        "native_ms": {
+          "min": 0.025669,
+          "median": 2.851742,
+          "p99": 6.8347564,
+          "max": 6.85218
+        },
+        "dh_query_ms": {
+          "min": 0.283296,
+          "median": 29.527656,
+          "p99": 56.86539760000001,
+          "max": 59.262985
+        },
+        "camera_pair_skew_ms": {
+          "min": 10.260222,
+          "median": 15.218537,
+          "p99": 18.632670200000003,
+          "max": 22.989101
+        },
+        "accepted_target_age_ms": {
+          "min": 0.034299,
+          "median": 14.288855,
+          "p99": 2967.7708888000006,
+          "max": 3214.437555
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 7,
+        "wrist": 9
+      },
+      "prefix_joint_range_max_deg": 0.003999999931798481,
+      "seconds_to_first_close_after_trim": 11.633333333333333
+    },
+    {
+      "session": "session_20261130_022917_265846",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 713,
+      "trim": 64,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 713,
+        "wrist": 713
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.022289,
+          "median": 8.81987,
+          "p99": 34.574261039999996,
+          "max": 35.044445
+        },
+        "wrist_ms": {
+          "min": 0.256417,
+          "median": 24.295396,
+          "p99": 33.24217504,
+          "max": 33.607382
+        },
+        "arm_ms": {
+          "min": 0.685854,
+          "median": 3.457825,
+          "p99": 7.454529760000001,
+          "max": 7.455886
+        },
+        "native_ms": {
+          "min": 0.536641,
+          "median": 3.420686,
+          "p99": 7.40748464,
+          "max": 7.411405
+        },
+        "dh_query_ms": {
+          "min": 0.802111,
+          "median": 29.637019,
+          "p99": 57.39252036,
+          "max": 70.357056
+        },
+        "camera_pair_skew_ms": {
+          "min": 11.608685,
+          "median": 17.949176,
+          "p99": 20.25933032,
+          "max": 20.99436
+        },
+        "accepted_target_age_ms": {
+          "min": 1.097743,
+          "median": 4.352954,
+          "p99": 1093.4688810399998,
+          "max": 1330.802214
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 21,
+        "wrist": 1
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829400786,
+      "seconds_to_first_close_after_trim": 9.933333333333334
+    },
+    {
+      "session": "session_20261130_023327_268792",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 691,
+      "trim": 64,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 691,
+        "wrist": 691
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.325139,
+          "median": 10.747064,
+          "p99": 19.5624815,
+          "max": 36.699812
+        },
+        "wrist_ms": {
+          "min": 0.00589,
+          "median": 8.204342,
+          "p99": 33.886328,
+          "max": 35.604814
+        },
+        "arm_ms": {
+          "min": 0.193238,
+          "median": 4.175589,
+          "p99": 6.9038071,
+          "max": 8.201802
+        },
+        "native_ms": {
+          "min": 0.075849,
+          "median": 4.035293,
+          "p99": 6.8591876,
+          "max": 8.08271
+        },
+        "dh_query_ms": {
+          "min": 0.766492,
+          "median": 29.231543,
+          "p99": 56.8328433,
+          "max": 71.499756
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.320416,
+          "median": 3.411065,
+          "p99": 31.110567900000003,
+          "max": 32.580527
+        },
+        "accepted_target_age_ms": {
+          "min": 1.948989,
+          "median": 8.946659,
+          "p99": 1093.3106303000006,
+          "max": 1323.31063
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 2,
+        "wrist": 15
+      },
+      "prefix_joint_range_max_deg": 0.001999999965873796,
+      "seconds_to_first_close_after_trim": 10.433333333333334
+    },
+    {
+      "session": "session_20261130_035009_309871",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 863,
+      "trim": 1,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 863,
+        "wrist": 863
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.00196,
+          "median": 23.208663,
+          "p99": 35.20172686,
+          "max": 37.758378
+        },
+        "wrist_ms": {
+          "min": 0.014188,
+          "median": 23.365255,
+          "p99": 34.191266399999996,
+          "max": 36.679951
+        },
+        "arm_ms": {
+          "min": 1.186785,
+          "median": 3.961006,
+          "p99": 7.93998894,
+          "max": 7.964944
+        },
+        "native_ms": {
+          "min": 1.039044,
+          "median": 3.908025,
+          "p99": 7.89134742,
+          "max": 7.932148
+        },
+        "dh_query_ms": {
+          "min": 1.240601,
+          "median": 29.858508,
+          "p99": 57.9608666,
+          "max": 59.697482
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.001981,
+          "median": 2.359926,
+          "p99": 32.60443838,
+          "max": 34.911324
+        },
+        "accepted_target_age_ms": {
+          "min": 0.025575,
+          "median": 15.770233,
+          "p99": 2728.17598092,
+          "max": 3015.509314
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 32,
+        "wrist": 28
+      },
+      "prefix_joint_range_max_deg": 0.005999999897723166,
+      "seconds_to_first_close_after_trim": 11.7
+    },
+    {
+      "session": "session_20261130_035218_311549",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 865,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 865,
+        "wrist": 865
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 1.892076,
+          "median": 15.112455,
+          "p99": 25.669736640000004,
+          "max": 26.223372
+        },
+        "wrist_ms": {
+          "min": 0.032427,
+          "median": 10.389595,
+          "p99": 34.71727924,
+          "max": 39.191036
+        },
+        "arm_ms": {
+          "min": 0.059175,
+          "median": 4.072111,
+          "p99": 8.06963668,
+          "max": 8.080973
+        },
+        "native_ms": {
+          "min": 0.001956,
+          "median": 4.008601,
+          "p99": 8.013979879999999,
+          "max": 8.026261
+        },
+        "dh_query_ms": {
+          "min": 0.161493,
+          "median": 29.407639,
+          "p99": 57.215029040000005,
+          "max": 62.314058
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.402926,
+          "median": 5.079676,
+          "p99": 28.571435,
+          "max": 30.095257
+        },
+        "accepted_target_age_ms": {
+          "min": 0.053855,
+          "median": 13.96639,
+          "p99": 3630.0925848800002,
+          "max": 3918.092585
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 16
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 13.2
+    },
+    {
+      "session": "session_20261130_035354_312685",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 767,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 767,
+        "wrist": 767
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.033008,
+          "median": 9.499709,
+          "p99": 34.10970100000001,
+          "max": 35.113422
+        },
+        "wrist_ms": {
+          "min": 0.018722,
+          "median": 9.372416,
+          "p99": 34.270182760000004,
+          "max": 35.343942
+        },
+        "arm_ms": {
+          "min": 0.939165,
+          "median": 4.973815,
+          "p99": 7.67175624,
+          "max": 7.677618
+        },
+        "native_ms": {
+          "min": 0.799702,
+          "median": 4.871315,
+          "p99": 7.62443252,
+          "max": 7.631738
+        },
+        "dh_query_ms": {
+          "min": 1.40949,
+          "median": 30.630423,
+          "p99": 57.94990438000001,
+          "max": 71.352548
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.539417,
+          "median": 3.987935,
+          "p99": 31.066338420000008,
+          "max": 32.243426
+        },
+        "accepted_target_age_ms": {
+          "min": 0.017821,
+          "median": 14.575789,
+          "p99": 3225.171312220001,
+          "max": 3480.504646
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 18,
+        "wrist": 22
+      },
+      "prefix_joint_range_max_deg": 0.0019999999659119625,
+      "seconds_to_first_close_after_trim": 10.933333333333334
+    },
+    {
+      "session": "session_20261130_035727_315240",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 569,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 569,
+        "wrist": 569
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 2.602038,
+          "median": 17.976928,
+          "p99": 25.744928320000003,
+          "max": 26.23239
+        },
+        "wrist_ms": {
+          "min": 2.139834,
+          "median": 16.621554,
+          "p99": 24.15930132,
+          "max": 24.97302
+        },
+        "arm_ms": {
+          "min": 0.498822,
+          "median": 4.490131,
+          "p99": 7.23706096,
+          "max": 7.238131
+        },
+        "native_ms": {
+          "min": 0.368658,
+          "median": 4.356964,
+          "p99": 7.18817552,
+          "max": 7.192267
+        },
+        "dh_query_ms": {
+          "min": 1.114159,
+          "median": 30.533731,
+          "p99": 58.171922800000004,
+          "max": 68.952342
+        },
+        "camera_pair_skew_ms": {
+          "min": 0.003472,
+          "median": 1.277278,
+          "p99": 4.945350640000004,
+          "max": 7.341629
+        },
+        "accepted_target_age_ms": {
+          "min": 0.226537,
+          "median": 2.694387,
+          "p99": 3033.9434688800015,
+          "max": 3223.276802
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0029999999488106942,
+      "seconds_to_first_close_after_trim": 7.1
+    },
+    {
+      "session": "session_20261130_035832_316196",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 500,
+      "trim": 87,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 500,
+        "wrist": 500
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.009488,
+          "median": 27.673388000000003,
+          "p99": 34.958732379999994,
+          "max": 36.471192
+        },
+        "wrist_ms": {
+          "min": 5.305543,
+          "median": 13.85561,
+          "p99": 20.195445330000002,
+          "max": 20.752598
+        },
+        "arm_ms": {
+          "min": 0.551202,
+          "median": 4.5737965,
+          "p99": 7.29492997,
+          "max": 7.305104
+        },
+        "native_ms": {
+          "min": 0.389397,
+          "median": 4.435621,
+          "p99": 7.2494027899999995,
+          "max": 7.271391
+        },
+        "dh_query_ms": {
+          "min": 1.452859,
+          "median": 30.982985,
+          "p99": 56.88584961,
+          "max": 59.82283
+        },
+        "camera_pair_skew_ms": {
+          "min": 12.580639,
+          "median": 16.407227,
+          "p99": 19.20731775,
+          "max": 20.110268
+        },
+        "accepted_target_age_ms": {
+          "min": 0.084419,
+          "median": 3.1062395,
+          "p99": 1253.9458143399995,
+          "max": 1420.279148
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 24,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.0009999999829408738,
+      "seconds_to_first_close_after_trim": 5.333333333333333
+    },
+    {
+      "session": "session_20261130_035925_317074",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 504,
+      "trim": 59,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 504,
+        "wrist": 504
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 2.708453,
+          "median": 10.371344,
+          "p99": 16.89018315,
+          "max": 17.016006
+        },
+        "wrist_ms": {
+          "min": 0.00354,
+          "median": 6.5722305,
+          "p99": 34.373790969999995,
+          "max": 36.818451
+        },
+        "arm_ms": {
+          "min": 1.18365,
+          "median": 4.540785,
+          "p99": 7.90441066,
+          "max": 7.922935
+        },
+        "native_ms": {
+          "min": 1.045928,
+          "median": 4.46079,
+          "p99": 7.867503510000001,
+          "max": 7.887944
+        },
+        "dh_query_ms": {
+          "min": 1.820126,
+          "median": 30.1198135,
+          "p99": 57.21379724,
+          "max": 59.520282
+        },
+        "camera_pair_skew_ms": {
+          "min": 6.153481,
+          "median": 11.376263999999999,
+          "p99": 26.462757769999993,
+          "max": 27.074852
+        },
+        "accepted_target_age_ms": {
+          "min": 0.05092,
+          "median": 16.042419000000002,
+          "p99": 1775.995390009999,
+          "max": 1943.662057
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 0,
+        "wrist": 25
+      },
+      "prefix_joint_range_max_deg": 0.000999999982936898,
+      "seconds_to_first_close_after_trim": 5.633333333333334
+    },
+    {
+      "session": "session_20261130_040140_318918",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 682,
+      "trim": 2,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 682,
+        "wrist": 682
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.033815,
+          "median": 24.172314,
+          "p99": 33.01524304,
+          "max": 33.56613
+        },
+        "wrist_ms": {
+          "min": 0.00509,
+          "median": 8.036446,
+          "p99": 34.626795509999994,
+          "max": 35.423396
+        },
+        "arm_ms": {
+          "min": 0.253098,
+          "median": 3.0084735,
+          "p99": 7.00089261,
+          "max": 7.008398
+        },
+        "native_ms": {
+          "min": 0.115042,
+          "median": 2.969296,
+          "p99": 6.9538021599999995,
+          "max": 6.977824
+        },
+        "dh_query_ms": {
+          "min": 0.507359,
+          "median": 30.263590999999998,
+          "p99": 57.17665995999999,
+          "max": 58.862728
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.074324,
+          "median": 21.049287,
+          "p99": 23.93217477,
+          "max": 25.770583
+        },
+        "accepted_target_age_ms": {
+          "min": 0.458548,
+          "median": 4.5964290000000005,
+          "p99": 3710.787006269998,
+          "max": 3937.787006
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 3,
+        "wrist": 24
+      },
+      "prefix_joint_range_max_deg": 0.0029999999489124718,
+      "seconds_to_first_close_after_trim": 11.066666666666666
+    },
+    {
+      "session": "session_20261130_040420_320910",
+      "user_grade": "operator_success",
+      "status": "pass",
+      "rows": 534,
+      "trim": 57,
+      "all_indices_contiguous": true,
+      "raw_native_state_match": true,
+      "latest_causal_camera_match": true,
+      "latest_accepted_action_match": true,
+      "dh_successful_command_match": true,
+      "parquet_hdf5_numerical_match": true,
+      "hdf5_canonical_video_all_pixels_match": true,
+      "checked_image_frames": {
+        "workspace": 534,
+        "wrist": 534
+      },
+      "ages": {
+        "workspace_ms": {
+          "min": 0.184966,
+          "median": 6.0987595,
+          "p99": 34.23305385,
+          "max": 36.12935
+        },
+        "wrist_ms": {
+          "min": 8.665081,
+          "median": 16.583349,
+          "p99": 23.42788614,
+          "max": 23.820915
+        },
+        "arm_ms": {
+          "min": 0.584414,
+          "median": 3.9815015,
+          "p99": 7.36043897,
+          "max": 7.372389
+        },
+        "native_ms": {
+          "min": 0.470936,
+          "median": 3.878016,
+          "p99": 7.3052835400000005,
+          "max": 7.312538
+        },
+        "dh_query_ms": {
+          "min": 0.604372,
+          "median": 31.992038,
+          "p99": 59.07065434,
+          "max": 60.54461
+        },
+        "camera_pair_skew_ms": {
+          "min": 9.12289,
+          "median": 14.6718795,
+          "p99": 20.87653152,
+          "max": 22.582927
+        },
+        "accepted_target_age_ms": {
+          "min": 0.860908,
+          "median": 3.80504,
+          "p99": 1313.6939987799988,
+          "max": 1491.360665
+        }
+      },
+      "camera_frame_reuse": {
+        "workspace": 26,
+        "wrist": 0
+      },
+      "prefix_joint_range_max_deg": 0.000999999982941669,
+      "seconds_to_first_close_after_trim": 7.966666666666667
+    }
+  ],
+  "scope": "Previous50 full audit plus new8 full audit; no changes to source files"
+}

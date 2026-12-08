@@ -1,0 +1,64 @@
+{
+  "source_video": "6439f1dfbacb79762314ba5ae4a7598a.mp4",
+  "source_duration_sec": 94.276667,
+  "clips": [
+    {
+      "id": "bottle-transfer-a",
+      "start_sec": 12.0,
+      "end_sec": 28.8,
+      "title": "接近与包络抓取",
+      "poster_sec": 20.0,
+      "video": "bottle-transfer-a-4x.mp4",
+      "preview": "bottle-transfer-a-4x.gif",
+      "playback_speed": 4,
+      "execution": "ACT autonomous physical rollout",
+      "execution_provenance": "user confirmation in this chat, 2026-12-08"
+    },
+    {
+      "id": "bottle-transfer-b",
+      "start_sec": 55.0,
+      "end_sec": 65.4,
+      "title": "提起与平台放置",
+      "poster_sec": 58.3,
+      "video": "bottle-transfer-b-4x.mp4",
+      "preview": "bottle-transfer-b-4x.gif",
+      "playback_speed": 4,
+      "execution": "ACT autonomous physical rollout",
+      "execution_provenance": "user confirmation in this chat, 2026-12-08"
+    },
+    {
+      "id": "bottle-transfer-c",
+      "start_sec": 70.0,
+      "end_sec": 90.4,
+      "title": "抓取、搬运与松手撤离",
+      "poster_sec": 80.0,
+      "video": "bottle-transfer-c-4x.mp4",
+      "preview": "bottle-transfer-c-4x.gif",
+      "playback_speed": 4,
+      "execution": "ACT autonomous physical rollout",
+      "execution_provenance": "user confirmation in this chat, 2026-12-08"
+    }
+  ],
+  "excluded_intervals": [
+    {
+      "start_sec": 0,
+      "end_sec": 12,
+      "reason": "manual intervention and reset"
+    },
+    {
+      "start_sec": 28.8,
+      "end_sec": 55,
+      "reason": "manual reset and incomplete transfer"
+    },
+    {
+      "start_sec": 65.4,
+      "end_sec": 70,
+      "reason": "manual reset"
+    },
+    {
+      "start_sec": 90.4,
+      "end_sec": 94.276667,
+      "reason": "manual reset"
+    }
+  ]
+}

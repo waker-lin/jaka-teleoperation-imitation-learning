@@ -1,0 +1,34 @@
+{
+  "command_count": 901,
+  "outcome": "duration_complete",
+  "mode": "DH7_model_closed_loop",
+  "maximum_trial_seconds": 30.0,
+  "run_output_joint_velocity_limits_rad_s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "startup_seed_rad": [
+    -4.503752244775555,
+    0.004939281698888889,
+    -1.540462478117778,
+    -0.06534512608,
+    -1.458397098088889,
+    -3.111084245195556
+  ],
+  "first_target_minus_measured_rad": [
+    0.11615291718044318,
+    -0.12550890877287516,
+    0.15081204635865908,
+    1.4468202279641074e-05,
+    -0.0420297737347437,
+    0.08336464144706524
+  ],
+  "startup_jump_boundary_rad": 0.22,
+  "native_outcome": "operator_stop_command",
+  "native_stop_classification": "normal_clutch_release",
+  "terminal_timing_fault": null
+}

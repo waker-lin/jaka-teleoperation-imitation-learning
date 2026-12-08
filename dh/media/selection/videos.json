@@ -1,0 +1,62 @@
+[
+  {
+    "run": "nYOLFP4a",
+    "title": "完整接近、抓取与放置",
+    "src": "clips/nYOLFP4a.mp4",
+    "suggested_seconds": [
+      0,
+      20
+    ],
+    "note": "首页选用0–20秒片段。可查看接近、闭合、搬运、入盒及松爪撤离。",
+    "source_session": "session_20261130_002924_185490",
+    "source_package": "selected-runs/shadow-live-nYOLFP4a"
+  },
+  {
+    "run": "GQ68qSVx",
+    "title": "近距离抓取与入盒",
+    "src": "clips/GQ68qSVx.mp4",
+    "suggested_seconds": [
+      3,
+      20
+    ],
+    "note": "起始有短暂等待，物体位于夹爪附近；关注后续抓取与放置。",
+    "source_session": "session_20261129_233639_149651",
+    "source_package": "selected-runs/shadow-live-GQ68qSVx"
+  },
+  {
+    "run": "txXCag8Q",
+    "title": "短程抓取与放置",
+    "src": "clips/txXCag8Q.mp4",
+    "suggested_seconds": [
+      0,
+      16
+    ],
+    "note": "建议片段覆盖模型操作。原片20秒后有人工取物，可在完整预览中核对。",
+    "source_session": "session_20261130_002743_184154",
+    "source_package": "selected-runs/shadow-live-txXCag8Q"
+  },
+  {
+    "run": "OI6c5B0G",
+    "title": "抓取、搬运与盒内放置",
+    "src": "../debugging/act7-posttraining-summary-20261204/OI6c5B0G/dual-camera-preview.mp4",
+    "suggested_seconds": [
+      0,
+      23
+    ],
+    "note": "首页选用0–23秒片段；完整预览保留末段运行情况。",
+    "source_session": "session_20261201_011517_556876",
+    "source_package": "OI6c5B0G"
+  },
+  {
+    "run": "vRrgl5xM",
+    "title": "抓取放置与松爪撤离",
+    "src": "../debugging/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "suggested_seconds": [
+      0,
+      22
+    ],
+    "note": "首页选用0–22秒片段；可对照完整预览查看放置与撤离。",
+    "source_session": "session_20261201_013227_575048",
+    "source_package": "vRrgl5xM"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "schema": "jaka_state7_data_overlay.v1",
+  "baseline_archive": "jaka-edg8ms-capture-demo.tar.gz",
+  "baseline_archive_sha256": "db40d1e82785d776beb4a1c4725fd9e7b77eb84f88c9155e43e357a29fbfb492",
+  "source_tree": "jaka-edg8ms-state7-data-20261126",
+  "source_git_head": "49af3e4047bc81d1b1f71419f3258caa2d5376b9",
+  "scope": "Python data layer only; excludes native/, configs/, SDK, calibration, weights, build/, and recorded data",
+  "contract": {
+    "observation.state": [
+      "J1..J6 measured rad",
+      "DH controller-cache position / 1000"
+    ],
+    "action": [
+      "J1..J6 accepted absolute target rad",
+      "DH target 0=closed 1=open"
+    ],
+    "dh_state_timestamp_semantics": "controller_query_completion_not_device_sample",
+    "dh_device_freshness_verified": false
+  },
+  "tests": {
+    "platform": "Windows local preflight",
+    "command": "pytest tests/test_dh_feedback_sidecar.py tests/test_dh_state7.py tests/test_dh_collection.py tests/test_single_episode_dataset.py tests/test_configs.py",
+    "result": "96 passed"
+  },
+  "files": [
+    {
+      "path": "DATA_COLLECTION_STATE7.md",
+      "sha256": "6fbf9ebca004e38b3a8578425fd896f83a4e924d6069f678be3fb90ba6c73f31",
+      "size": 3736
+    },
+    {
+      "path": "src/episode_dataset/cli.py",
+      "sha256": "2b315685ad11aa5b1dd65df2b29c242f7d623ebd1a986722757e27463b98f3ab",
+      "size": 19318
+    },
+    {
+      "path": "src/episode_dataset/dh_collection.py",
+      "sha256": "ed3c1b2f9a4be498131b09b37ee9d9f2a59fe0f99af296cfcef5bca3ccd6a4fc",
+      "size": 25886
+    },
+    {
+      "path": "src/episode_dataset/dh_state.py",
+      "sha256": "e48db7b8750d880055b1ac5a6ecdbd059e4a25c3100ec9cefc7b839807fd60f4",
+      "size": 2276
+    },
+    {
+      "path": "src/episode_dataset/dh_validation.py",
+      "sha256": "bb41751959bc1e96b989a8869c2ba4de367de3ac99d2c14ba0b57c57f1349531",
+      "size": 7291
+    },
+    {
+      "path": "src/episode_dataset/episode.py",
+      "sha256": "032a744af2c1f2eb8833cd3fea53a10c12786cd183b4c3b471ab6b73b6b1af03",
+      "size": 42739
+    },
+    {
+      "path": "src/episode_dataset/exporters.py",
+      "sha256": "f16f02c7fe33e8d6113f067842f342a40b8f8af542c27259120ed8ec3b6bae11",
+      "size": 32909
+    },
+    {
+      "path": "src/episode_dataset/raw_episode.py",
+      "sha256": "d89740814d4736aecc53303eedcd6335b245d6576092f4720b3cf3dfb9d88e19",
+      "size": 29697
+    },
+    {
+      "path": "src/episode_dataset/training_views.py",
+      "sha256": "bbc931db83c9db773794e182d8831ce9b0c0f4d4b38beca162991826738752a3",
+      "size": 8980
+    },
+    {
+      "path": "src/episode_dataset/validation.py",
+      "sha256": "2fbeca7363c90a41c04998515b6e4acd1b2b4167b474c4b7e957e8b8dbcaad96",
+      "size": 48810
+    },
+    {
+      "path": "tests/test_dh_collection.py",
+      "sha256": "aacc5f8b2fa687ecd1dfabaa68000af4cd65dfb09b4cbba98471a94b8c41d88b",
+      "size": 25005
+    },
+    {
+      "path": "tests/test_dh_feedback_sidecar.py",
+      "sha256": "3bdfdbd7012de867058b0b62f0a67abfd9c26348ea92dea37214f78218bcb4f2",
+      "size": 1249
+    },
+    {
+      "path": "tests/test_dh_state7.py",
+      "sha256": "540cbe87adb41a9473914643f79243f5f477b4926fadbc40ceea5e07866bc47a",
+      "size": 7275
+    },
+    {
+      "path": "tests/test_single_episode_dataset.py",
+      "sha256": "69a53066f95500528dfbaa79ef98efd16b26f5af996170299c473f35e6cc92c9",
+      "size": 54699
+    },
+    {
+      "path": "tools/dh_feedback_sidecar.py",
+      "sha256": "db786fa2c990592e9f31483cb4239d3244d872360c12e0c55273430059b63de2",
+      "size": 5200
+    },
+    {
+      "path": "tools/quest_jaka_collect_dh_morning.py",
+      "sha256": "b7e3c5b47f2690c066cb48b0ebdfcc5bce6b3533f90826fdae47cb566dc51872",
+      "size": 17281
+    }
+  ]
+}

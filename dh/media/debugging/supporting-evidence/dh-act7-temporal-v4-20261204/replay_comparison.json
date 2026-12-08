@@ -1,0 +1,524 @@
+{
+  "semantics": "causal logged-input selector replay only; different robot commands would change subsequent observations",
+  "runs": {
+    "mlRvZUd0": {
+      "comparison": {
+        "latest": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 0.013647819646621429,
+          "crossings": [],
+          "joint_max_adjacent_change_deg": [
+            1.3666430738714608,
+            1.6872016882468535,
+            3.4268581566376706,
+            0.8673847230265228,
+            1.8903839259620063,
+            1.349569511574733
+          ]
+        },
+        "temporal": {
+          "samples": 901,
+          "dh_min": 0.00028938825412438973,
+          "dh_max": 0.8792018991743106,
+          "crossings": [
+            {
+              "seconds": 16.567,
+              "opening": true
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            0.5121791542905488,
+            0.5565002074299493,
+            0.5574522685906085,
+            0.27325898336115,
+            0.3868242467618084,
+            0.5798814144472435
+          ]
+        },
+        "commit_1s": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 1.0,
+          "crossings": [
+            {
+              "seconds": 16.733,
+              "opening": true
+            },
+            {
+              "seconds": 17.267,
+              "opening": false
+            },
+            {
+              "seconds": 17.6,
+              "opening": true
+            },
+            {
+              "seconds": 18.267,
+              "opening": false
+            },
+            {
+              "seconds": 18.633,
+              "opening": true
+            },
+            {
+              "seconds": 19.267,
+              "opening": false
+            },
+            {
+              "seconds": 19.633,
+              "opening": true
+            },
+            {
+              "seconds": 20.3,
+              "opening": false
+            },
+            {
+              "seconds": 20.6,
+              "opening": true
+            },
+            {
+              "seconds": 21.3,
+              "opening": false
+            },
+            {
+              "seconds": 21.667,
+              "opening": true
+            },
+            {
+              "seconds": 22.333,
+              "opening": false
+            },
+            {
+              "seconds": 22.633,
+              "opening": true
+            },
+            {
+              "seconds": 23.333,
+              "opening": false
+            },
+            {
+              "seconds": 23.733,
+              "opening": true
+            },
+            {
+              "seconds": 24.367,
+              "opening": false
+            },
+            {
+              "seconds": 24.733,
+              "opening": true
+            },
+            {
+              "seconds": 25.367,
+              "opening": false
+            },
+            {
+              "seconds": 25.7,
+              "opening": true
+            },
+            {
+              "seconds": 26.367,
+              "opening": false
+            },
+            {
+              "seconds": 26.767,
+              "opening": true
+            },
+            {
+              "seconds": 27.4,
+              "opening": false
+            },
+            {
+              "seconds": 27.767,
+              "opening": true
+            },
+            {
+              "seconds": 28.4,
+              "opening": false
+            },
+            {
+              "seconds": 28.767,
+              "opening": true
+            },
+            {
+              "seconds": 29.4,
+              "opening": false
+            },
+            {
+              "seconds": 29.8,
+              "opening": true
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            10.52707869805242,
+            7.849910592664988,
+            10.973870124480156,
+            6.279004937047053,
+            5.264653489088452,
+            12.206766972034089
+          ]
+        }
+      },
+      "errors": [],
+      "max_contributors": 20,
+      "historical_horizon_reached": 59
+    },
+    "hwg42R4a": {
+      "comparison": {
+        "latest": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 1.0,
+          "crossings": [
+            {
+              "seconds": 16.733,
+              "opening": false
+            },
+            {
+              "seconds": 19.267,
+              "opening": true
+            },
+            {
+              "seconds": 19.3,
+              "opening": false
+            },
+            {
+              "seconds": 22.167,
+              "opening": true
+            },
+            {
+              "seconds": 22.833,
+              "opening": false
+            },
+            {
+              "seconds": 22.867,
+              "opening": true
+            },
+            {
+              "seconds": 22.933,
+              "opening": false
+            },
+            {
+              "seconds": 23.0,
+              "opening": true
+            },
+            {
+              "seconds": 23.1,
+              "opening": false
+            },
+            {
+              "seconds": 25.2,
+              "opening": true
+            },
+            {
+              "seconds": 25.6,
+              "opening": false
+            },
+            {
+              "seconds": 25.7,
+              "opening": true
+            },
+            {
+              "seconds": 25.767,
+              "opening": false
+            },
+            {
+              "seconds": 25.8,
+              "opening": true
+            },
+            {
+              "seconds": 26.433,
+              "opening": false
+            },
+            {
+              "seconds": 26.5,
+              "opening": true
+            },
+            {
+              "seconds": 26.567,
+              "opening": false
+            },
+            {
+              "seconds": 27.3,
+              "opening": true
+            },
+            {
+              "seconds": 28.2,
+              "opening": false
+            },
+            {
+              "seconds": 29.033,
+              "opening": true
+            },
+            {
+              "seconds": 29.067,
+              "opening": false
+            },
+            {
+              "seconds": 29.3,
+              "opening": true
+            },
+            {
+              "seconds": 29.333,
+              "opening": false
+            },
+            {
+              "seconds": 29.433,
+              "opening": true
+            },
+            {
+              "seconds": 29.467,
+              "opening": false
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            1.648502285337463,
+            3.6896055059100923,
+            3.3995826802669646,
+            1.2382415083974025,
+            1.6742261680456658,
+            2.8521334092386756
+          ]
+        },
+        "temporal": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 0.9973986850635106,
+          "crossings": [
+            {
+              "seconds": 16.733,
+              "opening": false
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            0.3996633575489411,
+            0.6608451725342381,
+            0.6130101784742753,
+            0.272910687441593,
+            0.4647716399760424,
+            1.1137258451386474
+          ]
+        },
+        "commit_1s": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 1.0,
+          "crossings": [
+            {
+              "seconds": 16.733,
+              "opening": false
+            },
+            {
+              "seconds": 22.4,
+              "opening": true
+            },
+            {
+              "seconds": 22.467,
+              "opening": false
+            },
+            {
+              "seconds": 25.433,
+              "opening": true
+            },
+            {
+              "seconds": 25.533,
+              "opening": false
+            },
+            {
+              "seconds": 27.467,
+              "opening": true
+            },
+            {
+              "seconds": 27.867,
+              "opening": false
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            5.914933005847262,
+            12.009461826655661,
+            9.670065441058306,
+            3.8263843506012436,
+            6.072877354665503,
+            14.622997456192657
+          ]
+        }
+      },
+      "errors": [],
+      "max_contributors": 20,
+      "historical_horizon_reached": 59
+    },
+    "GQ07N2U9": {
+      "comparison": {
+        "latest": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 1.0,
+          "crossings": [
+            {
+              "seconds": 5.7,
+              "opening": false
+            },
+            {
+              "seconds": 5.8,
+              "opening": true
+            },
+            {
+              "seconds": 5.867,
+              "opening": false
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            1.9368973239235676,
+            3.116767195842097,
+            2.6358140449283516,
+            1.089449108079123,
+            1.8175670785489242,
+            2.842621759440617
+          ]
+        },
+        "temporal": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 0.9950264779050078,
+          "crossings": [
+            {
+              "seconds": 5.833,
+              "opening": false
+            },
+            {
+              "seconds": 17.633,
+              "opening": true
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            0.4951671526442525,
+            0.47994322939674866,
+            0.790586104525657,
+            0.21818328101918855,
+            0.6357237359634023,
+            0.5854163035514828
+          ]
+        },
+        "commit_1s": {
+          "samples": 901,
+          "dh_min": 0.0,
+          "dh_max": 1.0,
+          "crossings": [
+            {
+              "seconds": 5.8,
+              "opening": false
+            },
+            {
+              "seconds": 17.933,
+              "opening": true
+            },
+            {
+              "seconds": 18.3,
+              "opening": false
+            },
+            {
+              "seconds": 19.133,
+              "opening": true
+            },
+            {
+              "seconds": 19.3,
+              "opening": false
+            },
+            {
+              "seconds": 19.967,
+              "opening": true
+            },
+            {
+              "seconds": 20.333,
+              "opening": false
+            },
+            {
+              "seconds": 21.033,
+              "opening": true
+            },
+            {
+              "seconds": 21.367,
+              "opening": false
+            },
+            {
+              "seconds": 22.033,
+              "opening": true
+            },
+            {
+              "seconds": 22.4,
+              "opening": false
+            },
+            {
+              "seconds": 22.967,
+              "opening": true
+            },
+            {
+              "seconds": 23.4,
+              "opening": false
+            },
+            {
+              "seconds": 23.767,
+              "opening": true
+            },
+            {
+              "seconds": 24.433,
+              "opening": false
+            },
+            {
+              "seconds": 25.067,
+              "opening": true
+            },
+            {
+              "seconds": 25.433,
+              "opening": false
+            },
+            {
+              "seconds": 26.067,
+              "opening": true
+            },
+            {
+              "seconds": 26.467,
+              "opening": false
+            },
+            {
+              "seconds": 27.033,
+              "opening": true
+            },
+            {
+              "seconds": 27.5,
+              "opening": false
+            },
+            {
+              "seconds": 28.167,
+              "opening": true
+            },
+            {
+              "seconds": 28.533,
+              "opening": false
+            },
+            {
+              "seconds": 29.2,
+              "opening": true
+            },
+            {
+              "seconds": 29.567,
+              "opening": false
+            }
+          ],
+          "joint_max_adjacent_change_deg": [
+            5.9090343179832425,
+            5.722238583081241,
+            7.971927380369963,
+            3.8320529617852097,
+            4.782441480450128,
+            6.701284049963388
+          ]
+        }
+      },
+      "errors": [],
+      "max_contributors": 20,
+      "historical_horizon_reached": 59
+    }
+  }
+}

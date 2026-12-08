@@ -1,0 +1,130 @@
+[
+  {
+    "run": "mlRvZUd0",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-mlRvZUd0",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-mlRvZUd0/capture/session_20261130_201100_407003/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-mlRvZUd0/capture/session_20261130_201100_407003/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "mlRvZUd0/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "32.000000",
+        "size": "490604"
+      }
+    }
+  },
+  {
+    "run": "5nM7KF0C",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5nM7KF0C",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5nM7KF0C/capture/session_20261130_202508_416670/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5nM7KF0C/capture/session_20261130_202508_416670/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "5nM7KF0C/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "33.866667",
+        "size": "819333"
+      }
+    }
+  },
+  {
+    "run": "pZ7l6WAK",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-pZ7l6WAK",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-pZ7l6WAK/capture/session_20261201_004906_542739/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-pZ7l6WAK/capture/session_20261201_004906_542739/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "pZ7l6WAK/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "62.266667",
+        "size": "584709"
+      }
+    }
+  },
+  {
+    "run": "Br3FHaNT",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-Br3FHaNT",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-Br3FHaNT/capture/session_20261130_191314_363462/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-Br3FHaNT/capture/session_20261130_191314_363462/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "Br3FHaNT/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "2.066667",
+        "size": "37340"
+      }
+    }
+  },
+  {
+    "run": "vRrgl5xM",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-vRrgl5xM",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-vRrgl5xM/capture/session_20261201_013227_575048/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-vRrgl5xM/capture/session_20261201_013227_575048/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "vRrgl5xM/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "30.733333",
+        "size": "623155"
+      }
+    }
+  },
+  {
+    "run": "tg9Fum1F",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-tg9Fum1F",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-tg9Fum1F/capture/session_20261201_015857_590875/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-tg9Fum1F/capture/session_20261201_015857_590875/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "tg9Fum1F/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "19.933333",
+        "size": "464769"
+      }
+    }
+  },
+  {
+    "run": "OI6c5B0G",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-OI6c5B0G",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-OI6c5B0G/capture/session_20261201_011517_556876/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-OI6c5B0G/capture/session_20261201_011517_556876/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "OI6c5B0G/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "28.133333",
+        "size": "683207"
+      }
+    }
+  },
+  {
+    "run": "DCVzSoiZ",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-DCVzSoiZ",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-DCVzSoiZ/capture/session_20261201_004645_541122/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-DCVzSoiZ/capture/session_20261201_004645_541122/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "DCVzSoiZ/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "63.666667",
+        "size": "1269369"
+      }
+    }
+  }
+]

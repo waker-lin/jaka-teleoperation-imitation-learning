@@ -1,0 +1,2 @@
+Loading weights from local directory
+SHADOW_MODEL_READY COMMAND_AUTHORITY=NONE RATE_TARGET_HZ=10 CHECKPOINT=/out/clean58_run_20261130_042515_28143/step_050000/policy NORMALIZATION=/out/clean58_run_20261130_042515_28143/normalization_train_only.json

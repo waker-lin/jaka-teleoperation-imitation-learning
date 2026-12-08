@@ -1,0 +1,98 @@
+[
+  {
+    "file": "01-before.mp4",
+    "run": "mlRvZUd0",
+    "start_seconds_in_preview": 10,
+    "requested_duration_seconds": 22,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/mlRvZUd0/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "01-after.mp4",
+    "run": "vRrgl5xM",
+    "start_seconds_in_preview": 0,
+    "requested_duration_seconds": 22,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "02-before.mp4",
+    "run": "5nM7KF0C",
+    "start_seconds_in_preview": 16,
+    "requested_duration_seconds": 17,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/5nM7KF0C/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "02-after.mp4",
+    "run": "vRrgl5xM",
+    "start_seconds_in_preview": 9,
+    "requested_duration_seconds": 13,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "03-before.mp4",
+    "run": "pZ7l6WAK",
+    "start_seconds_in_preview": 0,
+    "requested_duration_seconds": 35,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/pZ7l6WAK/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "03-after.mp4",
+    "run": "vRrgl5xM",
+    "start_seconds_in_preview": 0,
+    "requested_duration_seconds": 22,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "04-before.mp4",
+    "run": "1Os5MtQN",
+    "start_seconds_in_preview": 0,
+    "requested_duration_seconds": 11.7,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-additional-20261204/1Os5MtQN/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "04-after.mp4",
+    "run": "vRrgl5xM",
+    "start_seconds_in_preview": 0,
+    "requested_duration_seconds": 6,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "05-before.mp4",
+    "run": "GlVC1vnZ",
+    "start_seconds_in_preview": 6,
+    "requested_duration_seconds": 8,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-additional-20261204/GlVC1vnZ/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "06-before.mp4",
+    "run": "tg9Fum1F",
+    "start_seconds_in_preview": 12,
+    "requested_duration_seconds": 7.9,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/tg9Fum1F/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "06-sdk.mp4",
+    "run": "OI6c5B0G",
+    "start_seconds_in_preview": 24,
+    "requested_duration_seconds": 4,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/OI6c5B0G/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  },
+  {
+    "file": "07-before.mp4",
+    "run": "vRrgl5xM",
+    "start_seconds_in_preview": 20,
+    "requested_duration_seconds": 10,
+    "source_preview": "/home/user01/data/act7-posttraining-summary-20261204/vRrgl5xM/dual-camera-preview.mp4",
+    "meaning": "Visual example, not a controlled causal experiment. vRrgl5xM uses temporal/standard, not chunk_commit."
+  }
+]

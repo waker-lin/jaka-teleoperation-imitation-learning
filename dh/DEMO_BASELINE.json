@@ -1,0 +1,8 @@
+{
+  "source": "/home/user01/jaka-8ms-dh-integration-ASnIMH",
+  "runtime_config": "configs/data_collection/xrobo_dh8_capture_verified.yaml",
+  "control": "EDG 8ms, head_horizontal, CPU6, FIFO10",
+  "feedback_polling": false,
+  "status": "operator-confirmed control; copied-directory capture pending verification",
+  "python": "/home/user01/.venvs/embodied-hand-lab/bin/python"
+}

@@ -1,0 +1,6 @@
+first60k
+wrist_real_shuffle: episode_mean_error_increase_deg=0.3172, episodes_worsened=6/10, descriptive_episode_bootstrap95=[-0.2774450119654522, 0.9752046106601874]
+workspace_real_shuffle: episode_mean_error_increase_deg=3.0405, episodes_worsened=9/10, descriptive_episode_bootstrap95=[1.3582451246691256, 4.7409262582401155]
+second50k
+wrist_real_shuffle: episode_mean_error_increase_deg=1.2563, episodes_worsened=9/10, descriptive_episode_bootstrap95=[0.24472165014113323, 2.5198031823052256]
+workspace_real_shuffle: episode_mean_error_increase_deg=2.0943, episodes_worsened=10/10, descriptive_episode_bootstrap95=[1.1752212213787, 3.140868109447139]

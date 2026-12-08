@@ -1,0 +1,24 @@
+2026-12-04：针对徘徊的连续chunk执行对照，默认关闭。
+
+旧默认：同一绝对时刻的多条预测加权平均，互相抵消时会徘徊。
+新对照：连续消费一个已生成chunk；源预测约到30步(1秒)后开始交接。
+旧、新chunk均按各自源时间戳取当前时刻对应的点，400~600ms smootherstep过渡。
+不是固定盲走1秒后硬切换，不改变模型chunk_size=60，不跳到未到时刻的远期目标。
+交接变化太大需要>600ms时停止；forecast超过60步停止，不无限复用旧目标。
+实时模型输入仍要求<=250ms、native实测状态<=100ms；原native速度/跟踪/deadline均未改。
+计划源时间与当前实时观测时间分别写入commands.temporal，不把历史预测伪装成新采样。
+
+验证：6项测试（连续消费后续点、切换连续、绝对时间取点、过期停止、大跳变拒绝、非法输入）。
+真实native假后端正常执行和实时输入过期停止通过；DH[1000,0,1000]。
+5轮旧日志回放未发现选择器异常；连续模式的目标步长约1.3~1.6度，高于平均融合，
+仍需原native重采样与保护；这些并非真机任务验收。
+回放输入来自旧轨迹，新执行会改变后续观测，因此不能据此宣布消除徘徊或提高抓取成功率。
+
+本轮heKr286z退出原因是实时预测年龄255.657ms超250ms，非奇异、碰撞或机械臂时序故障。
+该输入失效问题与徘徊分开，未通过放宽阈值掩盖。
+
+对照命令（原第二轮50k，60秒）：
+ACT7_EXECUTION_MODE=chunk_commit ACT7_TEMPORAL_PROFILE=standard bash "$HOME/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/run_trial.sh" second
+启动应显示CONTROL_MODE=chunk_commit；记录summary.control_mode=chunk_commit。
+去掉ACT7_EXECUTION_MODE前缀即恢复默认temporal融合。
+固定起点和物品，不在运行中手动扶物，q停止并准备急停。

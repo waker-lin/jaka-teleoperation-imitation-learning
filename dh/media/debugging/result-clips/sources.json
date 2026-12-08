@@ -1,0 +1,18 @@
+[
+  {
+    "file": "release-GQ68qSVx.mp4",
+    "run": "GQ68qSVx",
+    "source": "media/selection/clips/GQ68qSVx.mp4",
+    "source_start_seconds": 9,
+    "source_duration_seconds": 14,
+    "playback_speed": 1
+  },
+  {
+    "file": "continuous-OI6c5B0G.mp4",
+    "run": "OI6c5B0G",
+    "source": "media/debugging/act7-posttraining-summary-20261204/OI6c5B0G/dual-camera-preview.mp4",
+    "source_start_seconds": 0,
+    "source_duration_seconds": 23,
+    "playback_speed": 1
+  }
+]

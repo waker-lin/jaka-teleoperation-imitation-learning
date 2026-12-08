@@ -1,0 +1,65 @@
+{
+  "model_demo": {
+    "run": "nYOLFP4a",
+    "mode": "DH7_model_closed_loop",
+    "source_package": "jaka-model-videos-20261204/selected-runs",
+    "source_session": "session_20261130_002924_185490",
+    "source_clip_seconds": [
+      0,
+      20
+    ],
+    "video_fps": 15,
+    "gif_fps": 5,
+    "gif_speed": 1,
+    "perspectives": [
+      "workspace",
+      "wrist"
+    ]
+  },
+  "teleoperation_poster_source": "media/teleoperation/01_session_20261128_021841_225035_dualview.mp4",
+  "release_storyboard_sources": [
+    "02-before.mp4",
+    "02-after.mp4"
+  ],
+  "homepage_demos": [
+    {
+      "selection_number": 1,
+      "run": "nYOLFP4a",
+      "source_clip_seconds": [
+        0,
+        20
+      ],
+      "playback_speed": 4,
+      "video_fps": 15,
+      "gif_fps": 8,
+      "video": "act-demo-01-4x.mp4",
+      "gif": "act-demo-01-4x.gif"
+    },
+    {
+      "selection_number": 4,
+      "run": "OI6c5B0G",
+      "source_clip_seconds": [
+        0,
+        23
+      ],
+      "playback_speed": 4,
+      "video_fps": 15,
+      "gif_fps": 8,
+      "video": "act-demo-04-4x.mp4",
+      "gif": "act-demo-04-4x.gif"
+    },
+    {
+      "selection_number": 5,
+      "run": "vRrgl5xM",
+      "source_clip_seconds": [
+        0,
+        22
+      ],
+      "playback_speed": 4,
+      "video_fps": 15,
+      "gif_fps": 8,
+      "video": "act-demo-05-4x.mp4",
+      "gif": "act-demo-05-4x.gif"
+    }
+  ]
+}

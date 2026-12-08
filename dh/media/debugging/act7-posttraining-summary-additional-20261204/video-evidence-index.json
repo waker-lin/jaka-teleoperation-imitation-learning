@@ -1,0 +1,82 @@
+[
+  {
+    "run": "GlVC1vnZ",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-GlVC1vnZ",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-GlVC1vnZ/capture/session_20261130_203955_424355/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-GlVC1vnZ/capture/session_20261130_203955_424355/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "GlVC1vnZ/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "64.066667",
+        "size": "1259706"
+      }
+    }
+  },
+  {
+    "run": "1Os5MtQN",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-1Os5MtQN",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-1Os5MtQN/capture/session_20261130_195103_391206/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-1Os5MtQN/capture/session_20261130_195103_391206/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "1Os5MtQN/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "11.733333",
+        "size": "64059"
+      }
+    }
+  },
+  {
+    "run": "AhHRDFDJ",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-AhHRDFDJ",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-AhHRDFDJ/capture/session_20261201_015944_592037/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-AhHRDFDJ/capture/session_20261201_015944_592037/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "AhHRDFDJ/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "62.266667",
+        "size": "927376"
+      }
+    }
+  },
+  {
+    "run": "5bGFXPhI",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5bGFXPhI",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5bGFXPhI/capture/session_20261201_020134_593659/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-5bGFXPhI/capture/session_20261201_020134_593659/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "5bGFXPhI/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "62.266667",
+        "size": "1517973"
+      }
+    }
+  },
+  {
+    "run": "F5GeUQv0",
+    "source": "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-F5GeUQv0",
+    "videos": [
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-F5GeUQv0/capture/session_20261201_020352_595268/episodes/episode_000001/workspace/rgb.mp4",
+      "/home/user01/data/jaka_trial_20261201/act7_train/shadow-live-F5GeUQv0/capture/session_20261201_020352_595268/episodes/episode_000001/wrist/rgb.mp4"
+    ],
+    "preview": "F5GeUQv0/dual-camera-preview.mp4",
+    "preview_semantics": "Left workspace, right wrist. Both begin at file time zero; not device synchronized. 15fps preview; original unchanged.",
+    "probe": {
+      "format": {
+        "duration": "62.266667",
+        "size": "1040601"
+      }
+    }
+  }
+]

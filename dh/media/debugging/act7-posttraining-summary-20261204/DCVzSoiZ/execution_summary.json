@@ -1,0 +1,46 @@
+{
+  "command_count": 1801,
+  "outcome": "duration_complete",
+  "mode": "DH7_model_closed_loop",
+  "maximum_trial_seconds": 60.0,
+  "run_output_joint_velocity_limits_rad_s": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "executor_revision": "v4_absolute_time_temporal_20261204",
+  "temporal_profile": "short1s",
+  "temporal_settings": {
+    "max_source_horizon": 29,
+    "coefficient": 0.1
+  },
+  "execution_mode": "absolute_time_overlap_ensemble_coeff_0.1",
+  "forecast_horizon_steps": 60,
+  "live_prediction_watchdog_ms": 250,
+  "startup_seed_rad": [
+    -4.197988018334444,
+    -0.6518630112077778,
+    -1.127185971587778,
+    -0.3243170760733334,
+    -1.13709944157,
+    -2.302700109338889
+  ],
+  "startup_open_requested_ns": 107529316793546,
+  "startup_open_confirmed_query_ns": 107530860400353,
+  "startup_open_semantics": "controller_cache_query_completion_not_device_timestamp",
+  "first_target_minus_measured_rad": [
+    -0.03066810478290094,
+    -0.024158461323011804,
+    0.037948078450220635,
+    0.046841350363848455,
+    -0.11644656681144827,
+    0.0421499628508375
+  ],
+  "startup_jump_boundary_rad": 0.22,
+  "native_outcome": "operator_stop_command",
+  "native_stop_classification": "normal_clutch_release",
+  "terminal_timing_fault": null
+}

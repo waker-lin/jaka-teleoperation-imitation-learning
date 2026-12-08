@@ -1,0 +1,62 @@
+{
+  "schema": "jaka_video_review.four_grades.v1",
+  "dataset_manifest": "/home/user01/data/jaka_dh_datasets/dh7_clean_20261203_2e50ebe0/dataset.json",
+  "results": {
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035009_309871/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:15.365Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035218_311549/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:23.866Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035354_312685/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:31.770Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035727_315240/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:41.246Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035832_316196/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:50.137Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_035925_317074/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:30:58.040Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_040140_318918/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:31:06.511Z"
+    },
+    "/home/user01/data/jaka_dh_episodes/session_20261130_040420_320910/episodes/episode_000001": {
+      "grade": "excellent",
+      "approach": "unreviewed",
+      "assistance": "unreviewed",
+      "note": "",
+      "reviewed_at": "2026-12-03T10:31:35.591Z"
+    }
+  }
+}

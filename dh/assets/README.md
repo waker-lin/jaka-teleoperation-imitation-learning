@@ -1,33 +1,16 @@
-# Simulation assets
+# DH 仿真与几何资产
 
-## English
+`jaka_dh_8ms.xml` 组合 JAKA 六轴模型与 `dh_pge_50_26_proxy.xml`，供 DH 配置中的运动学、碰撞检查与离线仿真使用。机械臂网格位于 `meshes/jaka_minicobo_meshes/`。
 
-The default mounted MuJoCo asset is `jaka_rh56_visual_coacd.xml`. Its source
-model is `jaka_rh56.xml`; the runtime asset uses the reviewed visual/CoACD
-geometry and current RH56 actuator limits. The committed asset is consumed by
-the simulation configs and is not rebuilt automatically during runtime.
+DH 模型使用目录尺寸构建平行夹爪代理，包含两指滑动关节、耦合关系和 TCP。安装间隔、指尖形状和惯量分布为模型假设；尺寸及依据记录在 XML 注释中。
 
-Use the asset builder only for offline inspection or the explicit check:
+`configs/sim/quest_xrobo_dh8.yaml` 指定当前 DH 模型。直接加载可检查模型依赖：
 
-```bash
-.venv/bin/python tools/build_rh56_visual_coacd_runtime_asset.py --check
+```python
+import mujoco
+model = mujoco.MjModel.from_xml_path("assets/jaka_dh_8ms.xml")
+data = mujoco.MjData(model)
+mujoco.mj_step(model, data)
 ```
 
-`assets/correll_rh56dfx/` is a licensed reference model, not the mounted
-JAKA/RH56 runtime. Preserve upstream attribution and do not treat reference
-geometry as physical collision authority.
-
-## 中文
-
-默认挂载的 MuJoCo asset 是 `jaka_rh56_visual_coacd.xml`，源模型是 `jaka_rh56.xml`；runtime asset 使用经过
-review 的 visual/CoACD geometry 和当前 RH56 actuator limit。提交的 asset 由 simulation config 使用，运行时不会
-自动重建。
-
-asset builder 只用于离线检查或显式 check：
-
-```bash
-.venv/bin/python tools/build_rh56_visual_coacd_runtime_asset.py --check
-```
-
-`assets/correll_rh56dfx/` 是带 license 的 reference model，不是挂载的 JAKA/RH56 runtime。保留 upstream
-attribution，不要把 reference geometry 当作真机 collision authority。
+目录中的 RH56 模型和标定资产由上游共享代码保留；DH 入口使用上述 DH 配置。第三方资产声明见仓库的 THIRD_PARTY_NOTICES.md。

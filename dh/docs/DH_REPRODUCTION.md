@@ -54,3 +54,13 @@ PYTHON=/path/to/python bash scripts/collect_easy_ready.sh
 - `dh-act7-tcp-eval-*`：TCP空间误差分析。
 
 运行配置包括策略权重、训练归一化参数、相机顺序、初始状态和控制参数。真机操作前完成空场检查，并保持急停可用。
+
+## 原生工作器与迁移准备
+
+采集启动器同时核对源码快照与已选择的原生工作器。原验证环境的缓存记录包含工程绝对路径和二进制摘要；新的检出目录需要在目标 Linux 环境完成 SDK 安装、原生构建及对应版本绑定。
+
+`assets/jaka_dh_8ms.xml` 与 `assets/dh_pge_50_26_proxy.xml` 是运行依赖，随源码保存。`build/` 中的编译产物、用户缓存选择记录、JAKA／XRobo SDK 由设备环境提供。
+
+## DH7 π0.5 微调
+
+实际 DH 七维接口位于 [training/pi05_dh](../training/pi05_dh/)，提供 HDF5 转换、双 RGB 与 state7/action7 适配、归一化、加载检查、LoRA 训练和留出轨迹评估。环境、基础权重和数据目录按该目录 README 配置。

@@ -75,3 +75,7 @@ __pycache__/
 *.orig
 *.rej
 
+
+# DH runtime models
+!assets/jaka_dh_8ms.xml
+!assets/dh_pge_50_26_proxy.xml

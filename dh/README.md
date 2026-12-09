@@ -187,7 +187,7 @@ V4将预测按观测源时间映射到绝对动作tick，仅融合指向当前�
 
 DH 任务以双 RGB、7 维实测状态和抓取放置任务文本为条件，使用 16 步绝对动作窗口；状态与动作补齐至模型内部 32 维，输出恢复前 7 维。OpenPI 配置采用 `gemma_2b_lora` 与 `gemma_300m_lora`，训练加载、归一化及保存恢复沿同一数据契约组织。
 
-[DH clean58 任务配置](../docs/model-configs/dh-clean58-pi05.json)
+[DH7 数据转换与微调源码](training/pi05_dh/) · [DH clean58 任务配置](../docs/model-configs/dh-clean58-pi05.json)
 
 ## 仓库结构
 

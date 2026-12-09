@@ -1,6 +1,6 @@
 # JAKA–DH 系统架构
 
-![系统数据流](../media/readme/system-architecture.png)
+[系统总览图](../README.md#系统架构)
 
 控制链路连接Quest输入、目标生成与JAKA／DH输出；数据链路连接双相机、状态、动作与训练样本；策略链路连接ACT预测、绝对时间选择和设备执行。各链路保留来源时间与运行记录，按统一会话组织。
 
@@ -27,7 +27,6 @@ SDK回调记录主机接收时间、序列和载荷，经有界IPC送入会话�
 
 实现：[位姿映射](../src/quest_jaka_sim/precision_mapping.py)、[滤波与SE(3)](../src/quest_jaka_sim/se3.py)、[连续IK](../src/jaka_driver_adapter/palm_target_ik.py)、[接受目标](../src/teleoperation/accepted_target.py)。
 
-
 ### 坐标映射的计算形式
 
 令 $T^W_{H_0}$ 为接管时的输入位姿，$T^W_H$ 为当前位姿，$T^B_{E_0}$ 为机器人 TCP 参考。输入的局部相对运动为：
@@ -49,9 +48,7 @@ $$
 
 ### 按时间戳自适应滤波
 
-<p align="center"><a href="https://gery.casiez.net/1euro/"><img src="https://gery.casiez.net/1euro/1euroAlgorithm.png" width="450" alt="One Euro Filter 作者的速度自适应低通算法原图"></a></p>
-
-图：Casiez、Roussel、Vogel，CHI 2012，One Euro Filter 算法原图。[作者项目页](https://gery.casiez.net/1euro/) · [开源实现](https://github.com/casiez/OneEuroFilter)。
+One Euro 输入侧实现与方法来源见[遥操作滤波说明](../src/teleoperation/README.md#3-one-euro运动速度自适应滤波)。
 
 位置滤波由已平滑的速度估计 $\widehat{\dot p}_t$ 调整截止频率：
 
@@ -93,11 +90,7 @@ clean58包含58段示范、44,223个样本，48段训练／10段验证。state7�
 
 ## ACT训练与观测契约
 
-![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
-
-图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
-
-
+ACT 策略使用以下观测与动作维度。
 
 双视角RGB经ResNet18编码，与state7共同作为ACT条件。训练时以CVAE建模示范动作片段，联合优化重建项与KL项，预测60步action7。图像使用ImageNet统计，状态和动作使用训练集均值与标准差，动作窗口在当前episode边界内构造并附padding mask。
 
@@ -114,8 +107,9 @@ clean58包含58段示范、44,223个样本，48段训练／10段验证。state7�
 
 实现：[观测快照](../experiments/act7/dh-act7-temporal-v4-20261204/shadow_tap.py)、[模型进程](../experiments/act7/dh-act7-temporal-v4-20261204/shadow_model.py)、[执行会话](../experiments/act7/dh-act7-temporal-v4-20261204/act_dh_physical_rollout.py)、[时间融合](../experiments/act7/dh-act7-temporal-v4-20261204/temporal_policy.py)、[动作边界](../experiments/act7/dh-act7-temporal-v4-20261204/dh_act_boundary.py)。
 
-
 ### 同一执行时刻的候选融合
+
+[查看动作块绝对时间对齐图解](../experiments/act7/README.md#绝对时间动作消费)。
 
 查询 $q$ 预测动作片段 $\hat A^{(q)}$，其起始绝对 tick 为 $k_q$。执行 tick $k$ 使用该查询的第 $h=k-k_q$ 步，仅保留处于预测跨度与允许年龄内的候选：
 

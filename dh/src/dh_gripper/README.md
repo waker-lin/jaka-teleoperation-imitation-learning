@@ -26,6 +26,10 @@ DH PGE-50-26-O-S-M1 通过 JAKA 末端 RS485 接收位置目标。遥操作将 G
 | 控制有效且 Trigger ≤ 0.2 | 请求张开 |
 | Trigger 位于中间区间 | 保留上一开合意图 |
 
+<p align="center"><img src="../../media/technical/trigger-hysteresis.svg" width="600" alt="Trigger 迟滞门控：上升至 0.8 闭合，下降至 0.2 张开，中间区间保留上一意图"></p>
+
+图：保持 Grip 授权并完成接管后的 Trigger 迟滞门控。蓝线沿输入增大方向，橙线沿输入减小方向；0 和 1000 分别为闭合、张开目标。中间区间的输出取决于上一状态，避免阈值附近反复开合。曲线由当前 [`TriggerGate`](../../third_party/dh_gripper/quest_gripper.py#L13) 的双向输入扫描生成。
+
 令 Trigger 输入为 $r_t$，闭合状态为 $c_t\in\{0,1\}$，原始位置目标为 $g_t$：
 
 $$

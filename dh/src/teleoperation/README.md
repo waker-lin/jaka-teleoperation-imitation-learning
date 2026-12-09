@@ -29,10 +29,6 @@ $$
 
 ## 3. One Euro：运动速度自适应滤波
 
-<p align="center"><a href="https://gery.casiez.net/1euro/"><img src="https://gery.casiez.net/1euro/1euroAlgorithm.png" width="450" alt="One Euro Filter 作者提供的速度自适应低通算法原图"></a></p>
-
-图：Casiez、Roussel、Vogel，CHI 2012，One Euro Filter 作者算法原图。[作者项目页](https://gery.casiez.net/1euro/) · [开源实现](https://github.com/casiez/OneEuroFilter)。
-
 速度估计先经过低通滤波，再调整信号滤波器的截止频率：
 
 $$
@@ -45,7 +41,7 @@ $$
 
 低速时抑制微小抖动，速度升高时提高响应。项目位置滤波使用速度向量的范数；姿态先统一四元数符号，按相对旋转估计角速度，再用最短路径 SLERP 更新。参考重建时同步重置滤波状态。
 
-源码：[OneEuroVectorFilter 与 OneEuroQuaternionFilter](../quest_jaka_sim/se3.py)
+源码：[OneEuroVectorFilter 与 OneEuroQuaternionFilter](../quest_jaka_sim/se3.py) · 方法：[Casiez et al., CHI 2012](https://gery.casiez.net/1euro/)
 
 ## 4. 连续 IK 与已接受目标
 

@@ -33,9 +33,9 @@ $$
 
 ## 3. 最新目标与分段线性重采样
 
-<p align="center"><a href="https://numpy.org/doc/stable/reference/generated/numpy.interp.html"><img src="https://numpy.org/doc/stable/_images/numpy-interp-1_00_00.png" width="485" alt="NumPy 官方文档的一维分段线性插值示例"></a></p>
+<p align="center"><img src="../../media/technical/latest-target-pwl.svg" width="600" alt="最新目标重采样：30 Hz 目标更新与 8 ms PWL 采样；新线段从最后发出位置重新起步"></p>
 
-图：NumPy 官方文档的一维分段线性插值示例，[来源与原图](https://numpy.org/doc/stable/reference/generated/numpy.interp.html)。本项目在 C++ 中逐关节计算线段，段长和替换时的起点由目标来源时间与最后发出位置确定。
+图：按项目重采样公式计算的单关节示例。橙色为 30 Hz 已接受目标，蓝色为 8 ms 周期的 PWL 采样点。100 ms 的替换目标在 104 ms 被处理，新线段以 96 ms 的最后已发点为起点；目标来源时间决定段长。图中展开线段重采样，后续输出整形见下一节。
 
 `JointServoResampler` 使用最新目标构造当前线段。设上一个实际发出位置为 $q_s$，新目标为 $q_d$，相邻已接受目标的来源时间差为 $D$。普通目标更新的线段从上一已提交的伺服时刻 $t_s$ 开始：
 
@@ -48,7 +48,7 @@ $$
 
 循环沿绝对截止期网格推进；恢复迟到时重新安排后续截止期，避免连续补发过期历史点。
 
-源码：[JointServoResampler](joint_servo_resampler.hpp) · [OutputMotionDiagnostics](main.cpp)
+源码：[目标接受与替换](joint_servo_resampler.hpp#L164) · [线段求值与提交](joint_servo_resampler.hpp#L225) · [OutputMotionDiagnostics](main.cpp)
 
 ## 4. 输出连续性与过渡整形
 

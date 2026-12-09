@@ -1,12 +1,19 @@
 # ACT：训练、评估与模型执行
 
-![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
-
-图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
-
 本目录按DH的7维状态动作表示组织两轮ACT训练与执行实验。
 
+[项目动作块执行图解](#绝对时间动作消费)
+
 ## 视觉、状态与动作契约
+
+沿官方 ACT 网络图阅读本项目接口，可依次对应四个部分：
+
+| 网络环节 | 本项目对应 | 关键点 |
+| --- | --- | --- |
+| 多视角视觉编码 | workspace、wrist，各为 `3 × 480 × 640` RGB | ResNet18 提取图像特征，按相机角色保持输入顺序 |
+| 状态与潜变量条件 | state7 与风格变量 $z$ | CVAE 训练后验读取示范动作；部署使用 $z=0$ |
+| Transformer 动作预测 | 60 个位置查询 → `60 × 7` 动作块 | 联合预测六轴绝对关节目标与夹爪目标 |
+| 部署动作消费 | 当前 tick 对应的动作候选 | 反归一化、时间对齐后进入关节与夹爪执行边界 |
 
 策略输入为工作台／腕部双RGB和state7，输出未来60步action7。state7由六轴实测关节和DH缓存位置构成；action7由已接受六轴目标和成功下发夹爪目标构成。手臂使用rad，夹爪按0～1000原始值归一化到0～1。
 
@@ -60,12 +67,24 @@ V4入口为 `dh-act7-temporal-v4-20261204/run_trial.sh`，使用`first|second`�
 
 单次预测60步，在30 Hz动作时钟下对应约2秒时域。V4保留预测来源时间，将每个查询的第h步映射到其绝对执行tick；当前时刻只消费覆盖该tick的预测点。
 
+<p align="center"><img src="../../media/technical/act-absolute-time-alignment.svg" width="680" alt="绝对时间动作块对齐：不同查询的 horizon 17、12、6 都对应当前 tick 17"></p>
+
+图：V4 执行器的绝对时间选择示例。三个查询起点为 tick 0、5、11；执行到 tick 17 时，分别读取第 17、12、6 步，橙点指向同一目标时刻。查询间隔采用示意值，每条预测仍覆盖完整 60 步。
+
+$$
+h_q=k-k_q,\qquad 0\le h_q<60.
+$$
+
+候选先通过来源、跨度和年龄检查，再确定同一执行时刻对应的索引并组合；[加权融合公式](../../docs/DH_ARCHITECTURE.md#同一执行时刻的候选融合)集中在架构说明。模型的 60 步预测跨度与原生 8 ms 发送周期分别管理。
+
 | 执行模式 | 机制 | 实现 |
 | --- | --- | --- |
 | `temporal` | 对齐同一tick的重叠预测，按来源顺序加权融合 | [temporal_policy.py](dh-act7-temporal-v4-20261204/temporal_policy.py)、[act_temporal_executor.py](dh-act7-temporal-v4-20261204/act_temporal_executor.py) |
 | `chunk_commit` | 连续消费活动预测，随后以平滑过渡交接到新预测 | [chunk_policy.py](dh-act7-temporal-v4-20261204/chunk_policy.py) |
 
 `standard`采用0～59源horizon和0.01融合系数；`short1s`采用0～29与0.1。候选按旧到新排序，权重为 `exp(-κ × ordinal)`，正系数时较旧候选权重较大。`chunk_commit`约1秒后启动交接，用400～600 ms的smootherstep平滑衔接，并按运行配置速度约束估算交接时间。
+
+实现：[AbsoluteTimeTemporalEnsembler](dh-act7-temporal-v4-20261204/act_temporal_executor.py#L79) · [部署时间策略](dh-act7-temporal-v4-20261204/temporal_policy.py)
 
 ## 动作解码与时效
 

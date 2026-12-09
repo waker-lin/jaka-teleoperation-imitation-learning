@@ -48,14 +48,6 @@
 
 [模块与接口](docs/DH_ARCHITECTURE.md) · [功能索引](docs/CAPABILITIES.md)
 
-### 位姿映射与连续控制
-
-Quest3提供控制器6DoF位姿、Grip和Trigger输入，经XRobo原生回调与独立接收进程进入控制会话。接管时锁存控制器、TCP和头部水平参考，通过相对SE(3)映射与One Euro滤波形成末端目标；连续IK结合关节限位、碰撞与输出可行性检查，生成 `AcceptedArmTarget`，由原生线程重采样并执行EDG 关节伺服。
-
-Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原生端通过目标与心跳年龄监控命令流。控制、健康监控、夹爪通信和视频记录分开调度，日志关联各阶段的来源时间与执行耗时。
-
-[映射、滤波与执行架构](docs/DH_ARCHITECTURE.md) · [Quest与机械臂工程实现](docs/DH_ENGINEERING.md)
-
 ### 硬件与接入
 
 上方图片与设备标题进入本项目说明，中间型号链接到官网，下方入口进入对应源码文件夹。
@@ -83,8 +75,24 @@ Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原�
   </tr>
 </table>
 
+### 遥操作：从控制器位姿到已接受目标
+
+Quest3的控制器6DoF位姿、Grip和Trigger经XRobo接收进程进入共享会话。接管时锁存控制器、TCP和头部水平参考，通过相对SE(3)映射与One Euro滤波形成末端目标；连续IK结合关节限位、碰撞与输出可行性检查，生成 `AcceptedArmTarget`。
+
+Clutch释放后保持，重新按下重建参考；输入过期进入HOLD。输入层负责解释操作者意图，并将带来源时间和接管代次的目标交给设备层。
+
+[遥操作：输入、参考映射与滤波公式](src/teleoperation/)
+
+### 机械臂控制：从关节目标到 EDG 周期指令
+
+原生工作进程消费六关节绝对目标，以最后实际发出位置为起点衔接新目标，再按8 ms配置周期执行 `edg_servo_j`。控制记录关联重采样比例、目标序号、命令运动学和实测关节；异步健康监控负责控制器状态查询。
+
+模型动作时钟、关节发送周期与DH总线交易分别调度。目标来源时间决定重采样线段，实际循环和SDK耗时由运行指标记录。
+
+[机械臂图解：目标替换、重采样与执行时序](native/jaka_servo_worker/)
+
 <a id="dh-control"></a>
-### 夹爪控制：Trigger门控、异步通信与反馈
+### 末端执行器：Trigger门控、异步通信与反馈
 
 DH夹爪通过JAKA末端RS485接入控制会话。Grip授权和机械臂接管状态决定夹爪输出资格，Trigger采用双阈值生成开合目标；目标携带有效期，经Unix数据报送入原生DH异步线程。
 
@@ -92,7 +100,7 @@ DH夹爪通过JAKA末端RS485接入控制会话。Grip授权和机械臂接管�
 - **异步总线通信**：线程消费最新授权目标，对变化的开合目标限频写入，并查询初始化、夹持状态和位置反馈；EDG 关节伺服继续在原生控制线程运行。
 - **统一数据语义**：控制器缓存位置进入 `state7`，成功下发的目标进入 `action7`；查询完成、写入完成和相机来源时间共同保留，用于对齐示范与模型执行。
 
-[展开夹爪控制流程与源码](src/dh_gripper/README.md#控制流程)
+[夹爪图解：迟滞门控、寄存器与状态动作](src/dh_gripper/)
 
 ## 快速开始
 
@@ -139,7 +147,7 @@ PYTHON=/path/to/python bash scripts/collect_easy_ready.sh
 
 ### ACT 训练
 
-![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+<p align="center"><a href="https://tonyzhaozh.github.io/aloha/"><img src="https://tonyzhaozh.github.io/aloha/resources/algo.png" width="760" alt="ACT 官方网络结构：训练 CVAE 编码器与视觉条件动作片段策略"></a></p>
 
 图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
 
@@ -169,11 +177,11 @@ clean58使用LeRobot ACT、ResNet-18图像骨干、60步动作片段、batch siz
 
 V4将预测按观测源时间映射到绝对动作tick，仅融合指向当前时刻的候选。执行模式包含重叠预测时间融合与连续chunk消费／平滑交接，观测年龄、动作范围和原生时序检查贯穿输出路径；日志保存使用的预测步、融合权重、夹爪原始回归值与最终下发值。
 
-[ACT输入输出与执行流程](experiments/act7/README.md) · [时间融合与控制架构](docs/DH_ARCHITECTURE.md#异步推理与动作时间轴)
+[ACT图解：网络接口与动作块时间对齐](experiments/act7/README.md) · [时间融合与控制架构](docs/DH_ARCHITECTURE.md#异步推理与动作时间轴)
 
 ### π0.5 / OpenPI LoRA 适配
 
-![π0.5 官方模型与训练流程](https://arxiv.org/html/2504.16054v1/Figure_3.png)
+<p align="center"><a href="https://arxiv.org/html/2504.16054v1#S4"><img src="https://arxiv.org/html/2504.16054v1/Figure_3.png" width="760" alt="π0.5 官方模型与训练流程：视觉语言条件、连续动作专家与训练组成"></a></p>
 
 图：π0.5 论文 Figure 3，展示官方预训练、后训练及连续动作专家。[来源：Physical Intelligence, 2025](https://arxiv.org/html/2504.16054v1#S4)。本项目由 `pi05_base` 接入任务示范与 LoRA 适配。
 

@@ -13,29 +13,29 @@ public class HandLandmarkStreamer : MonoBehaviour
     [Header("Configuration")]
     [Tooltip("Which hand data to track and stream")]
     [SerializeField] private HandSide _handSide;
-    
+
     [Header("Logging")]
     [SerializeField] private bool _logToHUD = true;
-    
+
     [Tooltip("The Log Source name to push text to (e.g., 'Right' to see everything on the right hand panel)")]
     [SerializeField] private string _hudLogSource = "Right"; // Default to Right as requested
-    
+
     [SerializeField] private float _frequency = 0.01f; // 100Hz
 
     private IHand _hand;
     private float _timer;
 
     // Public Accessors
-    public IHand Hand => _hand; 
+    public IHand Hand => _hand;
     public HandSide Side => _handSide;
-    
+
     // Networking
     private UdpClient _udpClient;
     private TcpClient _tcpClient;
     private NetworkStream _tcpStream;
     private IPEndPoint _remoteEndPoint;
     private bool _isInitialized = false;
-    private int _currentProtocol = -1; 
+    private int _currentProtocol = -1;
 
     // Optimization: Cache StringBuilders
     private StringBuilder _sbPacket = new StringBuilder(2048);
@@ -44,7 +44,7 @@ public class HandLandmarkStreamer : MonoBehaviour
     // Debug timing metadata (per-hand stream)
     private uint _frameId = 0;
     private static readonly double _ticksToNs = 1_000_000_000.0 / Stopwatch.Frequency;
-    
+
     // Indices for the 21 standard landmarks (Sending)
     private readonly int[] _streamedJoints = {
         1, 2, 3, 4, 5,       // Wrist, Thumb
@@ -55,7 +55,7 @@ public class HandLandmarkStreamer : MonoBehaviour
     };
 
     // Indices for the HUD Display (Wrist + Tips only)
-    private readonly int[] _displayJoints = { 
+    private readonly int[] _displayJoints = {
         5,  // Thumb Tip
         10, // Index Tip
         15, // Middle Tip
@@ -149,7 +149,7 @@ public class HandLandmarkStreamer : MonoBehaviour
             // Prepare HUD Log
             if (_logToHUD)
             {
-                _sbLog.AppendLine($"=== [{_handSide}] Wrist ==="); 
+                _sbLog.AppendLine($"=== [{_handSide}] Wrist ===");
                 _sbLog.AppendLine($"Pos: {rootPose.position.ToString("F3")}");
                 // _sbLog.AppendLine($"Rot: {rootPose.rotation.eulerAngles.ToString("F0")}");
             }
@@ -168,7 +168,7 @@ public class HandLandmarkStreamer : MonoBehaviour
             {
                 _sbPacket.Append(_handSide).Append(" landmarks:");
             }
-            
+
             foreach (int index in _streamedJoints)
             {
                 if (index < joints.Count)
@@ -196,7 +196,7 @@ public class HandLandmarkStreamer : MonoBehaviour
                         _sbLog.AppendLine($"{name}: {pos.ToString("F3")}");
                     }
                 }
-                
+
                 LogHUD(_sbLog.ToString());
             }
         }
@@ -219,20 +219,20 @@ public class HandLandmarkStreamer : MonoBehaviour
                 _udpClient = new UdpClient();
                 _udpClient.Client.SendBufferSize = 0;
                 _remoteEndPoint = new IPEndPoint(IPAddress.Parse(ip), port);
-                
+
                 _udpClient.BeginReceive(new AsyncCallback(OnUdpReceive), null);
                 LogHUD($"UDP Ready: {ip}:{port}");
             }
             else // TCP (Wired=1 OR Wireless=2)
             {
                 _tcpClient = new TcpClient(AddressFamily.InterNetwork);
-                _tcpClient.NoDelay = true; 
+                _tcpClient.NoDelay = true;
                 _tcpClient.SendTimeout = 1000;
                 _tcpClient.ReceiveTimeout = 1000;
 
                 _tcpClient.Connect(ip, port);
                 _tcpStream = _tcpClient.GetStream();
-                
+
                 string type = _currentProtocol == 1 ? "Wired" : "WiFi";
                 LogHUD($"TCP({type}) Connected: {ip}:{port}");
             }
@@ -255,7 +255,7 @@ public class HandLandmarkStreamer : MonoBehaviour
         }
         catch { }
     }
-    
+
     private void SendData(string message)
     {
         if (AppManager.Instance != null && !AppManager.Instance.isStreaming) return;

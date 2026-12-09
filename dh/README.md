@@ -50,7 +50,7 @@
 
 ### 位姿映射与连续控制
 
-Quest3提供控制器6DoF位姿、Grip和Trigger输入，经XRobo原生回调与独立接收进程进入控制会话。接管时锁存控制器、TCP和头部水平参考，通过相对SE(3)映射与One Euro滤波形成末端目标；连续IK结合关节限位、碰撞与输出可行性检查，生成 `AcceptedArmTarget`，由原生线程重采样并执行ServoJ。
+Quest3提供控制器6DoF位姿、Grip和Trigger输入，经XRobo原生回调与独立接收进程进入控制会话。接管时锁存控制器、TCP和头部水平参考，通过相对SE(3)映射与One Euro滤波形成末端目标；连续IK结合关节限位、碰撞与输出可行性检查，生成 `AcceptedArmTarget`，由原生线程重采样并执行EDG 关节伺服。
 
 Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原生端通过目标与心跳年龄监控命令流。控制、健康监控、夹爪通信和视频记录分开调度，日志关联各阶段的来源时间与执行耗时。
 
@@ -74,7 +74,7 @@ Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原�
   <tr>
     <td align="center"><a href="https://en.dh-robotics.com/dh_product_model/pge-50-26-en"><b>PGE-50-26-O-S-M1 ↗</b></a><br>RS485协议 · 开合控制 · 反馈缓存</td>
     <td align="center"><a href="https://www.meta.com/quest/quest-3/buy-now/"><b>Meta Quest 3 ↗</b></a><br>6DoF位姿 · Grip／Trigger · XRobo</td>
-    <td align="center"><a href="https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/"><b>JAKA Mini 2 ↗</b></a><br>关节目标 · 原生ServoJ · 时序监控</td>
+    <td align="center"><a href="https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/"><b>JAKA Mini 2 ↗</b></a><br>关节目标 · 原生 EDG 关节伺服 · 时序监控</td>
   </tr>
   <tr>
     <td align="center"><a href="src/dh_gripper/"><b>夹爪控制程序 →</b></a></td>
@@ -89,7 +89,7 @@ Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原�
 DH夹爪通过JAKA末端RS485接入控制会话。Grip授权和机械臂接管状态决定夹爪输出资格，Trigger采用双阈值生成开合目标；目标携带有效期，经Unix数据报送入原生DH异步线程。
 
 - **开合门控**：Trigger达到0.8请求闭合，降至0.2请求张开，中间区域保留原开合状态，减少临界位置反复切换。
-- **异步总线通信**：线程消费最新授权目标，对变化的开合目标限频写入，并查询初始化、夹持状态和位置反馈；ServoJ继续在原生控制线程运行。
+- **异步总线通信**：线程消费最新授权目标，对变化的开合目标限频写入，并查询初始化、夹持状态和位置反馈；EDG 关节伺服继续在原生控制线程运行。
 - **统一数据语义**：控制器缓存位置进入 `state7`，成功下发的目标进入 `action7`；查询完成、写入完成和相机来源时间共同保留，用于对齐示范与模型执行。
 
 [展开夹爪控制流程与源码](src/dh_gripper/README.md#控制流程)
@@ -217,7 +217,7 @@ Quest输入驱动JAKA＋DH，双视角记录操作过程。以下示范以 **4�
 
 双视角RGB＋state7 → ACT动作片段 → 绝对时间选择／融合 → DH动作解码 → JAKA／DH执行
 
-ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生ServoJ采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。
+ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生 EDG 关节伺服采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。
 
 | 问题层次 | 机制 | 处理重点 |
 |---|---|---|
@@ -325,7 +325,7 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
 
 #### 分离推理时效与原生时序
 
-观测年龄按采样源时间计算，预测时域按chunk索引计算，ServoJ迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。
+观测年龄按采样源时间计算，预测时域按chunk索引计算，EDG 关节伺服迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。
 
 [正常执行时序记录](media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json)
 

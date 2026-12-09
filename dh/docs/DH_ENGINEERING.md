@@ -52,11 +52,11 @@ XRobo 主机服务负责接入设备，`libPXREARobotSDK.so` 向应用发布输�
 
 [查看完整机械臂源码结构](DH_SOURCE_MAP.md#jaka-control)。
 
-机械臂为 **JAKA Mini 2**。控制适配层将六轴关节目标送入原生ServoJ工作进程，关联目标接受、关节反馈与运行时序。[设备资料](https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/)
+机械臂为 **JAKA Mini 2**。控制适配层将六轴关节目标送入原生 EDG 关节伺服工作进程，关联目标接受、关节反馈与运行时序。[设备资料](https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/)
 
 [共享控制会话](../src/quest_jaka_sim/smooth_session.py)组织离合、参考捕获、目标映射和 IK，并记录目标可行性、Jacobian 条件及 continuation 回退结果。[AcceptedArmTarget](../src/teleoperation/accepted_target.py)是通过检查后的统一关节目标，携带输入序号、生成时间、参考代次、六轴关节值和接受诊断，供输出适配与数据采集共同使用。
 
-[原生控制进程](../native/jaka_servo_worker/main.cpp)负责 JAKA 通信和 ServoJ 周期；[关节重采样器](../native/jaka_servo_worker/joint_servo_resampler.hpp)将上游关节目标衔接到原生发送周期。默认 `servo_step_num=1` 对应 `1 × 8 ms`，即 125 Hz。控制器健康查询在异步监控路径运行；周期、唤醒延迟、SDK 耗时、目标年龄及漏截止周期均写入运行指标。
+[原生控制进程](../native/jaka_servo_worker/main.cpp)负责 JAKA 通信和 EDG 关节伺服 周期；[关节重采样器](../native/jaka_servo_worker/joint_servo_resampler.hpp)将上游关节目标衔接到原生发送周期。默认 `servo_step_num=1` 对应 `1 × 8 ms`，即 125 Hz。控制器健康查询在异步监控路径运行；周期、唤醒延迟、SDK 耗时、目标年龄及漏截止周期均写入运行指标。
 
 已有一次 29.56 秒执行记录可直接查看其 [原生指标](../media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json)：
 

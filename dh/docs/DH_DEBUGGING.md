@@ -10,7 +10,7 @@
 
 双视角RGB＋state7 → ACT动作片段 → 绝对时间选择／融合 → DH动作解码 → JAKA／DH执行
 
-ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生ServoJ采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。
+ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生 EDG 关节伺服采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。
 
 | 问题层次 | 机制 | 处理重点 |
 |---|---|---|
@@ -118,7 +118,7 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
 
 ### 分离推理时效与原生时序
 
-观测年龄按采样源时间计算，预测时域按chunk索引计算，ServoJ迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。
+观测年龄按采样源时间计算，预测时域按chunk索引计算，EDG 关节伺服迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。
 
 [正常执行时序记录](../media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json)
 

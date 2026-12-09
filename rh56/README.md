@@ -60,12 +60,12 @@
   <tr>
     <td align="center"><a href="https://en.inspire-robots.com/product/rh56dfx/"><b>Inspire RH56DFX ↗</b></a><br>六主动通道 · RS485 · 位置与力反馈</td>
     <td align="center"><a href="https://www.meta.com/quest/quest-3/buy-now/"><b>Meta Quest 3 ↗</b></a><br>21点手骨架 · 控制器离合 · 位姿输入</td>
-    <td align="center"><a href="https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/"><b>JAKA Mini 2 ↗</b></a><br>连续逆解 · 关节目标 · 原生 ServoJ</td>
+    <td align="center"><a href="https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/"><b>JAKA Mini 2 ↗</b></a><br>连续逆解 · 关节目标 · 原生 EDG 关节伺服</td>
   </tr>
   <tr>
-    <td align="center"><a href="src/rh56_driver/"><b>灵巧手控制程序 →</b></a><br>通道语义 · 调度 · 接触停止</td>
-    <td align="center"><a href="src/motion_input/"><b>Quest 输入程序 →</b></a><br>骨架解析 · 输入时间戳 · 离合</td>
-    <td align="center"><a href="native/jaka_servo_worker/"><b>机械臂控制程序 →</b></a><br>关节重采样 · 反馈与时序</td>
+    <td align="center"><a href="src/rh56_driver/"><b>灵巧手控制程序 →</b></a><br>通道映射 · 总线调度 · 接触保持</td>
+    <td align="center"><a href="src/motion_input/"><b>Quest 输入程序 →</b></a><br>骨架解析 · 几何重定向 · 接管</td>
+    <td align="center"><a href="native/jaka_servo_worker/"><b>机械臂控制程序 →</b></a><br>EDG 接口 · 重采样 · 执行时序</td>
   </tr>
 </table>
 
@@ -76,7 +76,7 @@ RH56的五指动作由六个主动通道协调：四指屈曲、拇指屈曲与�
 
 - **几何与通道标定**：以关节角度和掌部尺度构建归一化特征，结合指屈曲端点和拇指对掌曲线建立映射；在驱动边界统一通道顺序与开合方向，使几何特征、归一化目标和寄存器值对应一致。
 - **命令与反馈解耦**：独立串口线程维护最新目标，优先处理到期命令，分频读取位置、力、电流及状态；精确重复抑制与异步遥测减少串口占用和写盘干扰。
-- **反馈限定闭合**：启动时以实测位置建立保持目标；闭合过程中，新鲜力反馈决定允许继续闭合的预算，力上升与位置停滞共同触发接触保持，张开指令解除保持。
+- **反馈限定闭合**：启动时以实测位置建立保持目标；闭合过程中，新鲜力反馈决定允许继续闭合的预算，力增量触发接触候选，再结合位置进展与连续样本确认接触保持，张开指令解除保持。
 
 [Quest 骨架原图、21 点解析与重定向公式](src/motion_input/) · [展开控制流程、通道转换与实现细节](src/rh56_driver/README.md#控制流程)
 

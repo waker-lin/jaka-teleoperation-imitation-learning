@@ -6,7 +6,7 @@
 <a href="#grasp-precision">双视角条件策略</a>
 <a href="#trial-interruption">闭环推理时效</a>
 </nav><div class="toolbar"><span>全部片段 · 4倍速</span></div></header>
-<section class="overview"><h2>从策略预测到真机执行</h2><p>绝对时间对齐决定当前应消费的预测索引；时序融合决定多条已对齐计划的组合方式。前者可能导致动作阶段被跳过，后者可能导致有效运动趋势衰减，因此分别分析。</p><p class="pipeline">双视角RGB＋state7 → ACT动作片段 → 绝对时间选择／融合 → DH动作解码 → JAKA／DH执行</p><p>ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生ServoJ采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。</p><div class="summary-wrap"><table class="summary"><thead><tr><th>问题层次</th><th>机制</th><th>处理重点</th></tr></thead><tbody>
+<section class="overview"><h2>从策略预测到真机执行</h2><p>绝对时间对齐决定当前应消费的预测索引；时序融合决定多条已对齐计划的组合方式。前者可能导致动作阶段被跳过，后者可能导致有效运动趋势衰减，因此分别分析。</p><p class="pipeline">双视角RGB＋state7 → ACT动作片段 → 绝对时间选择／融合 → DH动作解码 → JAKA／DH执行</p><p>ACT预测60步动作，30 Hz动作时钟对应约2秒预测时域；旧记录的查询节奏约10 Hz，JAKA原生 EDG 关节伺服采用8 ms周期。预测长度、查询频率、动作消费步数和底层伺服周期分别描述不同环节。</p><div class="summary-wrap"><table class="summary"><thead><tr><th>问题层次</th><th>机制</th><th>处理重点</th></tr></thead><tbody>
 <tr><td>动作分块</td><td>计划后段未被消费</td><td>保持chunk60，修正执行时刻与索引</td></tr>
 <tr><td>时序融合</td><td>对齐计划的方向仍可能冲突</td><td>检查权重、源时域和连续交接</td></tr>
 <tr><td>DH接口</td><td>预测数值与物理命令语义不同</td><td>投影、二值解码与启动交接</td></tr>
@@ -76,7 +76,7 @@
 <dt>工程修改</dt><dd>观测以复制快照和原始来源时间进入独立模型进程，执行端按绝对时间消费动作；原生关节、DH通信和健康监控分开调度，并记录观测年龄、循环迟到与SDK耗时。</dd>
 <dt>验证结果</dt><dd>vRrgl5xM连续执行29.56秒，原生循环均值8.000002 ms、P99为8.015447 ms；漏截止周期与硬时序超限均为0，视频展示放置、松爪与撤离。</dd>
 </dl><div class="analysis">
-<h3>分离推理时效与原生时序</h3><p>观测年龄按采样源时间计算，预测时域按chunk索引计算，ServoJ迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。</p>
+<h3>分离推理时效与原生时序</h3><p>观测年龄按采样源时间计算，预测时域按chunk索引计算，EDG 关节伺服迟到按循环完成时间记录。观测快照、模型进程与原生输出分别运行，结合SDK耗时、missed_deadlines和hard_timing_misses关联中止与正常执行。</p>
 </div>
 <p class="evidence"><a href="act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json">正常执行时序记录</a></p>
 <div data-autoplay-group class="pair">

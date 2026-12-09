@@ -11,32 +11,7 @@ Quest3输入包括手腕／21点手指骨架、头部位姿、Touch控制器6DoF
 <a id="位姿映射滤波与连续ik"></a>
 ## 位姿映射、滤波与连续IK
 
-### 相对SE(3)映射
-
-接管时记录手部参考位姿、机器人TCP参考位姿与头部水平朝向。当前手部位姿与参考形成相对刚体变换：
-
-```text
-ΔT_hand = inverse(T_hand_reference) × T_hand_current
-```
-
-平移先转换到接管时锁存的水平坐标系，再经配置中的坐标基映射到机器人基坐标系。旋转使用手腕到RH56掌部的固定坐标对应关系做基变换，与TCP参考旋转组合。平移与旋转分别处理其坐标语义，使重新接管后的前后、左右和工具转动保持一致。
-
-实现：[precision_mapping.py](../src/quest_jaka_sim/precision_mapping.py)。
-
-### One Euro滤波
-
-位置滤波器根据带时间戳的位移估计运动速度，自适应调整截止频率：低速时抑制微小抖动，速度升高时提高响应。姿态滤波器对四元数角运动使用相同的速度自适应思想，通过球面插值更新姿态。滤波状态在参考重建时重置。
-
-主映射链路使用[se3.py](../src/quest_jaka_sim/se3.py)中的 `OneEuroVectorFilter` 与 `OneEuroQuaternionFilter`；通用处理接口位于[teleoperation/processing](../src/teleoperation/processing/)。
-
-### 连续IK与可行性检查
-
-目标位姿以连续逆解转换为六关节目标。求解器沿当前／上一已接受关节解进行迭代，并结合关节限位裕量、分支连续性和奇异性相关约束；会话层进一步检查碰撞与输出可行性。通过检查的结果封装为不可变 `AcceptedArmTarget`，供仿真和物理适配器共同使用。
-
-实现：[palm_target_ik.py](../src/jaka_driver_adapter/palm_target_ik.py)、[smooth_session.py](../src/quest_jaka_sim/smooth_session.py)、[accepted_target.py](../src/teleoperation/accepted_target.py)。
-
-
-### 坐标映射的计算形式
+### 相对 SE(3) 映射
 
 令 $T^W_{H_0}$ 为接管时的输入位姿，$T^W_H$ 为当前位姿，$T^B_{E_0}$ 为机器人 TCP 参考。输入的局部相对运动为：
 
@@ -55,7 +30,15 @@ $$
 
 其中 $R^L_{H_0}$ 将参考输入局部向量转换到锁存的水平坐标系，$C_p$ 是水平系到机器人基系的配置基变换，$s$ 是分轴平移增益，$C_R$ 是工具局部旋转对应关系。上式对应 `tool_local` 旋转模式；其他旋转模式在同一映射器中显式选择。位置采用基坐标系增量相加，姿态采用工具局部旋转复合。
 
-### 按时间戳自适应滤波
+实现：[precision_mapping.py](../src/quest_jaka_sim/precision_mapping.py)。
+
+### One Euro：按时间戳自适应滤波
+
+<p align="center"><a href="https://gery.casiez.net/1euro/"><img src="https://gery.casiez.net/1euro/1euroAlgorithm.png" width="450" alt="One Euro Filter 作者的速度自适应低通算法原图"></a></p>
+
+图：Casiez、Roussel、Vogel，CHI 2012，One Euro Filter 算法原图。[作者项目页](https://gery.casiez.net/1euro/) · [开源实现](https://github.com/casiez/OneEuroFilter)。
+
+
 
 位置滤波由已平滑的速度估计 $\widehat{\dot p}_t$ 调整截止频率：
 
@@ -69,6 +52,14 @@ $$
 
 姿态先统一四元数符号，再由相邻姿态的旋转向量估计角速度，以同一截止频率机制进行最短路径 SLERP。低速时平滑微小抖动，快速运动时增大响应；Clutch 重建参考时同步重置滤波状态。
 
+实现：[OneEuroVectorFilter 与 OneEuroQuaternionFilter](../src/quest_jaka_sim/se3.py)。
+
+### 连续IK与可行性检查
+
+目标位姿以连续逆解转换为六关节目标。求解器沿当前／上一已接受关节解进行迭代，并结合关节限位裕量、分支连续性和奇异性相关约束；会话层进一步检查碰撞与输出可行性。通过检查的结果封装为不可变 `AcceptedArmTarget`，供仿真和物理适配器共同使用。
+
+实现：[palm_target_ik.py](../src/jaka_driver_adapter/palm_target_ik.py)、[smooth_session.py](../src/quest_jaka_sim/smooth_session.py)、[accepted_target.py](../src/teleoperation/accepted_target.py)。
+
 ## Clutch、HOLD与断流恢复
 
 手臂与手部离合独立管理。释放时停止跟随输入并保持；输入重新有效后，必须经过释放再按下，才能以当前机器人状态和输入位姿建立新的参考。这样，操作者调整站位或重新获得跟踪时，旧参考不会直接连接到新输入。
@@ -79,7 +70,7 @@ $$
 
 ## 臂手输出
 
-JAKA与MuJoCo适配器消费同一已接受六关节目标。真机端不读取仿真 `qpos` 作为控制目标，也不再次求解逆运动学。原生工作线程负责目标重采样、ServoJ发送、状态回传和时序监控。
+JAKA与MuJoCo适配器消费同一已接受六关节目标。真机端不读取仿真 `qpos` 作为控制目标，也不再次求解逆运动学。原生工作线程负责目标重采样、EDG 关节伺服发送、状态回传和时序监控。
 
 RH56由独立PC直连串口工作线程控制。规范通道顺序、协议寄存器顺序和MuJoCo执行器顺序在边界处显式转换。下发与各类反馈按各自频率调度，遥测写盘从控制路径移出。
 

@@ -23,7 +23,7 @@ SDK回调记录主机接收时间、序列和载荷，经有界IPC送入会话�
 
 平移转换到锁存水平坐标系，再通过配置坐标基映射到机器人基坐标系；旋转按工具局部的坐标对应关系与TCP参考组合。位置与四元数姿态采用One Euro滤波，随运动速度调整截止频率，在低速稳定性与运动响应之间连续调整。
 
-连续IK沿当前／上一已接受关节解求解目标，结合关节限位、分支连续性和奇异性相关约束；会话层执行碰撞与输出可行性检查，生成不可变 `AcceptedArmTarget`。仿真与JAKA适配器消费同一关节目标，原生端完成重采样、ServoJ与反馈回传。
+连续IK沿当前／上一已接受关节解求解目标，结合关节限位、分支连续性和奇异性相关约束；会话层执行碰撞与输出可行性检查，生成不可变 `AcceptedArmTarget`。仿真与JAKA适配器消费同一关节目标，原生端完成重采样、EDG 关节伺服与反馈回传。
 
 实现：[位姿映射](../src/quest_jaka_sim/precision_mapping.py)、[滤波与SE(3)](../src/quest_jaka_sim/se3.py)、[连续IK](../src/jaka_driver_adapter/palm_target_ik.py)、[接受目标](../src/teleoperation/accepted_target.py)。
 
@@ -48,6 +48,10 @@ $$
 其中 $R^L_{H_0}$ 将参考输入局部向量转换到锁存的水平坐标系，$C_p$ 是水平系到机器人基系的配置基变换，$s$ 是分轴平移增益，$C_R$ 是工具局部旋转对应关系。上式对应 `tool_local` 旋转模式；其他旋转模式在同一映射器中显式选择。位置采用基坐标系增量相加，姿态采用工具局部旋转复合。
 
 ### 按时间戳自适应滤波
+
+<p align="center"><a href="https://gery.casiez.net/1euro/"><img src="https://gery.casiez.net/1euro/1euroAlgorithm.png" width="450" alt="One Euro Filter 作者的速度自适应低通算法原图"></a></p>
+
+图：Casiez、Roussel、Vogel，CHI 2012，One Euro Filter 算法原图。[作者项目页](https://gery.casiez.net/1euro/) · [开源实现](https://github.com/casiez/OneEuroFilter)。
 
 位置滤波由已平滑的速度估计 $\widehat{\dot p}_t$ 调整截止频率：
 
@@ -131,7 +135,7 @@ $$
 | [motion_input](../src/motion_input/) | Quest／XRobo接收与运动观测 |
 | [quest_jaka_sim](../src/quest_jaka_sim/) | 参考映射、滤波、IK与仿真 |
 | [teleoperation](../src/teleoperation/) | 接受目标、输出适配与进程通信 |
-| [jaka_servo_worker](../native/jaka_servo_worker/) | 原生重采样、ServoJ与DH异步交易 |
+| [jaka_servo_worker](../native/jaka_servo_worker/) | 原生重采样、EDG 关节伺服与DH异步交易 |
 | [dh_gripper](../src/dh_gripper/) | 寄存器协议、TIO与调试接口 |
 | [episode_dataset](../src/episode_dataset/) | 相机、录制、对齐与导出 |
 | [experiments/act7](../experiments/act7/) | 训练、评估和模型执行 |

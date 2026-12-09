@@ -7,7 +7,7 @@ scripts/run_quest_jaka_rh56_teleop.sh
   → tools/quest_jaka_hardware.py combined-normal-teleop
   ├─ motion_input + quest_jaka_sim：输入、参考位姿与目标生成
   ├─ teleoperation：AcceptedArmTarget、发送边界与反馈
-  ├─ native/jaka_servo_worker：重采样、ServoJ与时序
+  ├─ native/jaka_servo_worker：重采样、EDG 关节伺服与时序
   ├─ rh56_driver：六通道目标、串口调度与接触停止
   └─ episode_dataset：相机、状态、动作与质量记录
 ```

@@ -12,7 +12,7 @@ flowchart TD
     Capture --> Entry[quest_jaka_xrobo_arm.py]
     Entry --> Input[XRobo 接收与输入适配]
     Input --> Session[映射 · IK · 接受目标]
-    Session --> Native[原生 ServoJ 工作进程]
+    Session --> Native[原生 EDG 关节伺服 工作进程]
     Entry --> Trigger[DH Trigger 门控与 IPC]
     Trigger --> Native
     Native --> Feedback[关节与 DH 反馈记录]
@@ -64,7 +64,7 @@ flowchart TD
 
 <a id="jaka-control"></a>
 
-## JAKA机械臂：接受目标到原生ServoJ
+## JAKA机械臂：接受目标到原生 EDG 关节伺服
 
 | 层次 | 源码 | 职责 |
 |---|---|---|
@@ -72,7 +72,7 @@ flowchart TD
 | JAKA输出适配 | [quest_adapter.py](../src/teleoperation/jaka/quest_adapter.py) | 将接受目标交给原生输出链路 |
 | 原生进程生命周期 | [arm_only.py](../src/teleoperation/runtime/arm_only.py) | 原生工作器管理、运行状态与停止流程 |
 | 进程间目标与状态 | [wire.py](../src/teleoperation/wire.py) | 目标发布和状态报文 |
-| 原生控制与监控 | [main.cpp](../native/jaka_servo_worker/main.cpp) | ServoJ、异步健康监控、DH通信与运行指标 |
+| 原生控制与监控 | [main.cpp](../native/jaka_servo_worker/main.cpp) | EDG 关节伺服、异步健康监控、DH通信与运行指标 |
 | 关节目标重采样 | [joint_servo_resampler.hpp](../native/jaka_servo_worker/joint_servo_resampler.hpp) | 上游目标到原生周期的连续衔接 |
 | 构建入口 | [BUILD_STATE7_NATIVE.sh](../BUILD_STATE7_NATIVE.sh) | 构建采集链路使用的原生工作器 |
 

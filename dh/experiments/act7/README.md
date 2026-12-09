@@ -51,7 +51,7 @@ V4入口为 `dh-act7-temporal-v4-20261204/run_trial.sh`，使用`first|second`�
   → prediction_latest.json：完整60×7片段与观测时间
   → act_dh_physical_rollout.py：30 Hz动作消费
   → 已接受关节目标 + DH开合目标
-  → 原生ServoJ与DH异步通信
+  → 原生 EDG 关节伺服与DH异步通信
 ```
 
 模型进程与设备执行进程分工运行。执行端按来源时间检查预测，原生端继续管理关节重采样、心跳和控制时序；日志分别记录模型耗时、输入年龄、所用horizon、实际命令和设备反馈。

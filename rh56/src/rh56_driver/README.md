@@ -16,7 +16,7 @@ Quest 遥操作与 ACT 策略共用这条设备输出路径。人手 21 点的�
 
 ## 1. 六个主动通道与关节耦合
 
-<p align="center"><a href="https://correlllab.github.io/rh56dfx.html"><img src="https://correlllab.github.io/rh56dfx/pic/3d_workspace.png" width="820" alt="RH56DFX 四指耦合指尖轨迹与拇指两自由度工作空间原图"></a></p>
+<p align="center"><a href="https://correlllab.github.io/rh56dfx.html"><img src="https://correlllab.github.io/rh56dfx/pic/3d_workspace.png" width="520" alt="RH56DFX 四指耦合指尖轨迹与拇指两自由度工作空间原图"></a></p>
 
 图：RH56DFX 的耦合指尖轨迹与拇指两自由度工作空间，Tan、Xie、Correll，2026，Figure 1。[论文与原图](https://arxiv.org/html/2603.08988v1#S1) · [开源模型与控制代码](https://github.com/correlllab/rh56_controller) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。
 

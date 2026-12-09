@@ -77,9 +77,9 @@ Clutch释放后保持，重新按下建立参考；输入过期进入HOLD，原�
     <td align="center"><a href="https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/"><b>JAKA Mini 2 ↗</b></a><br>关节目标 · 原生 EDG 关节伺服 · 时序监控</td>
   </tr>
   <tr>
-    <td align="center"><a href="src/dh_gripper/"><b>夹爪控制程序 →</b></a></td>
-    <td align="center"><a href="src/teleoperation/"><b>遥操作程序 →</b></a></td>
-    <td align="center"><a href="native/jaka_servo_worker/"><b>机械臂控制程序 →</b></a></td>
+    <td align="center"><a href="src/dh_gripper/"><b>夹爪控制程序 →</b></a><br>Trigger 门控 · 异步通信 · 状态动作</td>
+    <td align="center"><a href="src/teleoperation/"><b>遥操作程序 →</b></a><br>输入解析 · 位姿映射 · 连续 IK</td>
+    <td align="center"><a href="native/jaka_servo_worker/"><b>机械臂控制程序 →</b></a><br>EDG 接口 · 重采样 · 执行时序</td>
   </tr>
 </table>
 

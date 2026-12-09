@@ -7,6 +7,9 @@
 | 了解系统 | [系统架构](DH_ARCHITECTURE.md) | src/、native/ |
 | 阅读完整源码 | [调用链与源码导航](DH_SOURCE_MAP.md) | 输入、控制、DH、采集、训练与模型执行 |
 | 了解工程实现 | [输入、控制与采集](DH_ENGINEERING.md) | src/motion_input/、native/、src/dh_gripper/ |
+| 阅读遥操作实现 | [输入、参考映射、滤波与接管](../src/teleoperation/) | src/teleoperation/、src/quest_jaka_sim/ |
+| 阅读夹爪实现 | [协议、门控、异步通信与反馈](../src/dh_gripper/) | src/dh_gripper/、AsyncDhOutput |
+| 阅读原生执行 | [EDG、重采样与健康监控](../native/jaka_servo_worker/) | native/jaka_servo_worker/ |
 | 安装环境 | [安装与运行](DH_REPRODUCTION.md) | pyproject.toml、BUILD_STATE7_NATIVE.sh |
 | 采集示范 | [采集流程](DH_REPRODUCTION.md#遥操作与采集) | scripts/collect_easy_ready.sh |
 | 构建数据 | [双视角数据集](DH_DATASET.md) | src/episode_dataset/ |

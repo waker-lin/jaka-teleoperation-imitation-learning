@@ -56,7 +56,7 @@ XRobo 主机服务负责接入设备，`libPXREARobotSDK.so` 向应用发布输�
 
 [共享控制会话](../src/quest_jaka_sim/smooth_session.py)组织离合、参考捕获、目标映射和 IK，并记录目标可行性、Jacobian 条件及 continuation 回退结果。[AcceptedArmTarget](../src/teleoperation/accepted_target.py)是通过检查后的统一关节目标，携带输入序号、生成时间、参考代次、六轴关节值和接受诊断，供输出适配与数据采集共同使用。
 
-[原生控制进程](../native/jaka_servo_worker/main.cpp)负责 JAKA 通信和 EDG 关节伺服 周期；[关节重采样器](../native/jaka_servo_worker/joint_servo_resampler.hpp)将上游关节目标衔接到原生发送周期。默认 `servo_step_num=1` 对应 `1 × 8 ms`，即 125 Hz。控制器健康查询在异步监控路径运行；周期、唤醒延迟、SDK 耗时、目标年龄及漏截止周期均写入运行指标。
+[原生控制进程](../native/jaka_servo_worker/main.cpp)负责 JAKA 通信和 EDG 关节伺服周期；[关节重采样器](../native/jaka_servo_worker/joint_servo_resampler.hpp)将上游关节目标衔接到原生发送周期。默认 `servo_step_num=1` 对应 `1 × 8 ms`，即 125 Hz。控制器健康查询在异步监控路径运行；周期、唤醒延迟、SDK 耗时、目标年龄及漏截止周期均写入运行指标。
 
 已有一次 29.56 秒执行记录可直接查看其 [原生指标](../media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json)：
 
@@ -66,7 +66,7 @@ XRobo 主机服务负责接入设备，`libPXREARobotSDK.so` 向应用发布输�
 | 周期均值 | 8.000002 ms |
 | 周期 P99 | 8.015447 ms |
 | SDK 调用耗时 P99 | 0.294255 ms |
-| 上游接受目标速率 | 29.94 Hz |
+| 有效目标／控制报文接收速率 | 29.94 Hz |
 | 漏截止周期 / 硬时序超限 | 0 / 0 |
 | 异步控制器健康监控 | 开启 |
 
@@ -80,9 +80,7 @@ XRobo 主机服务负责接入设备，`libPXREARobotSDK.so` 向应用发布输�
 
 夹爪型号为 **DH PGE-50-26-O-S-M1**，通过JAKA末端RS485通道接入同一控制会话，记录开合命令与控制器反馈缓存。[PGE-50-26资料](https://en.dh-robotics.com/dh_product_model/pge-50-26-en)
 
-<p><img src="../media/hardware/dh-installed.jpg" height="280" alt="实机DH夹爪本体及白色指尖"></p>
-
-实机夹爪本体与白色指尖。代码入口：[DH控制模块](../src/dh_gripper/) · [Quest Trigger联动](../tools/dh_xrobo_trigger.py)。
+代码入口：[DH控制模块](../src/dh_gripper/) · [Quest Trigger联动](../tools/dh_xrobo_trigger.py)。
 
 [DH 协议模块](../src/dh_gripper/protocol.py)定义 PGE 夹爪初始化、力、位置和速度寄存器及输入范围。[JAKA TIO 适配](../src/dh_gripper/tio.py)通过 SDK 接入 RS485 通道，发送二进制 Modbus 载荷，并使用进程间锁约束总线所有权。
 

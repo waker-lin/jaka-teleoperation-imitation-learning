@@ -2,7 +2,7 @@
 
 | 设备 | 项目接入 | 图片来源 |
 |---|---|---|
-| DH PGE-50-26-O-S-M1 | [DH控制程序](../../src/dh_gripper/) · [控制与反馈](../../docs/DH_ENGINEERING.md#dh-gripper) | `dh-installed.jpg`取自用户提供的`VID20261203144227.mp4`第1秒，保留夹爪本体与白色指尖；`dh-pge.png`保留官方PGE系列产品图 |
+| DH PGE-50-26-O-S-M1 | [DH控制程序](../../src/dh_gripper/) · [控制与反馈](../../docs/DH_ENGINEERING.md#dh-gripper) | `dh-pge.png`为官方PGE系列产品图 |
 | Meta Quest 3 | [Quest／Unity／XRobo输入](../../docs/DH_ENGINEERING.md#quest-input) | [Meta官方产品页](https://www.meta.com/quest/quest-3/buy-now/)，头显与Touch Plus控制器产品图 |
 | JAKA Mini 2 | [原生控制与时序](../../docs/DH_ENGINEERING.md#jaka-control) | [JAKA官方产品页](https://www.jaka.com/en_eu/productDetails/JAKA_Mini_2/)，Mini 2产品图 |
 

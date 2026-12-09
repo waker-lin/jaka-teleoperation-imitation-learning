@@ -68,6 +68,10 @@ $$
 
 以下 $p_i$ 均指经过坐标规范化的腕局部关节点，$C(x)=\min(1,\max(0,x))$ 表示截断到 $[0,1]$。
 
+<p align="center"><a href="https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker"><img src="https://developers.google.com/static/edge/mediapipe/images/solutions/diagrams/hand_landmarks.svg" width="420" alt="21 点手部拓扑与索引，腕部为 0，五指尖分别为 4、8、12、16、20"></a></p>
+
+图：21 点手部拓扑与编号，Google MediaPipe [官方文档原图](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)。该编号用于对照以下掌部向量、指链和指尖距离；项目的 21 点输入由前述 Meta `IHand` 关节选择得到。
+
 以食指根部 5 指向小指根部 17 作为掌横向，以腕 0 指向中指根部 9 作为掌前向。通过正交化建立右手掌坐标：
 
 $$
@@ -169,7 +173,7 @@ $$
 
 源码：[捏合距离与拇指特征](../quest_jaka_sim/hand_retarget.py#L795) · [对掌插值](../quest_jaka_sim/hand_retarget.py#L1040) · [拇指闭合公式](../quest_jaka_sim/hand_retarget.py#L1114) · [捏合意图](../quest_jaka_sim/hand_retarget.py#L428) · [实际标定参数](../../configs/hand/quest_rh56_real_retarget.yaml)
 
-## 6. 六通道目标怎样进入真实灵巧手
+## 6. 规范输出与接管参考
 
 重定向器输出的规范顺序为：
 
@@ -177,29 +181,23 @@ $$
 index, middle, ring, pinky, thumb_close, thumb_lateral
 ```
 
-遥操作会话在 Grip 按下边沿记录人手特征参考 $f_0$，并从 RH56 的实测位置建立激活目标。连续操作以参考目标加特征增量构成请求：
+遥操作会话在 Grip 按下边沿记录人手特征参考 $f_0$。连续操作以参考目标加特征增量构成请求：
 
 $$
 u_j^{\mathrm{request}}=u_j^{\mathrm{reference}}+g_j\,D_j(f_j-f_{0,j}),
 $$
 
-其中 $D_j$ 为通道死区，$g_j$ 为增益；随后进行范围与连续性约束。`align_on_grip` 开启时，参考目标对齐当前 Quest 手型，激活仍从实测状态开始；该配置还可将食指捏合关系对齐已验证的手型。这样可以分别管理手型重定向与重新接管时的衔接。
+其中 $D_j$ 为通道死区，$g_j$ 为增益；随后进行范围与连续性约束。`align_on_grip` 开启时，参考目标对齐当前 Quest 手型；该配置还可将食指捏合关系对齐已验证的手型。
 
-驱动层通过同一通道标定把目标转换为原始值：
+规范目标提交给驱动工作线程。设备侧的[实测手型激活](../rh56_driver/README.md#4-从实测手型激活控制)、[通道重排与寄存器转换](../rh56_driver/README.md#2-通道重排开合方向与反馈逆变换)集中在驱动模块说明。
 
-$$
-r_j=r_j^{\mathrm{open}}+C(u_j)\bigl(r_j^{\mathrm{close}}-r_j^{\mathrm{open}}\bigr).
-$$
-
-当前六通道均为 `raw_open=1000`、`raw_close=0`，即 $r_j=1000(1-C(u_j))$。写入前按协议顺序 `pinky, ring, middle, index, thumb_close, thumb_lateral` 重排。串口工作线程负责目标下发与分频反馈，接触控制依据新鲜位置／力反馈管理闭合和保持。
-
-源码：[接管参考捕获](../quest_jaka_sim/smooth_session.py#L1353) · [特征增量到请求目标](../quest_jaka_sim/smooth_session.py#L1466) · [规范目标提交](../quest_jaka_sim/smooth_session.py#L1609) · [通道与寄存器转换](../rh56_driver/hand_schema.py#L146) · [RH56 驱动](../rh56_driver/) · [驱动参数](../../configs/hand/rh56_pc_direct_teleop.yaml)
+源码：[接管参考捕获](../quest_jaka_sim/smooth_session.py#L1353) · [特征增量到请求目标](../quest_jaka_sim/smooth_session.py#L1466) · [规范目标提交](../quest_jaka_sim/smooth_session.py#L1609)
 
 ## 7. Clutch、断流与重新接管
 
 控制器以独立 `CTRL` 消息携带 `session`、`seq`、`t_ns`、连接／活跃／跟踪状态以及 `index`、`grip` 两路模拟输入。左手控制器的 Index Trigger 管理机械臂接管，Grip 管理灵巧手接管。
 
-模拟输入采用 0.75 按下、0.55 释放的迟滞阈值。启动或控制器会话变化后，需要先观察到有效释放，再接受新的按下边沿。机械臂接管捕获新的参考位姿；手部接管捕获人手特征与实测手型。控制器断流时转入保持，恢复后通过释放—按下重新接管。
+模拟输入采用 0.75 按下、0.55 释放的迟滞阈值。启动或控制器会话变化后，需要先观察到有效释放，再接受新的按下边沿。机械臂接管捕获新的参考位姿；手部接管更新人手特征参考，并请求驱动激活。控制器断流时转入保持，恢复后通过释放—按下重新接管。
 
 手部骨架的新鲜度与控制器独立判断。当前会话在 Grip 保持过程中遇到短暂骨架失效时冻结手目标，重新接管时重新核对骨架与实测状态。输入的新鲜度、接管状态、目标与反馈分别记录，便于区分跟踪变化、目标生成和设备执行。
 

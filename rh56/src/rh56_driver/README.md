@@ -34,6 +34,19 @@ $$
 
 在当前模型中，四指远端关节随相应主动关节耦合，拇指 PIP／DIP 由标定多项式关联到拇指屈曲通道。模型层负责弧度行程与被动关节展开，驱动层负责六通道寄存器通信。
 
+<p align="center"><a href="../../assets/rh56_thumb_table_calibration.json"><img src="../../media/technical/thumb-coupling.svg" width="600" alt="项目拇指耦合曲线：主动屈曲输入 0 至 40 度分别展开为 PIP 与 DIP 相对关节角"></a></p>
+
+图：项目拇指标定多项式对应的关节耦合关系。横轴为主动屈曲输入，纵轴为 PIP／DIP 的相对关节角；图中以度表示，计算使用弧度。输入达到 40° 时，两路相对角分别约为 45.0° 和 35.6°。
+
+两路被动关节共享同一个主动输入，采用各自的三次多项式：
+
+$$
+q_{\mathrm{PIP}}=\sum_{k=1}^{3}c_k^{\mathrm{PIP}}q_{\mathrm{close}}^k,
+\qquad q_{\mathrm{DIP}}=\sum_{k=1}^{3}c_k^{\mathrm{DIP}}q_{\mathrm{close}}^k.
+$$
+
+系数来自[拇指标定表](../../assets/rh56_thumb_table_calibration.json)，曲线按 [`thumb_close_coupled_joint_positions`](../quest_jaka_sim/hand_retarget.py#L1196) 计算，用于说明模型中的机械耦合。
+
 实现：[通道定义](hand_schema.py) · [关节展开与拇指耦合](../quest_jaka_sim/hand_retarget.py) · [模型 equality 与 actuator](../../assets/jaka_rh56.xml) · [拇指标定表](../../assets/rh56_thumb_table_calibration.json)
 
 ## 2. 通道重排、开合方向与反馈逆变换

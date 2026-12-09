@@ -15,9 +15,9 @@
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="media/demos/bottle-transfer-a-4x.mp4"><img src="media/demos/bottle-transfer-a-4x.gif" width="100%" alt="ACT自主接近与包络抓取，4倍速"></a></td>
-    <td width="33%" align="center"><a href="media/demos/bottle-transfer-b-4x.mp4"><img src="media/demos/bottle-transfer-b-4x.gif" width="100%" alt="ACT自主提起与平台放置，4倍速"></a></td>
-    <td width="33%" align="center"><a href="media/demos/bottle-transfer-c-4x.mp4"><img src="media/demos/bottle-transfer-c-4x.gif" width="100%" alt="ACT自主抓取搬运与松手，4倍速"></a></td>
+    <td width="33%" align="center"><a href="media/demos/bottle-transfer-a-4x.mp4"><img src="media/demos/bottle-transfer-a-4x.gif" height="240" alt="ACT自主接近与包络抓取，4倍速"></a></td>
+    <td width="33%" align="center"><a href="media/demos/bottle-transfer-b-4x.mp4"><img src="media/demos/bottle-transfer-b-4x.gif" height="240" alt="ACT自主提起与平台放置，4倍速"></a></td>
+    <td width="33%" align="center"><a href="media/demos/bottle-transfer-c-4x.mp4"><img src="media/demos/bottle-transfer-c-4x.gif" height="240" alt="ACT自主抓取搬运与松手，4倍速"></a></td>
   </tr>
   <tr><td align="center">包络抓取</td><td align="center">平台放置</td><td align="center">臂手协同</td></tr>
 </table>
@@ -70,11 +70,11 @@
 
 RH56的五指动作由六个主动通道协调：四指屈曲、拇指屈曲与拇指侧摆。遥操作阶段，Quest手骨架经过掌局部坐标系、尺度归一化和捏合特征提取，生成这六个通道的目标；ACT部署阶段，模型直接预测手部目标，与手臂六轴目标共同构成12维动作，接入同一套RH56驱动。
 
-- **几何与通道标定**：以掌宽归一化人手尺度，结合指屈曲端点和拇指对掌曲线建立映射；在驱动边界统一通道顺序与开合方向，使几何特征、归一化目标和寄存器值对应一致。
+- **几何与通道标定**：以关节角度和掌部尺度构建归一化特征，结合指屈曲端点和拇指对掌曲线建立映射；在驱动边界统一通道顺序与开合方向，使几何特征、归一化目标和寄存器值对应一致。
 - **命令与反馈解耦**：独立串口线程维护最新目标，优先处理到期命令，分频读取位置、力、电流及状态；精确重复抑制与异步遥测减少串口占用和写盘干扰。
 - **反馈限定闭合**：启动时以实测位置建立保持目标；闭合过程中，新鲜力反馈决定允许继续闭合的预算，力上升与位置停滞共同触发接触保持，张开指令解除保持。
 
-[展开控制流程、通道转换与实现细节](src/rh56_driver/README.md#控制流程)
+[Quest 骨架原图、21 点解析与重定向公式](src/motion_input/) · [展开控制流程、通道转换与实现细节](src/rh56_driver/README.md#控制流程)
 
 ## 快速开始
 
@@ -118,6 +118,21 @@ scripts/train_physical_bottle_lerobot.sh strong-act
 
 [数据语义与对齐](docs/RH56_DATASET.md) · [ACT训练与评估](training/act/README.md) · [训练配置](configs/training/act/lerobot.json)
 
+### ACT 网络与联合动作
+
+![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+
+图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
+
+双视角 RGB 与 12 维臂手状态作为条件，CVAE 编码示范动作片段，Transformer 联合预测六轴手臂与六通道灵巧手动作：
+
+$$
+\hat A_t=\pi_\theta(I_t^{\mathrm{workspace}},I_t^{\mathrm{wrist}},s_t,z),
+\qquad\hat A_t\in\mathbb R^{60\times12}.
+$$
+
+训练联合优化动作重建和 KL 正则；推理取 $z=0$，每个动作保留其未来执行步索引。
+
 ### 模型部署
 
 检查点契约统一图像键、图像尺寸和状态／动作维度。推理进程输出完整动作片段，执行器以绝对控制tick对齐重叠预测，再交给机械臂和灵巧手适配器；每次下发保留对应查询、预测步、融合权重与观测年龄。执行器提供逐tick查询和异步推理两种模式，通过观测／策略年龄检查、动作范围校验与原生超时监控管理模型和设备之间的频率差异。
@@ -125,6 +140,10 @@ scripts/train_physical_bottle_lerobot.sh strong-act
 [模型与时间融合源码](src/embodiment_core/) · [真机执行入口](tools/act_physical_rollout.py) · [部署说明](training/act/README.md#部署接口)
 
 ### π0.5 / OpenPI LoRA 适配
+
+![π0.5 官方模型与训练流程](https://arxiv.org/html/2504.16054v1/Figure_3.png)
+
+图：π0.5 论文 Figure 3，展示官方预训练、后训练及连续动作专家。[来源：Physical Intelligence, 2025](https://arxiv.org/html/2504.16054v1#S4)。本项目由 `pi05_base` 接入任务示范与 LoRA 适配。
 
 基于OpenPI官方JAX实现，将同一套RH56示范转换为固定划分的LeRobot视图，以双RGB、12维状态、12维绝对动作和任务文本接入 `pi05_base`。项目配置使用 `gemma_2b_lora` 与 `gemma_300m_lora`，统一数据变换、归一化、微调启动、检查点保存及恢复流程。
 

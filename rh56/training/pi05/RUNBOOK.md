@@ -2,6 +2,10 @@
 
 面向JAKA Mini2与RH56灵巧手的瓶体抓取放置任务，将双视角RGB、臂手状态与绝对动作接入OpenPI的π0.5模型。数据转换、模型输入输出、LoRA配置、归一化、检查点和训练恢复由本模块统一组织。
 
+![π0.5 官方模型与训练流程](https://arxiv.org/html/2504.16054v1/Figure_3.png)
+
+图：π0.5 论文 Figure 3，展示官方预训练、后训练及连续动作专家。[来源：Physical Intelligence, 2025](https://arxiv.org/html/2504.16054v1#S4)。本项目由 `pi05_base` 接入任务示范与 LoRA 适配。
+
 ## 数据与模型接口
 
 任务文本为 `Pick up the bottle and place it on the cardboard box.`，使用52条逻辑轨迹、33,111个同步样本，按37条训练／15条验证划分。

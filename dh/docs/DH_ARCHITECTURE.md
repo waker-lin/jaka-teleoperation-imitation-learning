@@ -27,6 +27,40 @@ SDK回调记录主机接收时间、序列和载荷，经有界IPC送入会话�
 
 实现：[位姿映射](../src/quest_jaka_sim/precision_mapping.py)、[滤波与SE(3)](../src/quest_jaka_sim/se3.py)、[连续IK](../src/jaka_driver_adapter/palm_target_ik.py)、[接受目标](../src/teleoperation/accepted_target.py)。
 
+
+### 坐标映射的计算形式
+
+令 $T^W_{H_0}$ 为接管时的输入位姿，$T^W_H$ 为当前位姿，$T^B_{E_0}$ 为机器人 TCP 参考。输入的局部相对运动为：
+
+$$
+\Delta T=(T^W_{H_0})^{-1}T^W_H
+=\begin{bmatrix}\Delta R&\Delta p\\0&1\end{bmatrix}.
+$$
+
+位置增量先进入接管时锁存的水平坐标系，再映射到机器人基坐标系；工具局部旋转按固定坐标对应关系变换：
+
+$$
+p^B_E=p^B_{E_0}+C_p\,\operatorname{diag}(s)\,R^L_{H_0}\Delta p,
+\qquad
+R^B_E=R^B_{E_0}\,C_R\Delta R C_R^\top.
+$$
+
+其中 $R^L_{H_0}$ 将参考输入局部向量转换到锁存的水平坐标系，$C_p$ 是水平系到机器人基系的配置基变换，$s$ 是分轴平移增益，$C_R$ 是工具局部旋转对应关系。上式对应 `tool_local` 旋转模式；其他旋转模式在同一映射器中显式选择。位置采用基坐标系增量相加，姿态采用工具局部旋转复合。
+
+### 按时间戳自适应滤波
+
+位置滤波由已平滑的速度估计 $\widehat{\dot p}_t$ 调整截止频率：
+
+$$
+f_c=f_{\min}+\beta\|\widehat{\dot p}_t\|,
+\qquad
+\alpha_t=\frac{1}{1+(2\pi f_c\Delta t)^{-1}},
+\qquad
+\hat p_t=(1-\alpha_t)\hat p_{t-1}+\alpha_t p_t.
+$$
+
+姿态先统一四元数符号，再由相邻姿态的旋转向量估计角速度，以同一截止频率机制进行最短路径 SLERP。低速时平滑微小抖动，快速运动时增大响应；Clutch 重建参考时同步重置滤波状态。
+
 ## Clutch、HOLD与Watchdog
 
 Grip驱动机械臂离合。释放时保持当前控制状态，重新接管时要求释放后按下，以当前输入和机器人状态建立参考。输入过期或追踪中断进入HOLD；恢复过程重新检查输入连续性与接管条件。
@@ -55,6 +89,12 @@ clean58包含58段示范、44,223个样本，48段训练／10段验证。state7�
 
 ## ACT训练与观测契约
 
+![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+
+图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
+
+
+
 双视角RGB经ResNet18编码，与state7共同作为ACT条件。训练时以CVAE建模示范动作片段，联合优化重建项与KL项，预测60步action7。图像使用ImageNet统计，状态和动作使用训练集均值与标准差，动作窗口在当前episode边界内构造并附padding mask。
 
 推理沿相同图像角色、尺寸和状态顺序构建观测，恢复动作量纲后进入输出边界。训练、检查点和评估入口见[ACT实验说明](../experiments/act7/README.md)。
@@ -69,6 +109,20 @@ clean58包含58段示范、44,223个样本，48段训练／10段验证。state7�
 执行端检查当前模型观测年龄、60×7形状、有限值与关节范围；第7维投影到0～1，以0.5阈值解码为闭合／张开目标。原生端核对命令有效期和运行状态。记录同时保存观测时间、原始预测、使用horizon、融合贡献、投影值、总线目标与实测关节。
 
 实现：[观测快照](../experiments/act7/dh-act7-temporal-v4-20261204/shadow_tap.py)、[模型进程](../experiments/act7/dh-act7-temporal-v4-20261204/shadow_model.py)、[执行会话](../experiments/act7/dh-act7-temporal-v4-20261204/act_dh_physical_rollout.py)、[时间融合](../experiments/act7/dh-act7-temporal-v4-20261204/temporal_policy.py)、[动作边界](../experiments/act7/dh-act7-temporal-v4-20261204/dh_act_boundary.py)。
+
+
+### 同一执行时刻的候选融合
+
+查询 $q$ 预测动作片段 $\hat A^{(q)}$，其起始绝对 tick 为 $k_q$。执行 tick $k$ 使用该查询的第 $h=k-k_q$ 步，仅保留处于预测跨度与允许年龄内的候选：
+
+$$
+\mathcal C_k=\{q\mid 0\le k-k_q<K,\ q\text{ 的来源与年龄有效}\},
+\qquad
+u_k=\frac{\sum_{q\in\mathcal C_k}w_q\,\hat A^{(q)}_{k-k_q}}
+{\sum_{q\in\mathcal C_k}w_q}.
+$$
+
+实现按查询从旧到新排列，$w_q=\exp(-\kappa\,\operatorname{ordinal}(q))$；正系数时较早候选权重更大。时间对齐先确定各片段对当前 tick 的对应位置，融合随后组合这些候选。关节重采样与末端驱动在后续设备层运行。
 
 ## 模块导航
 

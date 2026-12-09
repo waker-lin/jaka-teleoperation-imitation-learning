@@ -23,11 +23,14 @@
 
 **接近 → 抓取 → 搬运 → 放置 → 松爪撤离**。三段ACT模型执行均以 **4倍速** 展示；左侧为工作台视角，右侧为腕部视角。
 
-<p align="center">
-  <a href="media/readme/act-demo-01-4x.mp4"><img src="media/readme/act-demo-01-4x.gif" alt="ACT完整抓取放置，4倍速" width="100%"></a>
-  <a href="media/readme/act-demo-04-4x.mp4"><img src="media/readme/act-demo-04-4x.gif" alt="ACT搬运与盒内放置，4倍速" width="100%"></a>
-  <a href="media/readme/act-demo-05-4x.mp4"><img src="media/readme/act-demo-05-4x.gif" alt="ACT放置与松爪撤离，4倍速" width="100%"></a>
-</p>
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="media/readme/act-demo-01-4x.mp4"><img src="media/readme/act-demo-01-4x.gif" alt="ACT完整抓取放置，4倍速" width="280"></a></td>
+    <td width="33%" align="center"><a href="media/readme/act-demo-04-4x.mp4"><img src="media/readme/act-demo-04-4x.gif" alt="ACT搬运与盒内放置，4倍速" width="280"></a></td>
+    <td width="33%" align="center"><a href="media/readme/act-demo-05-4x.mp4"><img src="media/readme/act-demo-05-4x.gif" alt="ACT放置与松爪撤离，4倍速" width="280"></a></td>
+  </tr>
+  <tr><td align="center">抓取与放置</td><td align="center">搬运入盒</td><td align="center">松爪撤离</td></tr>
+</table>
 
 [打开在线演示画廊](https://waker-lin.github.io/jaka-teleop/dh/)
 
@@ -136,6 +139,19 @@ PYTHON=/path/to/python bash scripts/collect_easy_ready.sh
 
 ### ACT 训练
 
+![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+
+图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
+
+本项目将工作台、腕部图像和 state7 输入条件策略，联合预测未来 60 步六轴关节与夹爪目标：
+
+$$
+\hat A_t=\pi_\theta(I_t^{\mathrm{workspace}},I_t^{\mathrm{wrist}},s_t,z),
+\qquad \hat A_t\in\mathbb R^{60\times7}.
+$$
+
+训练由动作重建与 KL 正则共同优化；部署时取 $z=0$，动作反归一化后进入绝对时间执行器。
+
 ![两轮ACT训练与验证曲线](media/readme/act-training-curves.png)
 
 | 实验 | 训练／验证episode | 总训练更新 | 选用检查点 | 验证集归一化 L1 |
@@ -154,6 +170,16 @@ clean58使用LeRobot ACT、ResNet-18图像骨干、60步动作片段、batch siz
 V4将预测按观测源时间映射到绝对动作tick，仅融合指向当前时刻的候选。执行模式包含重叠预测时间融合与连续chunk消费／平滑交接，观测年龄、动作范围和原生时序检查贯穿输出路径；日志保存使用的预测步、融合权重、夹爪原始回归值与最终下发值。
 
 [ACT输入输出与执行流程](experiments/act7/README.md) · [时间融合与控制架构](docs/DH_ARCHITECTURE.md#异步推理与动作时间轴)
+
+### π0.5 / OpenPI LoRA 适配
+
+![π0.5 官方模型与训练流程](https://arxiv.org/html/2504.16054v1/Figure_3.png)
+
+图：π0.5 论文 Figure 3，展示官方预训练、后训练及连续动作专家。[来源：Physical Intelligence, 2025](https://arxiv.org/html/2504.16054v1#S4)。本项目由 `pi05_base` 接入任务示范与 LoRA 适配。
+
+DH 任务以双 RGB、7 维实测状态和抓取放置任务文本为条件，使用 16 步绝对动作窗口；状态与动作补齐至模型内部 32 维，输出恢复前 7 维。OpenPI 配置采用 `gemma_2b_lora` 与 `gemma_300m_lora`，训练加载、归一化及保存恢复沿同一数据契约组织。
+
+[DH clean58 任务配置](../docs/model-configs/dh-clean58-pi05.json)
 
 ## 仓库结构
 

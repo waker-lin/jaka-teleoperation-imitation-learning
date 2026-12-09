@@ -24,6 +24,19 @@ Quest / XRobo：Grip、Trigger       ACT：第7维开合预测
 
 [TriggerGate](../../third_party/dh_gripper/quest_gripper.py)用两个阈值维护开合意图：Trigger≥0.8时闭合，≤0.2时张开，中间区域维持原状态。协议目标为0闭合、1000张开。发往原生端的报文同时携带输入来源对应的截止时间。
 
+迟滞门控可写为 $c_t\in\{0,1\}$（1 表示闭合）：
+
+$$
+c_t=\begin{cases}
+1,&r_t\ge0.8\\
+0,&r_t\le0.2\\
+c_{t-1},&0.2<r_t<0.8
+\end{cases},
+\qquad g_t=1000(1-c_t).
+$$
+
+$r_t$ 是 Trigger 输入，$g_t$ 是原始总线目标；授权和有效期检查在该门控之外决定命令是否可下发。
+
 ### 2. 同会话异步通信
 
 [AsyncDhOutput](../../native/jaka_servo_worker/main.cpp#L2487)在同一原生会话内消费夹爪目标。每轮有界读取待处理数据报，并保留最新请求；满足授权、有效期和写入时机后，通过JAKA末端总线写寄存器。

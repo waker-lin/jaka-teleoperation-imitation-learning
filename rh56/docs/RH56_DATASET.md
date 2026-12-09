@@ -20,6 +20,17 @@ RH56后六维固定顺序为 `index, middle, ring, pinky, thumb_close, thumb_lat
 
 多任务长录制分为独立逻辑轨迹，移除人工复位和任务外静止区间，保留完整接近、抓取、搬运、放置与松手。动作窗口不跨越逻辑轨迹边界；尾部重复最后动作并设置padding mask。
 
+
+对采样槽位 $t_i=t_0+i/f_s$，每个数据源 $m$ 独立选择该时刻已可用的最近记录：
+
+$$
+j_m(i)=\arg\max_j\{\tau_{m,j}\mid\tau_{m,j}\le t_i\},
+\qquad
+\operatorname{age}_{m,i}=t_i-\tau_{m,j_m(i)}.
+$$
+
+来源年龄与对应阈值比较后写入质量标记。双视角图像沿源帧索引读取；实测状态 $s_i$ 与已接受动作 $a_i$ 分别保留，训练窗口 $A_i=[a_i,\ldots,a_{i+K-1}]$ 沿同一逻辑轨迹构造，尾部补齐位置由 padding mask 标识。
+
 ## 固定任务配置
 
 [任务配置](../configs/training/shared/physical_bottle.yaml)固定37条训练／15条验证轨迹及源episode分配，预期训练23,802行、验证9,309行。统计量仅由训练划分计算。数据源和生成目录由该配置管理，实际导出通过validator核对。

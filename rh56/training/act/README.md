@@ -1,5 +1,9 @@
 # ACT：双视角臂手联合策略
 
+![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+
+图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
+
 ## 任务与模型
 
 瓶体从桌面抓起后放置在纸盒平台。策略以当前工作台／腕部RGB和12维实测状态为条件，输出未来60步12维绝对动作；前六维为手臂关节目标，后六维为RH56主动通道目标。

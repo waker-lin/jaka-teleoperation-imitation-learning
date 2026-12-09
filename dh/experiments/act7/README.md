@@ -1,5 +1,9 @@
 # ACT：训练、评估与模型执行
 
+![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+
+图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
+
 本目录按DH的7维状态动作表示组织两轮ACT训练与执行实验。
 
 ## 视觉、状态与动作契约

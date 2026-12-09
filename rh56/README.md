@@ -30,7 +30,7 @@
 
 ## 系统架构
 
-![遥操作、数据与策略学习链路](media/readme/system-architecture.png)
+<p align="center"><img src="media/readme/system-architecture.png" alt="遥操作、数据与策略学习链路"></p>
 
 - **手部重定向**：Quest 21点手骨架经掌局部坐标系与尺度归一化，转换为四指屈曲、拇指屈曲和侧摆六通道目标；结合捏合意图、标定曲线和上一帧解维持连续输出。
 - **臂手协同控制**：手臂通过相对 SE(3) 映射、One Euro 滤波、连续逆运动学与可行性检查生成 `AcceptedArmTarget`；手指通过独立 USB／RS485 工作线程下发，并记录位置、电流、力和状态反馈。
@@ -46,7 +46,7 @@
 
 ### 硬件与接入
 
-<table>
+<table align="center">
   <tr>
     <th width="33%"><a href="docs/RH56_ENGINEERING.md#rh56-hand">RH56 五指灵巧手</a></th>
     <th width="33%"><a href="docs/RH56_ENGINEERING.md#quest-input">Quest 手部输入</a></th>
@@ -124,7 +124,7 @@ scripts/train_physical_bottle_lerobot.sh strong-act
 
 ### ACT 网络与联合动作
 
-![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+<p align="center"><img src="https://tonyzhaozh.github.io/aloha/resources/algo.png" alt="ACT 官方网络结构：CVAE 编码器与动作片段策略"></p>
 
 图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
 
@@ -145,7 +145,7 @@ $$
 
 ### π0.5 / OpenPI LoRA 适配
 
-![π0.5 官方模型与训练流程](https://arxiv.org/html/2504.16054v1/Figure_3.png)
+<p align="center"><img src="https://arxiv.org/html/2504.16054v1/Figure_3.png" alt="π0.5 官方模型与训练流程"></p>
 
 图：π0.5 论文 Figure 3，展示官方预训练、后训练及连续动作专家。[来源：Physical Intelligence, 2025](https://arxiv.org/html/2504.16054v1#S4)。本项目由 `pi05_base` 接入任务示范与 LoRA 适配。
 

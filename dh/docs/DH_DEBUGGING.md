@@ -40,10 +40,11 @@ chunk_size决定单次预测包含多少个动作；推理频率决定多久更�
 
 实现与记录：[历史输入回放结果](../results/act7/deployment/selector_replay.json) · [绝对时间执行器](../experiments/act7/dh-act7-temporal-v4-20261204/act_temporal_executor.py)
 
-| 问题：到盒后持续夹持 | 解决：放置、松爪与撤离 |
-| --- | --- |
-| [![问题：到盒后持续夹持](../media/readme/debugging4x/chunk-release-01-4x.gif)](../media/debugging/four-speed/chunk-release-01-4x.mp4) | [![解决：放置、松爪与撤离](../media/readme/debugging4x/chunk-release-02-4x.gif)](../media/debugging/four-speed/chunk-release-02-4x.mp4) |
-| mlRvZUd0 · [完整视频](../media/debugging/four-speed/chunk-release-01-4x.mp4) | vRrgl5xM · [完整视频](../media/debugging/four-speed/chunk-release-02-4x.mp4) |
+<table align="center">
+  <tr><th align="center">问题：到盒后持续夹持</th><th align="center">解决：放置、松爪与撤离</th></tr>
+  <tr><td align="center"><a href="../media/debugging/four-speed/chunk-release-01-4x.mp4"><img src="../media/readme/debugging4x/chunk-release-01-4x.gif" alt="问题：到盒后持续夹持"></a></td><td align="center"><a href="../media/debugging/four-speed/chunk-release-02-4x.mp4"><img src="../media/readme/debugging4x/chunk-release-02-4x.gif" alt="解决：放置、松爪与撤离"></a></td></tr>
+  <tr><td align="center">mlRvZUd0 · <a href="../media/debugging/four-speed/chunk-release-01-4x.mp4">完整视频</a></td><td align="center">vRrgl5xM · <a href="../media/debugging/four-speed/chunk-release-02-4x.mp4">完整视频</a></td></tr>
+</table>
 
 ## 2. Temporal Ensembling：轨迹冲突与运动方向抵消
 
@@ -63,10 +64,11 @@ chunk_size决定单次预测包含多少个动作；推理频率决定多久更�
 
 standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者均保留模型chunk_size=60。0.731 mm是历史输入回放相对示范目标的均值差，配对描述性区间为[−1.983,+0.399] mm。chunk_commit另通过6项边界测试、native假后端正常／过期停止测试及5轮旧日志回放；现有vRrgl5xM视频对应temporal/standard。
 
-| 问题：目标附近反复微调 | 解决：连续推进与抓取搬运 |
-| --- | --- |
-| [![问题：目标附近反复微调](../media/readme/debugging4x/temporal-hovering-01-4x.gif)](../media/debugging/four-speed/temporal-hovering-01-4x.mp4) | [![解决：连续推进与抓取搬运](../media/readme/debugging4x/temporal-hovering-02-4x.gif)](../media/debugging/four-speed/temporal-hovering-02-4x.mp4) |
-| pZ7l6WAK · [完整视频](../media/debugging/four-speed/temporal-hovering-01-4x.mp4) | OI6c5B0G · [完整视频](../media/debugging/four-speed/temporal-hovering-02-4x.mp4) |
+<table align="center">
+  <tr><th align="center">问题：目标附近反复微调</th><th align="center">解决：连续推进与抓取搬运</th></tr>
+  <tr><td align="center"><a href="../media/debugging/four-speed/temporal-hovering-01-4x.mp4"><img src="../media/readme/debugging4x/temporal-hovering-01-4x.gif" alt="问题：目标附近反复微调"></a></td><td align="center"><a href="../media/debugging/four-speed/temporal-hovering-02-4x.mp4"><img src="../media/readme/debugging4x/temporal-hovering-02-4x.gif" alt="解决：连续推进与抓取搬运"></a></td></tr>
+  <tr><td align="center">pZ7l6WAK · <a href="../media/debugging/four-speed/temporal-hovering-01-4x.mp4">完整视频</a></td><td align="center">OI6c5B0G · <a href="../media/debugging/four-speed/temporal-hovering-02-4x.mp4">完整视频</a></td></tr>
+</table>
 
 ## 3. DH动作接口：离散解码、有效域投影与状态交接
 
@@ -82,10 +84,11 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
 
 有效域投影处理回归数值边界，二值解码处理训练标签到执行器协议的语义转换，两者职责不同。1000→0→1000是底层开—合—开命令验证；原始预测、实际选择动作和报文目标分别留存，便于核对每层转换。
 
-| 问题：夹爪保持原目标 | 解决：释放物体并撤离 |
-| --- | --- |
-| [![问题：夹爪保持原目标](../media/readme/debugging4x/dh-wire-command-01-4x.gif)](../media/debugging/four-speed/dh-wire-command-01-4x.mp4) | [![解决：释放物体并撤离](../media/readme/debugging4x/dh-wire-command-02-4x.gif)](../media/debugging/four-speed/dh-wire-command-02-4x.mp4) |
-| 5nM7KF0C · [完整视频](../media/debugging/four-speed/dh-wire-command-01-4x.mp4) | GQ68qSVx · [完整视频](../media/debugging/four-speed/dh-wire-command-02-4x.mp4) |
+<table align="center">
+  <tr><th align="center">问题：夹爪保持原目标</th><th align="center">解决：释放物体并撤离</th></tr>
+  <tr><td align="center"><a href="../media/debugging/four-speed/dh-wire-command-01-4x.mp4"><img src="../media/readme/debugging4x/dh-wire-command-01-4x.gif" alt="问题：夹爪保持原目标"></a></td><td align="center"><a href="../media/debugging/four-speed/dh-wire-command-02-4x.mp4"><img src="../media/readme/debugging4x/dh-wire-command-02-4x.gif" alt="解决：释放物体并撤离"></a></td></tr>
+  <tr><td align="center">5nM7KF0C · <a href="../media/debugging/four-speed/dh-wire-command-01-4x.mp4">完整视频</a></td><td align="center">GQ68qSVx · <a href="../media/debugging/four-speed/dh-wire-command-02-4x.mp4">完整视频</a></td></tr>
+</table>
 
 ## 4. 双视角条件策略：抓取区域可观测性与空间对位
 
@@ -101,10 +104,11 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
 
 相机输入消融用于检查两路视觉是否影响策略输出；TCP评估用于比较预测目标与示范目标。两者与物体在两指之间的实际对位分别考察。1000步加权候选的抓取附近均值误差由21.110降至20.646 mm，但P95由39.86增至44.27 mm，闭合方向与尾部误差共同影响权重选择，因此保留原50k用于后续执行。
 
-| 问题：接近与闭合时发生偏移 | 解决：抓取、放置与撤离 |
-| --- | --- |
-| [![问题：接近与闭合时发生偏移](../media/readme/debugging4x/grasp-precision-01-4x.gif)](../media/debugging/four-speed/grasp-precision-01-4x.mp4) | [![解决：抓取、放置与撤离](../media/readme/debugging4x/grasp-precision-02-4x.gif)](../media/debugging/four-speed/grasp-precision-02-4x.mp4) |
-| GlVC1vnZ · [完整视频](../media/debugging/four-speed/grasp-precision-01-4x.mp4) | nYOLFP4a · [完整视频](../media/debugging/four-speed/grasp-precision-02-4x.mp4) |
+<table align="center">
+  <tr><th align="center">问题：接近与闭合时发生偏移</th><th align="center">解决：抓取、放置与撤离</th></tr>
+  <tr><td align="center"><a href="../media/debugging/four-speed/grasp-precision-01-4x.mp4"><img src="../media/readme/debugging4x/grasp-precision-01-4x.gif" alt="问题：接近与闭合时发生偏移"></a></td><td align="center"><a href="../media/debugging/four-speed/grasp-precision-02-4x.mp4"><img src="../media/readme/debugging4x/grasp-precision-02-4x.gif" alt="解决：抓取、放置与撤离"></a></td></tr>
+  <tr><td align="center">GlVC1vnZ · <a href="../media/debugging/four-speed/grasp-precision-01-4x.mp4">完整视频</a></td><td align="center">nYOLFP4a · <a href="../media/debugging/four-speed/grasp-precision-02-4x.mp4">完整视频</a></td></tr>
+</table>
 
 ## 5. 闭环推理时效：观测新鲜度与控制截止期
 
@@ -122,7 +126,8 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
 
 [正常执行时序记录](../media/debugging/act7-posttraining-summary-20261204/vRrgl5xM/act_dh.native_metrics.json)
 
-| 问题：观测过期停止片段 | 解决：连续放置、松爪与撤离 |
-| --- | --- |
-| [![问题：观测过期停止片段](../media/readme/debugging4x/trial-interruption-01-4x.gif)](../media/debugging/four-speed/trial-interruption-01-4x.mp4) | [![解决：连续放置、松爪与撤离](../media/readme/debugging4x/trial-interruption-resolved-4x.gif)](../media/debugging/four-speed/trial-interruption-resolved-4x.mp4) |
-| tg9Fum1F · [完整视频](../media/debugging/four-speed/trial-interruption-01-4x.mp4) | vRrgl5xM · [完整视频](../media/debugging/four-speed/trial-interruption-resolved-4x.mp4) |
+<table align="center">
+  <tr><th align="center">问题：观测过期停止片段</th><th align="center">解决：连续放置、松爪与撤离</th></tr>
+  <tr><td align="center"><a href="../media/debugging/four-speed/trial-interruption-01-4x.mp4"><img src="../media/readme/debugging4x/trial-interruption-01-4x.gif" alt="问题：观测过期停止片段"></a></td><td align="center"><a href="../media/debugging/four-speed/trial-interruption-resolved-4x.mp4"><img src="../media/readme/debugging4x/trial-interruption-resolved-4x.gif" alt="解决：连续放置、松爪与撤离"></a></td></tr>
+  <tr><td align="center">tg9Fum1F · <a href="../media/debugging/four-speed/trial-interruption-01-4x.mp4">完整视频</a></td><td align="center">vRrgl5xM · <a href="../media/debugging/four-speed/trial-interruption-resolved-4x.mp4">完整视频</a></td></tr>
+</table>

@@ -16,7 +16,7 @@ Quest / Meta IHand
 
 Unity 组件通过 `GetComponent<IHand>()` 订阅 `WhenHandUpdated`，在 `IsTrackedDataValid` 时读取 `GetRootPose()` 与 `GetJointPosesFromWrist()`。当前 Unity 工程启用 `ISDK_OPENXR_HAND`，关节索引采用 OpenXR 26 点布局：掌心为 0，腕为 1，小指尖为 25。发送器选择腕、拇指四点，以及其他四指各四点，按下面的固定顺序组成 21 点骨架。
 
-![OpenXR 官方 26 关节点与关节局部坐标约定](https://raw.githubusercontent.com/KhronosGroup/OpenXR-Docs/main/specification/sources/images/ext_hand_tracking_joint_convention.png)
+<p align="center"><img src="https://raw.githubusercontent.com/KhronosGroup/OpenXR-Docs/main/specification/sources/images/ext_hand_tracking_joint_convention.png" alt="OpenXR 官方 26 关节点与关节局部坐标约定"></p>
 
 图：[Khronos OpenXR 官方关节约定](https://registry.khronos.org/OpenXR/specs/1.1-khr/html/xrspec.html#convention-of-hand-joints)，© The Khronos Group，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。图中保留 SDK 原始 26 点编号；下表给出本项目发送的 21 点索引与 SDK 索引之间的对应关系。
 

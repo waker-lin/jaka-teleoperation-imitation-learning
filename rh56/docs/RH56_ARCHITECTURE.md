@@ -1,6 +1,6 @@
 # RH56 系统架构
 
-![系统数据流](../media/readme/system-architecture.png)
+<p align="center"><img src="../media/readme/system-architecture.png" alt="系统数据流"></p>
 
 ## 输入与目标生成
 
@@ -76,7 +76,7 @@ RH56由独立PC直连串口工作线程控制。规范通道顺序、协议寄�
 
 ## 数据与策略
 
-![ACT 官方网络结构：CVAE 编码器与动作片段策略](https://tonyzhaozh.github.io/aloha/resources/algo.png)
+<p align="center"><img src="https://tonyzhaozh.github.io/aloha/resources/algo.png" alt="ACT 官方网络结构：CVAE 编码器与动作片段策略"></p>
 
 图：ACT 官方项目页的原始网络图，左侧为训练时的 CVAE 编码器，右侧为条件动作策略。[来源：Zhao et al., RSS 2023](https://tonyzhaozh.github.io/aloha/)。
 

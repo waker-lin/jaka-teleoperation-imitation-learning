@@ -53,3 +53,13 @@ python runner.py evaluate
 ```
 
 `data-smoke` 核对补齐后的 `[batch,32]` 状态、`[batch,16,32]` 动作和视觉 mask。`checkpoint-smoke` 先进行两步训练，再恢复继续到四步。正式训练自动检测已保存步骤并恢复；离线评估对十条留出轨迹各抽取八个观测，记录第一步预测的关节 MAE（rad）和 DH 归一化 MAE。
+
+## 固定上游源码
+
+从总仓库根目录初始化对应的 OpenPI 提交：
+
+```bash
+git submodule update --init dh/third_party/openpi
+```
+
+配套训练环境使用该固定版本的 OpenPI；数据变换和任务配置由本目录维护。

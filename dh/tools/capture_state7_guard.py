@@ -5,10 +5,22 @@ import argparse
 import hashlib
 import importlib
 import json
+import os
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKER_SHA256 = "1d44323061b05fd4a90aa197ae1acf6ea90b060bd64a238bc6eb9aaed8406ec7"
+DEFAULT_SELECTION = Path.home() / ".cache/embodied-hand-lab/health-repair-20261127-selected.json"
+
+
+def manifest_path(root, value=None):
+    path = Path(value or os.environ.get("JAKA_CAPTURE_MANIFEST") or "tools/capture_state7_baseline.json")
+    return (path if path.is_absolute() else Path(root) / path).resolve()
+
+
+def selection_path(root, value=None):
+    path = Path(value or os.environ.get("JAKA_CAPTURE_WORKER_SELECTION") or DEFAULT_SELECTION)
+    return (path if path.is_absolute() else Path(root) / path).resolve()
 
 
 def digest(path):
@@ -32,7 +44,8 @@ def verify_baseline(root, manifest):
     return len(manifest["files"])
 
 
-def verify_worker(path, expected=WORKER_SHA256):
+def verify_worker(path, expected):
+    path = Path(path)
     if not path.is_file():
         raise ValueError(f"missing selected worker: {path}")
     actual = digest(path)
@@ -40,21 +53,50 @@ def verify_worker(path, expected=WORKER_SHA256):
         raise ValueError(f"selected worker SHA256 mismatch: {actual}")
     if b"JAKA_DH_FEEDBACK_CACHE" not in path.read_bytes():
         raise ValueError("selected worker lacks DH feedback cache support")
+    if b"controller_health_monitor_async" not in path.read_bytes():
+        raise ValueError("selected worker lacks asynchronous controller health support")
     return actual
+
+
+def verify_selected_worker(root, manifest_file, selected_file):
+    root = Path(root).resolve()
+    manifest_file = Path(manifest_file).resolve()
+    count = verify_baseline(root, json.loads(manifest_file.read_text(encoding="utf-8")))
+    selected = json.loads(Path(selected_file).read_text(encoding="utf-8"))
+    if Path(selected["project"]).resolve() != root:
+        raise ValueError("selected worker belongs to another project checkout")
+    if selected.get("offline_health_tests_passed") is not True:
+        raise ValueError("selected worker has no successful offline health validation")
+    if selected.get("source_manifest_sha256") != digest(manifest_file):
+        raise ValueError("selected worker source manifest SHA256 mismatch; register this checkout again")
+    worker = Path(selected["worker"]).resolve()
+    worker_sha256 = verify_worker(worker, selected["worker_sha256"])
+    return worker, worker_sha256, count
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--offline", action="store_true", help="verify source only; never contact devices")
+    parser.add_argument("--manifest", type=Path, help="source manifest; defaults to JAKA_CAPTURE_MANIFEST or this checkout")
+    parser.add_argument("--worker-selection", type=Path, help="registration file; defaults to JAKA_CAPTURE_WORKER_SELECTION or the standard cache")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true", help="verify source only; never contact devices")
+    mode.add_argument("--print-worker", action="store_true", help="validate registration and print only the worker path to stdout")
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    manifest = json.loads((root / "tools/capture_state7_baseline.json").read_text(encoding="utf-8"))
-    count = verify_baseline(root, manifest)
-    print(f"CAPTURE_BASELINE_UNCHANGED=PASS FILES={count}")
-    if not args.offline:
-        worker = Path.home() / ".cache/embodied-hand-lab/state7-native-cache-20261126/jaka_servo_worker"
-        print("SELECTED_WORKER_SHA256=" + verify_worker(worker))
+    manifest_file = manifest_path(root, args.manifest)
+    if args.offline:
+        count = verify_baseline(root, json.loads(manifest_file.read_text(encoding="utf-8")))
+        print(f"CAPTURE_BASELINE_UNCHANGED=PASS FILES={count}")
+        return 0
+    worker, worker_sha256, count = verify_selected_worker(
+        root, manifest_file, selection_path(root, args.worker_selection))
+    print(f"CAPTURE_BASELINE_UNCHANGED=PASS FILES={count}",
+          file=sys.stderr if args.print_worker else sys.stdout)
+    if args.print_worker:
+        print(worker)
+    else:
+        print("SELECTED_WORKER_SHA256=" + worker_sha256)
         for name in ("numpy", "yaml", "cv2", "h5py", "pyarrow", "mujoco", "pyrealsense2"):
             importlib.import_module(name)
         print("STATE7_CAPTURE_PREFLIGHT=PASS")

@@ -1,1 +1,4 @@
-__path__.append('/home/user01/projects/jaka-edg8ms-capture-validated-20261126/src/episode_dataset')
+from pathlib import Path
+import os
+_root=Path(os.environ.get("JAKA_PROJECT_ROOT",Path(__file__).resolve().parents[5])).resolve()
+__path__.append(str(_root/"src/episode_dataset"))

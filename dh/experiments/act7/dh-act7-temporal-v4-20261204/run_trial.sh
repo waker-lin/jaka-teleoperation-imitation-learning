@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BASE="$HOME/data/jaka_trial_20261201/act7_train"
-PY="$HOME/.venvs/embodied-hand-lab/bin/python"
+ROOT="${JAKA_PROJECT_ROOT:-$(cd "$HERE/../../.." && pwd)}"
+export JAKA_PROJECT_ROOT="$ROOT"
+BASE="${ACT7_BASE:-$ROOT/outputs/act7}"
+PY="${PYTHON:-python3}"
+RUNTIME_DEPS="${ACT7_RUNTIME_DEPS:-$BASE/runtime_deps}"
+TORCH_CACHE="${ACT7_TORCH_HOME:-$BASE/torch_home}"
+mkdir -p "$BASE"
 MODEL="${1:-second}"
 export ACT7_TEMPORAL_PROFILE="${ACT7_TEMPORAL_PROFILE:-standard}"
 export ACT7_EXECUTION_MODE="${ACT7_EXECUTION_MODE:-temporal}"
@@ -17,9 +22,11 @@ case "$MODEL" in
  second) TRAIN=clean58_run_20261130_042515_28143; STEP=050000;;
  *) echo 'Usage: bash run_trial.sh first|second'; exit 2;;
 esac
+TRAIN="${ACT7_TRAIN_RUN:-$TRAIN}"
+STEP="$("$PY" -c 'import sys; print(f"{int(sys.argv[1]):06d}")' "${ACT7_CHECKPOINT_STEP:-$STEP}")"
 test -f "$BASE/$TRAIN/step_$STEP/policy/config.json"
 test -f "$BASE/$TRAIN/normalization_train_only.json"
-cd "$HOME/projects/jaka-edg8ms-capture-validated-20261126"
+cd "$ROOT"
 "$PY" "$HERE/test_dh_act_boundary.py"
 "$PY" "$HERE/test_temporal_policy.py"
 "$PY" "$HERE/test_profiles.py"
@@ -36,13 +43,14 @@ read -r
 RUN="$(mktemp -d "$BASE/shadow-live-XXXXXXXX")"
 export ACT7_SHADOW_DIR="$RUN"
 NAME="act7-v4-$(basename "$RUN")"
-IMAGE='jaka-lerobot-dev:snapshot-before-raw-mount'
-[[ "$(sudo docker image inspect "$IMAGE" --format '{{.Id}}')" == 'sha256:150b3af40810b763ce54ecdf8ff927dde3a36b00f5946feb9617ae823f5e8f1e' ]]
+IMAGE="${ACT7_IMAGE:-jaka-lerobot-dev:snapshot-before-raw-mount}"
+EXPECTED="${ACT7_IMAGE_SHA256:-sha256:150b3af40810b763ce54ecdf8ff927dde3a36b00f5946feb9617ae823f5e8f1e}"
+[[ "$(sudo docker image inspect "$IMAGE" --format '{{.Id}}')" == "$EXPECTED" ]] || { echo 'Pinned image mismatch'; exit 1; }
 cleanup(){ touch "$RUN/stop"; sudo docker stop -t 10 "$NAME" >/dev/null 2>&1 || true; printf 'SHADOW_OUTPUT=%s\n' "$RUN"; }
 trap cleanup EXIT
 sudo docker run -d --rm --name "$NAME" --runtime=nvidia --network none --shm-size=1g --user "$(id -u):$(id -g)" \
- -e HOME=/tmp -e USER=user01 -e LOGNAME=user01 -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/runtime_deps -e TORCH_HOME=/cache/torch \
- -v "$BASE:/out:ro" -v "$BASE/runtime_deps:/runtime_deps:ro" -v "$BASE/torch_home:/cache/torch:ro" \
+ -e HOME=/tmp -e USER="$(id -un)" -e LOGNAME="$(id -un)" -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/runtime_deps -e TORCH_HOME=/cache/torch \
+ -v "$BASE:/out:ro" -v "$RUNTIME_DEPS:/runtime_deps:ro" -v "$TORCH_CACHE:/cache/torch:ro" \
  -v "$HERE:/shadow:ro" -v "$RUN:$RUN:rw" --entrypoint python "$IMAGE" /shadow/shadow_model.py --input "$RUN" \
  --checkpoint "/out/$TRAIN/step_$STEP/policy" --normalization "/out/$TRAIN/normalization_train_only.json" >/dev/null
 READY=0

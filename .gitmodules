@@ -5,3 +5,7 @@
 [submodule "rh56/third_party/openpi"]
 	path = rh56/third_party/openpi
 	url = https://github.com/Physical-Intelligence/openpi.git
+
+[submodule "dh/third_party/openpi"]
+	path = dh/third_party/openpi
+	url = https://github.com/Physical-Intelligence/openpi.git

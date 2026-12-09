@@ -4,18 +4,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PY="${PYTHON:-$HOME/.venvs/embodied-hand-lab/bin/python}"
 cd "$ROOT"
 "$PY" tools/capture_state7_guard.py --offline
-NATIVE="$("$PY" - "$ROOT" <<'PY'
-import hashlib,json,sys
-from pathlib import Path
-doc=json.loads((Path.home()/'.cache/embodied-hand-lab/health-repair-20261127-selected.json').read_text())
-assert doc['offline_health_tests_passed'] is True
-assert Path(doc['project']).resolve()==Path(sys.argv[1]).resolve()
-worker=Path(doc['worker']); data=worker.read_bytes()
-assert hashlib.sha256(data).hexdigest()==doc['worker_sha256']
-assert b'controller_health_monitor_async' in data and b'JAKA_DH_FEEDBACK_CACHE' in data
-print(worker)
-PY
-)"
+NATIVE="$("$PY" tools/capture_state7_guard.py --root "$ROOT" --print-worker)"
 RT_LIMIT="$(ulimit -r)"
 if [[ "$RT_LIMIT" != unlimited ]] && (( RT_LIMIT < 10 )); then
   printf 'Run first: sudo prlimit --pid "$$" --rtprio=10:10\n' >&2

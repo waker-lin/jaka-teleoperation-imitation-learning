@@ -1,21 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT='/home/user01/projects/jaka-edg8ms-capture-validated-20261126'
-PY="${PYTHON:-$HOME/.venvs/embodied-hand-lab/bin/python}"
+ROOT="${JAKA_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
+PY="${PYTHON:-python3}"
 cd "$ROOT"
 "$PY" tools/capture_state7_guard.py --offline
-NATIVE="$("$PY" - "$ROOT" <<'PY'
-import hashlib,json,sys
-from pathlib import Path
-doc=json.loads((Path.home()/'.cache/embodied-hand-lab/health-repair-20261127-selected.json').read_text())
-assert doc['offline_health_tests_passed'] is True
-assert Path(doc['project']).resolve()==Path(sys.argv[1]).resolve()
-worker=Path(doc['worker']); data=worker.read_bytes()
-assert hashlib.sha256(data).hexdigest()==doc['worker_sha256']
-assert b'controller_health_monitor_async' in data and b'JAKA_DH_FEEDBACK_CACHE' in data
-print(worker)
-PY
-)"
+NATIVE="$("$PY" tools/capture_state7_guard.py --root "$ROOT" --print-worker)"
 RT_LIMIT="$(ulimit -r)"
 if [[ "$RT_LIMIT" != unlimited ]] && (( RT_LIMIT < 10 )); then
   printf 'Run first: sudo prlimit --pid "$$" --rtprio=10:10\n' >&2
@@ -41,7 +30,7 @@ exec env -u JAKA_DH_FEEDBACK_CACHE -u JAKA_DH_TARGET_SOCKET -u JAKA_DH_MANUAL_ST
   LD_PRELOAD="$ROOT/edg-mode-compat/compat.so" \
   JAKA_EDG_COMPAT_IP=192.168.71.50 JAKA_EDG_COMPAT_CLIENT_IP=192.168.71.19 \
   PYTHONUNBUFFERED=1 PYTHONPATH=src \
-  "$PY" '/home/user01/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/capture_model.py' \
+  "$PY" "$(dirname "${BASH_SOURCE[0]}")/capture_model.py" \
     --runtime-config configs/data_collection/xrobo_dh8_capture_verified.yaml \
     --xrobo-sdk "$SDK" --native-worker "$NATIVE" --dh-feedback-source native-cache \
     --duration-sec "${JAKA_DURATION_SEC:-60}" \

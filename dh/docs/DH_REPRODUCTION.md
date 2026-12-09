@@ -64,3 +64,22 @@ PYTHON=/path/to/python bash scripts/collect_easy_ready.sh
 ## DH7 π0.5 微调
 
 实际 DH 七维接口位于 [training/pi05_dh](../training/pi05_dh/)，提供 HDF5 转换、双 RGB 与 state7/action7 适配、归一化、加载检查、LoRA 训练和留出轨迹评估。环境、基础权重和数据目录按该目录 README 配置。
+
+### 新检出的工作器注册
+
+在目标 Linux 完成 SDK 安装后，从 `dh/` 目录执行：
+
+```bash
+python tools/capture_state7_guard.py --offline
+bash BUILD_STATE7_NATIVE.sh "$PWD"
+cc -shared -fPIC -Wall -Wextra -Werror edg-mode-compat/compat.c -ldl -o edg-mode-compat/compat.so
+python tools/register_dh_capture_worker.py --worker build/state7_native_cache/jaka_servo_worker
+```
+
+注册器实际运行五项 fake-backend 健康测试，通过后将源码版本、检出路径与二进制摘要绑定。之后以同一用户运行采集；`JAKA_CAPTURE_WORKER_SELECTION` 可指定选择记录位置。
+
+### ACT 路径配置
+
+训练与 V4 启动器默认从当前 DH 检出定位源码。`JAKA_PROJECT_ROOT`、`PYTHON`、`ACT7_BASE`、`JAKA_DATASET_ROOT` 分别覆盖工程、解释器、训练输出和数据目录。镜像与固定摘要通过 `ACT7_IMAGE`、`ACT7_IMAGE_SHA256` 显式配置，摘要检查继续保留。
+
+V4 用 `ACT7_TRAIN_RUN`、`ACT7_CHECKPOINT_STEP` 指定训练目录和检查点步骤；同级保留 `normalization_train_only.json`。实际选项与默认值见启动脚本。

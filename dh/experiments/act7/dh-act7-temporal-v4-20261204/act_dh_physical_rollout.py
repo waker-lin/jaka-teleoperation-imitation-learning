@@ -1,7 +1,7 @@
 """Bounded DH7 ACT executor using upstream EDG lifecycle and native protections."""
 import argparse,json,os,signal,socket,sys,tempfile,time
 from pathlib import Path
-ROOT=Path.home()/'projects/jaka-edg8ms-capture-validated-20261126'
+ROOT=Path(os.environ.get('JAKA_PROJECT_ROOT',Path(__file__).resolve().parents[3])).resolve()
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'tools')]
 from act_physical_rollout import _runtime_values,_native_arguments
 from quest_jaka_hardware import _wait_status,_require_realtime_priority_limit,_configure_cpu_isolation,_validate_control_cpu

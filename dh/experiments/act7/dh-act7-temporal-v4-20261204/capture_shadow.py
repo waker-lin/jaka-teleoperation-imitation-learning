@@ -16,11 +16,11 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/user01/projects/jaka-edg8ms-capture-validated-20261126')
+ROOT = Path(os.environ.get("JAKA_PROJECT_ROOT", Path(__file__).resolve().parents[3])).resolve()
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, '/home/user01/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204/overlay')
-sys.path.insert(0, '/home/user01/data/jaka_trial_20261201/act7_train/dh-act7-temporal-v4-20261204')
+sys.path.insert(0, str(Path(__file__).resolve().parent / "overlay"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_dataset.dh_collection import (
     camera_recorder, native_time, save_json, synchronize_episode,
 )

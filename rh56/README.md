@@ -13,7 +13,9 @@
 
 **接近 → 多指包络 → 提起搬运 → 平台放置 → 松手撤离**。以下为 ACT 模型自主执行的抓取、放置与臂手协同片段，均以 **4倍速** 展示。
 
-<table>
+<div align="center">
+
+<table align="center">
   <tr>
     <td width="33%" align="center"><a href="media/demos/bottle-transfer-a-4x.mp4"><img src="media/demos/bottle-transfer-a-4x.gif" height="240" alt="ACT自主接近与包络抓取，4倍速"></a></td>
     <td width="33%" align="center"><a href="media/demos/bottle-transfer-b-4x.mp4"><img src="media/demos/bottle-transfer-b-4x.gif" height="240" alt="ACT自主提起与平台放置，4倍速"></a></td>
@@ -21,6 +23,8 @@
   </tr>
   <tr><td align="center">包络抓取</td><td align="center">平台放置</td><td align="center">臂手协同</td></tr>
 </table>
+
+</div>
 
 [打开自动播放演示页](https://waker-lin.github.io/jaka-teleop/rh56/) · [片段与原视频时间映射](media/demos/clips.json)
 

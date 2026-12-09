@@ -46,7 +46,7 @@ Right landmarks | f = 123 | t = ...:, x0, y0, z0, ..., x20, y20, z20
 
 `GetRootPose()` 给出 Unity 世界中的腕部位姿；`GetJointPosesFromWrist()` 给出以腕为原点和朝向的关节坐标。SDK 的腕局部空间采用统一手尺度；本发送器保持该空间的坐标，几何特征通过掌部长度或角度归一化。个体世界尺寸的恢复对应 SDK 的 `IHand.Scale`。
 
-Unity 的左手坐标约定转换为项目的 OpenXR 风格右手约定。设 $S=\operatorname{diag}(1,1,-1)$，则：
+Unity 的左手坐标约定转换为项目的 OpenXR 风格右手约定。设 $S=\mathrm{diag}(1,1,-1)$，则：
 
 $$
 p'=Sp=(x,y,-z)^T,\qquad R'=SRS.
@@ -80,7 +80,19 @@ e_f=\frac{v-(v^Te_a)e_a}{\|v-(v^Te_a)e_a\|},\qquad
 e_n=\frac{e_a\times e_f}{\|e_a\times e_f\|}.
 $$
 
-实现最后以 $e_f=\operatorname{normalize}(e_n\times e_a)$ 再正交化一次。$W$ 是用于拇指对掌的掌宽；捏合距离另用 $L=\max(\|p_9-p_0\|,10^{-6})$ 归一化。两种尺度分别对应横向对掌和指尖接近关系。
+实现最后再由法向与横向恢复单位前向，完成正交化：
+
+$$
+e_f=\frac{e_n\times e_a}{\|e_n\times e_a\|}.
+$$
+
+$W$ 是用于拇指对掌的掌宽。捏合距离使用腕至中指根部的长度：
+
+$$
+L=\max\!\left(\|p_9-p_0\|,10^{-6}\right).
+$$
+
+两种尺度分别用于横向对掌与指尖接近关系。
 
 源码：[掌局部坐标](../quest_jaka_sim/hand_retarget.py#L998)
 

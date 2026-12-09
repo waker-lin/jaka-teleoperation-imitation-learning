@@ -25,7 +25,7 @@ clean58数据集包含58段抓取放置示范、44,223个样本，按episode划�
 $$
 j_m(i)=\arg\max_j\{\tau_{m,j}\mid\tau_{m,j}\le t_i\},
 \qquad
-\operatorname{age}_{m,i}=t_i-\tau_{m,j_m(i)}.
+\mathrm{age}_{m,i}=t_i-\tau_{m,j_m(i)}.
 $$
 
 来源年龄与对应阈值比较后写入质量标记。双视角图像沿源帧索引读取；实测状态 $s_i$ 与已接受动作 $a_i$ 分别保留，训练窗口 $A_i=[a_i,\ldots,a_{i+K-1}]$ 沿同一逻辑轨迹构造，尾部补齐位置由 padding mask 标识。

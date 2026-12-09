@@ -48,7 +48,7 @@ $$
 位置增量先进入接管时锁存的水平坐标系，再映射到机器人基坐标系；工具局部旋转按固定坐标对应关系变换：
 
 $$
-p^B_E=p^B_{E_0}+C_p\,\operatorname{diag}(s)\,R^L_{H_0}\Delta p,
+p^B_E=p^B_{E_0}+C_p\,\mathrm{diag}(s)\,R^L_{H_0}\Delta p,
 \qquad
 R^B_E=R^B_{E_0}\,C_R\Delta R C_R^\top.
 $$
@@ -124,6 +124,6 @@ u_k=\frac{\sum_{q\in\mathcal C_k}w_q\,\hat A^{(q)}_{k-k_q}}
 {\sum_{q\in\mathcal C_k}w_q}.
 $$
 
-实现按查询从旧到新排列，$w_q=\exp(-\kappa\,\operatorname{ordinal}(q))$；正系数时较早候选权重更大。时间对齐先确定各片段对当前 tick 的对应位置，融合随后组合这些候选。关节重采样与末端驱动在后续设备层运行。
+实现按查询从旧到新排列，$w_q=\exp(-\kappa\,\mathrm{ordinal}(q))$；正系数时较早候选权重更大。时间对齐先确定各片段对当前 tick 的对应位置，融合随后组合这些候选。关节重采样与末端驱动在后续设备层运行。
 
 完整文件对应关系见[源码导航](RH56_SOURCE_MAP.md)。

@@ -15,7 +15,7 @@ index, middle, ring, pinky, thumb_close, thumb_lateral
 
 接触停止使用新鲜力反馈和角度进展：限定单次力样本允许的闭合预算，在闭合后检测到力增量与目标／实测间隙条件时临时保持，再结合位置进展和连续样本确认锁定；重新张开解除接触状态。具体参数见[手部配置](../configs/hand/rh56_pc_direct_teleop.yaml)。
 
-[驱动源码文件夹](../src/rh56_driver/) · [重定向与标定文件夹](../src/quest_jaka_sim/)
+[驱动源码、拇指标定曲线与实机时序统计](../src/rh56_driver/) · [重定向与标定文件夹](../src/quest_jaka_sim/)
 
 <a id="quest-input"></a>
 ## Quest 手部与控制器输入

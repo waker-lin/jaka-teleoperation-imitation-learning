@@ -34,6 +34,19 @@ $$
 
 在当前模型中，四指远端关节随相应主动关节耦合，拇指 PIP／DIP 由标定多项式关联到拇指屈曲通道。模型层负责弧度行程与被动关节展开，驱动层负责六通道寄存器通信。
 
+<p align="center"><img src="../../media/technical/rh56-thumb-coupling.png" width="560" alt="标定表给出的拇指主动屈曲与被动关节位移关系"></p>
+
+图中曲线由[1,001 行厂商表的标定摘要](../../assets/rh56_thumb_table_calibration.json)计算，横轴为主动屈曲相对角，纵轴为耦合关节相对位移。PIP、DIP 沿不同的非线性曲线变化，模型按标定多项式展开：
+
+$$
+q_{\mathrm{PIP}}=0.9093q+0.3869184q^2-0.1119109q^3,
+\qquad
+q_{\mathrm{DIP}}=1.33911q-0.6236015q^2-0.0274541q^3.
+$$
+
+公式中的角度采用弧度，图中转换为度数。这是模型关节展开关系；串口仍发送六个主动通道目标。
+
+
 <p align="center"><a href="../../assets/rh56_thumb_table_calibration.json"><img src="../../media/technical/thumb-coupling.svg" width="600" alt="项目拇指耦合曲线：主动屈曲输入 0 至 40 度分别展开为 PIP 与 DIP 相对关节角"></a></p>
 
 图：项目拇指标定多项式对应的关节耦合关系。横轴为主动屈曲输入，纵轴为 PIP／DIP 的相对关节角；图中以度表示，计算使用弧度。输入达到 40° 时，两路相对角分别约为 45.0° 和 35.6°。
@@ -219,6 +232,22 @@ $$
 部署时 ACT 预测绝对手部目标，仍由本驱动完成通道转换、调度和反馈处理。命令记录保留原始请求、接触处理后目标、单步约束后目标和实际串口写入结果，可逐层核对策略请求与设备执行。
 
 实现：[驱动记录与 command_trace](pc_direct_control.py) · [源反馈与采样时间](pc_direct_worker.py) · [数据语义与对齐](../../docs/RH56_DATASET.md) · [ACT 训练与部署](../../training/act/README.md)
+
+## 8. 实机调度记录
+
+<p align="center"><img src="../../media/technical/rh56-control-latency.png" width="760" alt="RH56 独立手部实机验证：命令年龄和串口写入延迟分位数"></p>
+
+
+Quest→RH56 的 60 秒独立手部验证使用 `fast40` 调度，保存 1,377 条手部遥测记录。命令调度周期为 25 ms；最新目标邮箱合并中间目标，并抑制完全重复的串口写入，因此调度频率与实际写入频率分别统计。
+
+| 指标 | P50 | P95 | P99 | 最大值 |
+| --- | ---: | ---: | ---: | ---: |
+| 命令年龄（ms） | 13.715 | 26.187 | 28.480 | 29.961 |
+| 串口写入延迟（ms） | 5.550 | 6.562 | 6.990 | 8.025 |
+
+上述分位数来自报告的 `rh56_diagnostics.control` 统计窗口。报告记录实际串口写入率 15.928 Hz、完整反馈记录率 14.991 Hz；反馈读取和命令写入共享串口预算。分析时结合请求目标变化、去重次数和反馈事务，而非仅将实际写入率与 40 Hz 配置值比较。
+
+证据：`quest_rh56_thumb_anchor_v2_validation_20260803.summary.json`，字段 `mode=quest-teleop`、`hardware_validation=operator_executed`。该轮 `jaka_sessions=0`，对应独立手部链路；原始记录保存在 RH 历史资料归档中；仓库保留[绘图所用统计摘录](../../media/technical/rh56-control-measurements.json)，便于对照图中数值。
 
 ## 源码导航
 

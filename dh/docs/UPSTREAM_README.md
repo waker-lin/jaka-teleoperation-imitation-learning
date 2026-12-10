@@ -30,7 +30,7 @@ IK. Native joint teleoperation makes zero JAKA `kine_inverse` calls.
 Tests, replay, simulation, `doctor`, and `--help` are offline actions. They do
 not connect to JAKA, RH56DFX, Quest, RealSense, or any actuator. Physical
 operation requires an explicit operator procedure and the safety rules in
-[`docs/safety/REAL_HARDWARE_SAFETY.md`](docs/safety/REAL_HARDWARE_SAFETY.md).
+[`docs/safety/REAL_HARDWARE_SAFETY.md`](safety/REAL_HARDWARE_SAFETY.md).
 
 ### Quick start
 
@@ -42,10 +42,10 @@ python3 -m venv .venv
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
 ```
 
-Start with the [documentation index](docs/README.md). The maintained entry
-points are grouped in [capabilities](docs/CAPABILITIES.md),
-[dataset](docs/data/DATASET.md), [ACT training](docs/training/ACT.md), and
-[π0.5 training](docs/training/PI05.md).
+Start with the [documentation index](README.md). The maintained entry
+points are grouped in [capabilities](CAPABILITIES.md),
+[dataset](data/DATASET.md), [ACT training](training/ACT.md), and
+[π0.5 training](training/PI05.md).
 
 ### Repository layout
 
@@ -89,7 +89,7 @@ Quest HTS + CTRL
 
 测试、replay、仿真、`doctor` 和 `--help` 都是离线操作，不会连接 JAKA、RH56DFX、Quest、RealSense
 或任何 actuator。真机操作必须经过明确的 operator procedure，并遵守
-[`docs/safety/REAL_HARDWARE_SAFETY.md`](docs/safety/REAL_HARDWARE_SAFETY.md)。
+[`docs/safety/REAL_HARDWARE_SAFETY.md`](safety/REAL_HARDWARE_SAFETY.md)。
 
 ### 快速开始
 
@@ -101,9 +101,9 @@ python3 -m venv .venv
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
 ```
 
-请从[文档索引](docs/README.md)开始。当前入口集中在[能力说明](docs/CAPABILITIES.md)、
-[数据集](docs/data/DATASET.md)、[ACT 训练](docs/training/ACT.md)和
-[π0.5 训练](docs/training/PI05.md)。
+请从[文档索引](README.md)开始。当前入口集中在[能力说明](CAPABILITIES.md)、
+[数据集](data/DATASET.md)、[ACT 训练](training/ACT.md)和
+[π0.5 训练](training/PI05.md)。
 
 ### 仓库布局
 

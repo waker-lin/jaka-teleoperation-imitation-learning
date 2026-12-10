@@ -1,0 +1,21 @@
+{
+  "source_report": "quest_rh56_thumb_anchor_v2_validation_20260803.summary.json",
+  "mode": "quest-teleop",
+  "duration_sec": 60.0,
+  "hardware_validation": "operator_executed",
+  "hand_telemetry_records": 1377,
+  "jaka_sessions": 0,
+  "statistics_scope": "rh56_diagnostics.control rolling window",
+  "command_age_ms": {
+    "p50": 13.714606,
+    "p95": 26.186742,
+    "p99": 28.480453,
+    "max": 29.960583
+  },
+  "serial_write_latency_ms": {
+    "p50": 5.550172,
+    "p95": 6.561808,
+    "p99": 6.990318,
+    "max": 8.025358
+  }
+}

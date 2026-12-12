@@ -34,7 +34,7 @@ $$
 
 在当前模型中，四指远端关节随相应主动关节耦合，拇指 PIP／DIP 由标定多项式关联到拇指屈曲通道。模型层负责弧度行程与被动关节展开，驱动层负责六通道寄存器通信。
 
-<p align="center"><img src="../../media/technical/rh56-thumb-coupling.png" width="560" alt="标定表给出的拇指主动屈曲与被动关节位移关系"></p>
+<p align="center"><a href="../../assets/rh56_thumb_table_calibration.json"><img src="../../media/technical/thumb-coupling.svg" width="560" alt="项目拇指耦合曲线：主动屈曲输入 0 至 40 度分别展开为 PIP 与 DIP 相对关节角"></a></p>
 
 图中曲线由[1,001 行厂商表的标定摘要](../../assets/rh56_thumb_table_calibration.json)计算，横轴为主动屈曲相对角，纵轴为耦合关节相对位移。PIP、DIP 沿不同的非线性曲线变化，模型按标定多项式展开：
 
@@ -47,7 +47,6 @@ $$
 公式中的角度采用弧度，图中转换为度数。这是模型关节展开关系；串口仍发送六个主动通道目标。
 
 
-<p align="center"><a href="../../assets/rh56_thumb_table_calibration.json"><img src="../../media/technical/thumb-coupling.svg" width="600" alt="项目拇指耦合曲线：主动屈曲输入 0 至 40 度分别展开为 PIP 与 DIP 相对关节角"></a></p>
 
 图：项目拇指标定多项式对应的关节耦合关系。横轴为主动屈曲输入，纵轴为 PIP／DIP 的相对关节角；图中以度表示，计算使用弧度。输入达到 40° 时，两路相对角分别约为 45.0° 和 35.6°。
 

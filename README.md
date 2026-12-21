@@ -28,8 +28,10 @@
   </tr>
 </table>
 
-[打开在线项目总览](https://waker-lin.github.io/jaka-teleop/)
+[DH 抓取与放置](dh/README.md#演示) · [RH56 多指抓瓶](rh56/README.md)
 
 ## 真机调试
 
 [真机调试现象、分析与结果](dh/docs/DH_DEBUGGING.md)
+
+项目维护与演示制作 · [@waker-lin](https://github.com/waker-lin) · [引用信息](CITATION.cff)

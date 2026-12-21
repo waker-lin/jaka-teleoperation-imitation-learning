@@ -32,7 +32,7 @@
   <tr><td align="center">抓取与放置</td><td align="center">搬运入盒</td><td align="center">松爪撤离</td></tr>
 </table>
 
-[打开在线演示画廊](https://waker-lin.github.io/jaka-teleop/dh/)
+[查看演示视频索引](media/README.md)
 
 ## 系统架构
 
@@ -346,3 +346,5 @@ standard使用源索引0～59、κ=0.01；short1s使用0～29、κ=0.1，两者�
   <tr><td align="center"><a href="media/debugging/four-speed/trial-interruption-01-4x.mp4"><img src="media/readme/debugging4x/trial-interruption-01-4x.gif" alt="问题：观测过期停止片段"></a></td><td align="center"><a href="media/debugging/four-speed/trial-interruption-resolved-4x.mp4"><img src="media/readme/debugging4x/trial-interruption-resolved-4x.gif" alt="解决：连续放置、松爪与撤离"></a></td></tr>
   <tr><td align="center">tg9Fum1F · <a href="media/debugging/four-speed/trial-interruption-01-4x.mp4">完整视频</a></td><td align="center">vRrgl5xM · <a href="media/debugging/four-speed/trial-interruption-resolved-4x.mp4">完整视频</a></td></tr>
 </table>
+
+项目维护与演示制作 · [@waker-lin](https://github.com/waker-lin) · [引用信息](../CITATION.cff)

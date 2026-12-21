@@ -18,7 +18,7 @@
 | 运行模型 | [推理与执行](DH_REPRODUCTION.md#模型执行) | dh-act7-temporal-v4-20261204/ |
 | 分析行为 | [调试案例](DH_DEBUGGING.md) | media/debugging/ |
 
-[演示画廊](https://waker-lin.github.io/jaka-teleop/dh/)提供模型抓取放置、遥操作采集和调试对照的视频入口。
+[演示画廊](../README.md#演示)提供模型抓取放置、遥操作采集和调试对照的视频入口。
 
 ## 技术文档
 

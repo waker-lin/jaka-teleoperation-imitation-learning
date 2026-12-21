@@ -26,7 +26,7 @@
 
 </div>
 
-[打开自动播放演示页](https://waker-lin.github.io/jaka-teleop/rh56/) · [片段与原视频时间映射](media/demos/clips.json)
+[查看全部演示片段](media/demos/) · [片段与原视频时间映射](media/demos/clips.json)
 
 ## 系统架构
 
@@ -83,8 +83,8 @@ RH56的五指动作由六个主动通道协调：四指屈曲、拇指屈曲与�
 ## 快速开始
 
 ```bash
-git clone --recurse-submodules https://github.com/waker-lin/jaka-teleop.git
-cd jaka-teleop/rh56
+git clone --recurse-submodules https://github.com/waker-lin/jaka-teleoperation-imitation-learning.git
+cd jaka-teleoperation-imitation-learning/rh56
 python3 -m venv .venv
 .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/embodied-lab doctor
@@ -180,3 +180,5 @@ media/            ACT实机视频、四倍速预览与硬件图片
 | 仿真与真机重复求解造成动作不一致 | 共享不可变已接受关节目标，原生线程消费目标并重采样 | [臂手运行时](src/teleoperation/) |
 
 工程细节与代码对应关系见[源码导航](docs/RH56_SOURCE_MAP.md)。
+
+项目维护与演示制作 · [@waker-lin](https://github.com/waker-lin) · [引用信息](../CITATION.cff)

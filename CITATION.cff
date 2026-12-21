@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "引用项目或展示演示片段时，请注明 waker-lin，并附上项目链接。"
+title: "JAKA 机器人遥操作与模仿学习系统"
+type: software
+authors:
+  - name: "waker-lin"
+    website: "https://github.com/waker-lin"
+repository-code: "https://github.com/waker-lin/jaka-teleoperation-imitation-learning"
